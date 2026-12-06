@@ -4,11 +4,16 @@
 ![Testing & evidence — evidence & delivery](images/covers/docs-testing.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Fast checks](#fast-checks) · [Optional browser checks](#optional-browser-checks) · [Recorded baseline](#recorded-baseline) · [What is still not certified](#what-is-still-not-certified) · [Updating evidence](#updating-evidence)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Verification
 
 Good screenshots show the interface. They do not prove persistence, keyboard access, provider availability or performance. Keep those checks separate.
+
+![Repository checks, controlled browser workflows and live-device tests have distinct scopes](images/verification-scope.svg)
+
+[Current rerun results and fact-check ledger](current-status.md).
 
 ## Fast checks
 
@@ -25,7 +30,9 @@ git diff --check
 | `npm test` | Node regression tests under `tests/verci/*.test.mjs`, including DOM tests via jsdom |
 | `npm run test:server` | Python wallpaper-server tests |
 | `npm run build:ui` | Local runtime distributions and compiled utility CSS |
-| `python3 scripts/generate-docs-diagrams.py` | Regenerate SVG architecture, data-lifecycle and app-mode figures |
+| `python3 scripts/sync-app-docs.py` | Synchronize both app references from the curated capability audit |
+| `node scripts/check-docs-facts.mjs` | Check 15 repository contracts behind documented counts, versions, commands and boundaries |
+| `python3 scripts/generate-docs-diagrams.py` | Regenerate six explanatory diagrams and data figures |
 | `python3 scripts/check-docs.py` | Check documentation relative links, image formats and graph-source totals |
 
 ## Optional browser checks
@@ -56,6 +63,10 @@ Before this documentation-only pass, the recorded application baseline was **331
 
 This documentation pass captured the real local interface in Chromium with remote traffic blocked and WebGL unavailable. Example document/tasks were entered via actual controls. Screenshot capture does not refresh the application test baseline or establish deployment parity.
 
+`scripts/check-docs-visuals.mjs` uses the same optional Playwright environment
+variables to check every SVG text node against its viewBox. It catches clipped
+labels, not contrast, overlapping shapes or GitHub sanitizer differences.
+
 ## What is still not certified
 
 - Every internal state and workflow across all 48 apps
@@ -74,9 +85,12 @@ When capturing new documentation images, follow [image provenance](images/README
 ### Documentation refresh verification
 
 After restoring pinned dependencies with `npm ci`, this pass reran `npm test`:
-**331/331 passed**. `npm run test:server`: **9/9 passed**. The documentation
-checker passed all eight new entry-point pages, 88 local references, JPEG
-signatures/size budgets, SVG accessibility metadata and all 48 app records.
+**331/331 passed**. `npm run test:server`: **9/9 passed**. The documentation checker now discovers every authored Markdown page, including
+source notes, and checks local references, JPEG signatures/size budgets, SVG
+accessibility metadata, emoji exclusions and all 48 app records. See the current
+fact-check ledger for the latest review scope.
 `git diff --check` passed. The screenshot runner passes `node --check`; browser
 captures were produced before promoting that runner to its reusable script.
-No new full browser-regression or live-provider certification is claimed here.
+The subsequent fact-check review reran workspace, reader, material and catalog
+browser workflows; see [the current ledger](current-status.md). Live-provider
+certification is still not claimed.

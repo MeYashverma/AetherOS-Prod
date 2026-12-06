@@ -4,6 +4,7 @@
 ![AetherOS documentation — guides & reference](images/covers/docs-readme.svg)
 
 [Project overview](../README.md) · [Guided tour](demo.md) · [Getting started](getting-started.md)
+<sub>[Choose a path](#choose-a-path) · [Design and engineering references](#design-and-engineering-references) · [Specialized systems](#specialized-systems) · [Reading historical records correctly](#reading-historical-records-correctly) · [README presentation](#readme-presentation) · [Images and diagrams](#images-and-diagrams)</sub>
 <!-- docs-visual:end -->
 
 A practical guide to using, understanding and contributing to the browser workspace.
@@ -11,6 +12,8 @@ A practical guide to using, understanding and contributing to the browser worksp
 [Live site](https://yashardcore.devs.surf/) · [Repository overview](../README.md) · [Product principles](../PRODUCT.md)
 
 ![AetherOS desktop](images/desktop.jpg)
+
+[**Current status and fact-check ledger →**](current-status.md)
 
 ## Choose a path
 

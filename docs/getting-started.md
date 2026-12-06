@@ -4,6 +4,7 @@
 ![Getting started — guides & reference](images/covers/docs-getting-started.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Pick a serving mode](#pick-a-serving-mode) · [First session](#first-session) · [Deploy as static files](#deploy-as-static-files) · [Troubleshooting](#troubleshooting) · [Safety and storage](#safety-and-storage)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Setup

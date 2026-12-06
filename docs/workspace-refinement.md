@@ -4,7 +4,13 @@
 ![Deeper workspace refinement — engineering](images/covers/docs-workspace-refinement.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Fixed after exercising real controls](#fixed-after-exercising-real-controls) · [Reproducible validation](#reproducible-validation) · [Still not certified](#still-not-certified) · [Reading-workspace pass](#reading-workspace-pass)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 This continues the shared foundation documented in `design-intelligence.md`.
 It is implementation evidence, not a claim that every external integration or
@@ -134,7 +140,8 @@ back to repository/file lists so it cannot hide the requested pane.
 - `npm run build:ui`: passed (Browserslist database-age advisory only).
 - Full existing Node suite after the implementation: **317/317 passed**.
 - Added navigator regression suite separately: **3/3 passed**. A combined
-  320-test run has not yet been performed.
+  320-test run had not yet been performed at that stage. The current combined
+  suite has since been rerun: see [the ledger](current-status.md).
 - Python server suite: **9/9 passed**. `git diff --check`: clean.
 - `scripts/test-readers-browser.mjs`: passed with sandbox Chromium at 390×844;
   uses actual selection/save/file-input/navigation controls with explicitly

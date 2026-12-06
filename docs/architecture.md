@@ -4,6 +4,7 @@
 ![Architecture & data flow — engineering](images/covers/docs-architecture.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Ownership map](#ownership-map) · [Window lifecycle](#window-lifecycle) · [Data lifecycle](#data-lifecycle) · [Material ownership](#material-ownership) · [Static core, optional services](#static-core-optional-services) · [Build and dependency policy](#build-and-dependency-policy)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Engineering

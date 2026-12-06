@@ -4,6 +4,7 @@
 ![README design references — design & craft](images/covers/docs-readme-design.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[References reviewed](#references-reviewed) · [Visual decisions](#visual-decisions) · [Maintenance](#maintenance) · [Documentation-wide extension](#documentation-wide-extension) · [Content-first revision](#content-first-revision)</sub>
 <!-- docs-visual:end -->
 
 This pass reviews actual project README source, not profile-stat templates.
@@ -61,3 +62,11 @@ index and project overview; the index instead links to setup and the tour.
 checker validates the covers' SVG metadata, checks every authored page for
 missing visual blocks and rejects emoji/pictographs. Third-party license files
 are deliberately unchanged.
+
+## Content-first revision
+
+The documentation-wide header is now compact (140px), with native section jumps
+instead of a repeated decorative caption. Subject-specific diagrams explain
+material anatomy, media-clock ownership and verification scope. Source notes
+show actual included artwork/portrait assets. The current fact-check ledger
+separates repository contracts, controlled browser runs and external uncertainty.

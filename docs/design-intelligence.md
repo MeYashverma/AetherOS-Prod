@@ -4,7 +4,13 @@
 ![Design intelligence and transformation evidence — design & craft](images/covers/docs-design-intelligence.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[What was researched, rather than assumed](#what-was-researched-rather-than-assumed) · [Live versus repository investigation](#live-versus-repository-investigation) · [Priority audit and implemented decisions](#priority-audit-and-implemented-decisions) · [Architecture decisions](#architecture-decisions)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 Date: 2026-11-22. Baseline: 9576f9f7025c75433949b2b03f66eb7a2c8db349.
 

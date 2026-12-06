@@ -4,7 +4,13 @@
 ![Unslop application — AetherOS — design & craft](images/covers/docs-unslop-refinement.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Source and method](#source-and-method) · [Audit and degree of change](#audit-and-degree-of-change) · [Five-line direction](#five-line-direction) · [Nine passes applied](#nine-passes-applied) · [Implementation boundaries](#implementation-boundaries) · [Validation](#validation)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 **Follow-up correction:** the user correctly flagged that this pass flattened
 window glass. The material decisions below are historical evidence, not the

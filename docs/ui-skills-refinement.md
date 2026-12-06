@@ -4,7 +4,13 @@
 ![UI Skills: material and interaction follow-up — design & craft](images/covers/docs-ui-skills-refinement.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Guidance actually used](#guidance-actually-used) · [Corrected the glass regression](#corrected-the-glass-regression) · [Broader craft changes](#broader-craft-changes) · [Verification](#verification)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 ## Guidance actually used
 

@@ -4,7 +4,13 @@
 ![Refinement validation — evidence & delivery](images/covers/docs-refinement-validation.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Automated checks](#automated-checks) · [Browser conditions and actual interactions](#browser-conditions-and-actual-interactions) · [Per-app opening smoke inventory](#per-app-opening-smoke-inventory) · [Not verified / still remaining](#not-verified--still-remaining) · [Continued deeper pass](#continued-deeper-pass) · [Unslop craft pass](#unslop-craft-pass)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 Date: 2026-11-22. Local static preview: port 4174. No production deployment.
 

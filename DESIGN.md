@@ -4,6 +4,7 @@
 ![AetherOS — Quiet precision — design & craft](docs/images/covers/design.svg)
 
 [Documentation](docs/README.md) · [Project overview](README.md)
+<sub>[Product mode and identity](#product-mode-and-identity) · [Material hierarchy](#material-hierarchy) · [Tokens (styles/design-system.css)](#tokens-stylesdesign-systemcss) · [Type and rhythm](#type-and-rhythm) · [Interaction contract](#interaction-contract) · [Delivery rules](#delivery-rules)</sub>
 <!-- docs-visual:end -->
 
 ## Product mode and identity
@@ -12,6 +13,10 @@ A browser workspace for moving between local tools, media and public information
 **Operate**, not a marketing landing page. The desktop is a place to work, not a
 collection of dashboard cards. The identifying mark is an angular, open A; never
 another company's logo. Existing third-party product identities remain theirs.
+
+![Schematic showing wallpaper, glass chrome and stable reading content](docs/images/material-anatomy.svg)
+
+*Schematic, not a product screenshot. Material behavior is defined by the source styles.*
 
 ## Material hierarchy
 

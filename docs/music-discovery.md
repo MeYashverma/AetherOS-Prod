@@ -4,13 +4,19 @@
 ![Music & Podcasts discovery — media systems](images/covers/docs-music-discovery.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Player layout and actual companion integration](#player-layout-and-actual-companion-integration) · [Adaptive video and quieter controls](#adaptive-video-and-quieter-controls) · [Fill correction (supersedes no-crop default above)](#fill-correction-supersedes-no-crop-default-above) · [Startup ownership / old Nightwave fallback fix](#startup-ownership--old-nightwave-fallback-fix) · [Controls-safe Fill](#controls-safe-fill) · [Liquid-glass lyric surfaces](#liquid-glass-lyric-surfaces)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 The app now opens to a catalogue-backed Discover screen instead of an empty lyric stage. Apple Music most-played / Apple Podcasts top-show feeds use the selected market (India by default; US/UK/Australia/Canada available). If charts fail, an explicitly labelled Apple catalogue search is attempted. Topic chips fetch music or podcast episode searches. Refresh and visible error/retry states are included; failures never become fabricated tracks. Results are cached for the session per market/view/topic. Overlapping refreshes cannot overwrite a newer response.
 
 Artwork cards show title, artist/show and source capability. Artwork also appears in search results, Now Playing and recent listening. Only HTTPS media URLs without credentials are allowed; missing/failed images retain a styled initial tile. No stock image is represented as a real album cover.
 
-Selecting music metadata uses the existing matching full-track resolver; chart/catalogue links are not audio and 30-second previews are never substituted. Podcast chart cards search episodes of that show. Episode results with publisher-provided HTTPS enclosure URLs use the existing native audio player. Existing lyrics, 17 visualization styles, Last.fm stats and playback controls remain in the Player view; the Discover/Player switch preserves active playback. The persistent YouTube dock hides while browsing without moving its iframe.
+Selecting music metadata uses the existing matching full-track resolver; chart/catalogue links are not audio and 30-second previews are never substituted. Podcast chart cards search episodes of that show. Episode results with publisher-provided HTTPS enclosure URLs use the existing native audio player. Existing lyrics, the 17 original visualization styles plus Classic Scroll, Last.fm stats and playback controls remain in the Player view; the Discover/Player switch preserves active playback. The persistent YouTube dock hides while browsing without moving its iframe.
 
 Artwork/catalogue requests go to Apple and its image hosts; playback and lyric providers remain the existing services. No API key is needed for discovery, but network/CORS/provider availability is not guaranteed. No discovery proxy or new credentials added. Cache shell-v97/discovery-1.
 

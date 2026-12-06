@@ -4,7 +4,13 @@
 ![Historical coordinated workspace pass — evidence & delivery](images/covers/docs-app-redesign-progress.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Batch 1 — productivity studios](#batch-1--productivity-studios) · [Batch 2 — Browser, Files, Terminal](#batch-2--browser-files-terminal) · [Inventory / remaining work](#inventory--remaining-work) · [Batch 3 — Code Sandbox](#batch-3--code-sandbox) · [Batch 4 — GitHub Explorer](#batch-4--github-explorer) · [Batch 5 — Weather](#batch-5--weather)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
 
 > This is an earlier implementation record. For the current dedicated
 > from-scratch rebuild and completion count, use

@@ -4,6 +4,7 @@
 ![AetherOS runbook — guides & reference](../docs/images/covers/claude-napkin.svg)
 
 [Documentation](../docs/README.md) · [Project overview](../README.md)
+<sub>[Product safety](#product-safety) · [Execution and validation](#execution-and-validation) · [Reading map](#reading-map)</sub>
 <!-- docs-visual:end -->
 
 Curate by importance, not chronology. Keep at most ten rules per section.

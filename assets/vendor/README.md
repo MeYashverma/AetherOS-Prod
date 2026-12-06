@@ -17,6 +17,7 @@ CDN failure does not prevent desktop startup. Do not edit distributions by hand.
   remains subject to those terms; these files are not relicensed as MIT.
 - Tailwind 3.4.19 is a build tool only; generated CSS is styles/utilities.css.
 
-No new browser runtime library or backend has been introduced. Google fonts,
+The build also pins jsdom 26.1.0 for Node DOM regression tests; it is not shipped
+as a browser runtime. No mandatory application backend has been introduced. Google fonts,
 remote media, third-party embeds and API integrations still need network access;
 Manrope/system fonts are available without Google Fonts.

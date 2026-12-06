@@ -1,7 +1,7 @@
 {
   "name": "AetherOS",
   "short_name": "AetherOS",
-  "description": "Liquid Glass desktop operating system in the browser with native macOS apps, Photo Booth, GaragePad, Calculator, Clock, Stickies, and VFS archive.",
+  "description": "A browser workspace with Liquid Glass windows, local documents, Kanban, focus tools, media and public-information apps.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -14,12 +14,6 @@
     "utilities"
   ],
   "icons": [
-    {
-      "src": "assets/aether-mark.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
     {
       "src": "assets/aether-mark.svg",
       "sizes": "any",

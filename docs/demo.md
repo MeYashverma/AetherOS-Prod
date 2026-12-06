@@ -4,6 +4,7 @@
 ![A guided tour of AetherOS — guides & reference](images/covers/docs-demo.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[1. Make the desktop yours](#1-make-the-desktop-yours) · [2. Draft a note in Dev Studio](#2-draft-a-note-in-dev-studio) · [3. Put the next actions on a board](#3-put-the-next-actions-on-a-board) · [4. Start a focused session](#4-start-a-focused-session) · [5. Browse a reference app](#5-browse-a-reference-app) · [6. Explore creative and media tools](#6-explore-creative-and-media-tools)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Demonstration

@@ -65,18 +65,15 @@ for path in paths:
     if len(lines) > 2:
         raise ValueError(f'Title too long: {name}')
     heading = ''.join(f'<text x="146" y="{101+i*40}" font-size="34" font-weight="600" fill="#edf2f8">{escape(line)}</text>' for i, line in enumerate(lines))
-    image.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-labelledby="title desc">
+    image.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-labelledby="title desc">
 <title id="title">{escape(name)}</title>
-<desc id="desc">AetherOS / {escape(category)}. {escape(caption)}</desc>
-<rect width="1200" height="232" rx="16" fill="#151a23"/>
-<path d="M32 190h1136" stroke="#374354"/>
-<rect x="32" y="58" width="88" height="88" rx="20" fill="#222e3e"/>
-<g transform="translate(54 80) scale(1.8)" fill="none" stroke="#a9c9ed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>
+<desc id="desc">AetherOS / {escape(category)}. Original line icon identifying the document subject.</desc>
+<rect width="1200" height="140" rx="12" fill="#151a23"/>
+<rect x="24" y="37" width="64" height="64" rx="14" fill="#222e3e"/>
+<g transform="translate(37 50) scale(1.6)" fill="none" stroke="#a9c9ed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>
 <g font-family="Arial,Helvetica,sans-serif">
-<text x="146" y="47" font-size="13" letter-spacing="2.5" fill="#a9c9ed">{escape(category)}</text>
-{heading}
-<text x="34" y="216" font-size="13" letter-spacing="1.5" fill="#bac5d5">AETHEROS / DOCUMENTATION</text>
-<text x="1167" y="216" text-anchor="end" font-size="13" fill="#bac5d5">{escape(caption)}</text>
+<text x="112" y="29" font-size="12" letter-spacing="2" fill="#a9c9ed">AETHEROS / {escape(category)}</text>
+{''.join(f'<text x="112" y="{70+i*36}" font-size="30" font-weight="600" fill="#edf2f8">{escape(line)}</text>' for i, line in enumerate(lines))}
 </g>
 </svg>
 ''')
@@ -85,6 +82,12 @@ for path in paths:
     if path == ROOT / 'docs/README.md':
         nav = '[Project overview](../README.md) · [Guided tour](demo.md) · [Getting started](getting-started.md)'
     block = f'\n<!-- docs-visual:start -->\n![{name} — {category.lower()}]({relative(path, image)})\n\n{nav}\n<!-- docs-visual:end -->\n'
+    headings = re.findall(r'^## (.+)$', text, re.M)
+    def anchor(value):
+        return re.sub(r'[^\w\- ]', '', value.lower()).replace(' ', '-')
+    if headings:
+        index = ' · '.join(f'[{h}](#{anchor(h)})' for h in headings[:6])
+        block = block.replace('<!-- docs-visual:end -->', f'<sub>{index}</sub>\n<!-- docs-visual:end -->')
     end = title.end()
     text = text[:end] + '\n' + block + '\n' + text[end:].lstrip('\n')
     # Remove decorative glyphs from prose while retaining the named controls.

@@ -4,6 +4,7 @@
 ![App reference — product & experience](images/covers/docs-apps.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Find the implementation](#find-the-implementation)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Catalog
@@ -16,7 +17,9 @@ availability or completion of the dedicated from-scratch redesign.
 
 **Local** uses browser-local capabilities. **Hybrid** combines local work with
 remote services. **Network** relies on remote data or connectivity. **Embed**
-hosts a provider-owned interface. Some browser-local tools still need permissions.
+hosts a provider-owned interface. These are primary dependency profiles, not exhaustive network traces: a local
+app may expose optional network features, and a network app can include offline
+utilities or a bundled collection. Some browser-local tools still need permissions.
 
 For current redesign completion, use [app-redesign-tracker.md](app-redesign-tracker.md).
 For detailed historic findings, use [app-audit.md](app-audit.md).
@@ -30,7 +33,7 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 | **WikiBoard** (`wikiboard`) | Hybrid | WikiBoardEngine DOM/SVG research canvas, validated HTTP(S)/YouTube additions and editable v2 JSON board export | Browser storage is not a backup; failed saves are reported. Remote card content may be blocked and imported board content should be trusted. |
 | **Web Browser** (`browser`) | Embed | Iframe navigation plus a reader/clipper | Reader/embed workspace, not a complete browser. HTTP(S) URLs only; per-tab navigation works within the reader. Public relays require per-URL consent and can see the full URL. Third-party embeds may be blocked. External favicon services may receive domains. |
 | **Music & Podcasts** (`media`) | Hybrid | Music-theater player adapters, podcast/audio playback, LRCLIB and Last.fm metadata | External presence is not a playback clock. Missing lyrics do not imply an instrumental track. Legacy visual meter is not an FFT. |
-| **Stickers & Profiles** (`stickers`) | Network | Manual StickersAPI media search with licensed-source links and fallbacks | CDN failures and content moderation depend on providers; automatic reaction matching is heuristic. |
+| **Stickers & Profiles** (`stickers`) | Network | Manual StickersAPI media search with source links and fallbacks | CDN failures and content moderation depend on providers; automatic reaction matching is heuristic. |
 | **World Radio** (`radiobrowser`) | Network | Radio Browser directory, latest-search-wins filtering, browser favorites/export and validated HTTP(S) audio streams | Unknown bitrates remain unknown. Stream URLs may be blocked, unavailable or insecure. Browser storage failures are reported; a flat visualizer means audio analysis is unavailable, not simulated audio. |
 | **Weather** (`weather`) | Network | Explicit city match selection or permission-based device coordinates; Open-Meteo forecast/AQI with local-time hourly/daily views, units, timeout/cancellation and labelled cached fallback | Live provider access not verified in this sandbox. Forecast models are not local sensors or severe-weather alerts. Optional AQI may be unavailable; cached refresh failures are labelled. Selected coordinates are browser-stored and shared with Open-Meteo on requests. No silent IP lookup/default local city. |
 | **News & RSS** (`feed`) | Network | Curated HN/DEV/GitHub/Reddit API reading room with per-source cached/error states, safe plain-text reader, tab-session read filters, validated saved links/export and awaited visible-text clipping | Not a general RSS subscription client. Source APIs may be blocked, rate-limited or unavailable; live access not verified here. DEV preview is bounded plain Markdown; HN is a partial discussion, other sources summaries. Saved links are not offline articles; browser storage can fail. Shared shell digest scheduling remains active when enabled. |
@@ -74,7 +77,8 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 
 ## Find the implementation
 
-The machine-readable audit records each app’s implementation path. Templates
+The machine-readable audit records each app’s implementation path.
+Provider source links do not establish reuse rights; check the actual media license. Templates
 also live in `src/ui/templates/`, with native overrides in some app modules.
 Follow the app ID through the registry and template assignments before changing
 a workflow; an audit entry’s main module is not necessarily its only file.

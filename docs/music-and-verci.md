@@ -4,7 +4,17 @@
 ![Music & Podcasts / Verci integration — media systems](images/covers/docs-music-and-verci.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Architecture and audit decisions](#architecture-and-audit-decisions) · [Verification](#verification) · [Source provenance](#source-provenance) · [TTML multi-singer chat](#ttml-multi-singer-chat) · [Optional contextual chat reactions](#optional-contextual-chat-reactions)</sub>
 <!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
+
+![Music identity, local playback clock and matched lyrics have separate ownership](images/media-ownership.svg)
+
+*Conceptual flow; not evidence of live full-song playback.*
 
 ## Architecture and audit decisions
 

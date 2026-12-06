@@ -4,6 +4,7 @@
 ![Full app redesign tracker — evidence & delivery](images/covers/docs-app-redesign-tracker.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
+<sub>[Scope and current completion](#scope-and-current-completion) · [Design contract](#design-contract) · [Per-app worklist](#per-app-worklist) · [Batch 1: Anime, Manga Reader, World Factbook](#batch-1-anime-manga-reader-world-factbook)</sub>
 <!-- docs-visual:end -->
 
 ## Scope and current completion
@@ -13,9 +14,8 @@ capabilities, data and the restored Liquid Glass identity. Earlier shared
 craft/material passes do **not** count as a from-scratch app redesign.
 
 **Current batch: 3 rebuilt interfaces / 48 apps. Remaining: 45.**
-This is an implementation tracker, not a completion claim or an audit-only
-deliverable. No approval is required between batches under the user's standing
-instruction to proceed autonomously.
+This is an implementation tracker, not a claim that the remaining apps have
+received dedicated from-scratch rebuilds.
 
 For cross-origin editors/viewers, Aether owns the surrounding application and
 handoffs, not the provider's internal interface. Never fake a redesigned remote

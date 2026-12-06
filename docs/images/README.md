@@ -4,6 +4,7 @@
 ![Documentation image provenance — assets & attribution](covers/docs-images-readme.svg)
 
 [Documentation](../README.md) · [Project overview](../../README.md)
+<sub>[Interface captures](#interface-captures) · [Editorial cover](#editorial-cover) · [Diagrams](#diagrams) · [Refreshing captures](#refreshing-captures) · [Documentation-wide visual system](#documentation-wide-visual-system)</sub>
 <!-- docs-visual:end -->
 
 ## Interface captures
@@ -38,6 +39,9 @@ It is maintained directly rather than overwritten by the diagram generator.
 
 - `architecture.svg`: conceptual subsystem ownership, based on the repository.
 - `data-lifecycle.svg`: browser storage/export and provider boundaries.
+- `material-anatomy.svg`: schematic of wallpaper, glass frame and reading planes.
+- `media-ownership.svg`: metadata, local playback clock and lyric synchronization.
+- `verification-scope.svg`: repository, controlled browser and live-device evidence.
 - `app-landscape.svg`: exact app-mode counts from `assets/app-audit.json`:
   18 network, 11 local, 10 hybrid and 9 embedded apps (48 total).
 
@@ -77,7 +81,8 @@ changes the app’s shipped default data.
 ## Documentation-wide visual system
 
 Every project-authored guide, design record, source note and runtime README has
-an original category-specific SVG cover and native documentation navigation.
+an original compact category-specific SVG header and native documentation navigation and section jumps. The header is 140px tall
+instead of the earlier repeated 232px billboard.
 The root README retains its editorial cover. Dependency license documents are
 excluded to preserve their exact text.
 

@@ -17,7 +17,7 @@ Write, plan, focus and explore in a multi-window workspace with a Liquid Glass i
 <p align="center">
   <a href="#the-workspace">The workspace</a> ·
   <a href="#a-closer-look">A closer look</a> ·
-  <a href="#start-in-under-a-minute">Quick start</a> ·
+  <a href="#run-locally">Quick start</a> ·
   <a href="#quality-and-current-status">Project status</a> ·
   <a href="#documentation">Docs</a>
 </p>
@@ -88,7 +88,7 @@ suited to their tasks—not 48 copies of a dashboard.
 
 [Design system](DESIGN.md) · [Material refinement](docs/ui-skills-refinement.md) · [Small-screen tour](docs/demo.md#on-a-narrow-screen)
 
-## Start in under a minute
+## Run locally
 
 **Requires:** Git and Python 3 for a basic static preview. Node.js and npm are needed to rebuild UI assets or run JavaScript tests.
 
@@ -162,7 +162,7 @@ Remote features contact external services when used. Browser-stored integration 
 
 ## Quality and current status
 
-The current working tree has prior recorded results of **331 passing Node tests and 9 passing Python tests**. Browser evidence includes controlled workflows and 48 app frames at two widths. These results are scoped checks—not certification of every app, external service or device.
+The latest local review reran **331 Node tests and 9 Python tests**, all passing. Browser evidence includes controlled workflows and 48 app frames at two widths. These results are scoped checks—not certification of every app, external service or device.
 
 The full from-scratch redesign is **in progress**: **3 of 48 interfaces** are recorded as rebuilt in the current dedicated pass. Earlier shared workspace/craft improvements are tracked separately and are not counted as bespoke rebuilds.
 
@@ -175,7 +175,7 @@ The full from-scratch redesign is **in progress**: **3 of 48 interfaces** are re
 | Reader, material, design & catalog checks | See [testing guide](docs/testing.md) |
 | Regenerate documentation diagrams | `python3 scripts/generate-docs-diagrams.py` |
 
-[Redesign tracker](docs/app-redesign-tracker.md) · [Validation boundaries](docs/refinement-validation.md) · [Testing guide](docs/testing.md)
+[Current fact-check ledger](docs/current-status.md) · [Redesign tracker](docs/app-redesign-tracker.md) · [Validation boundaries](docs/refinement-validation.md) · [Testing guide](docs/testing.md)
 
 ## Documentation
 
