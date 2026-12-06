@@ -25,7 +25,7 @@
 
     window.WindowContents.codeplay = `
         <div class="h-full flex flex-col bg-[#07080d]/95 text-xs overflow-hidden" id="codeplay-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">EDIT / RUN / INSPECT</span><h2>Small experiments. Real code.</h2><p>HTML, CSS and JavaScript · Ctrl/⌘ + Enter to run · Escape leaves editor</p></div><span id="codeplay-status" role="status">Draft stays in this tab until saved</span></header>
+            <header class="studio-app-heading"><div><h2>Code Playground</h2><p>HTML, CSS and JavaScript · Ctrl/⌘ + Enter to run · Escape leaves editor</p></div><span id="codeplay-status" role="status">Draft stays in this tab until saved</span></header>
             <div class="px-3.5 py-2 border-b border-white/[0.07] bg-black/45 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                     <div class="os-segmented">

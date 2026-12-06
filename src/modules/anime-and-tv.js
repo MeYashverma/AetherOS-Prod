@@ -1,3 +1,48 @@
+// Native catalog studios: task-first layouts, safe provider content and local reading list.
+(() => {
+const catalogNode=(tag,className='',text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el;};
+const catalogURL=value=>{try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';}catch{return '';}};
+const catalogUUID=value=>typeof value==='string'&&/^[a-f\d]{8}(?:-[a-f\d]{4}){3}-[a-f\d]{12}$/i.test(value);
+function catalogStatus(type,text){const el=document.getElementById(type+'-status');if(el)el.textContent=text;}
+function catalogMessage(host,title,note=''){host.replaceChildren();const block=catalogNode('div','catalog-empty');block.append(catalogNode('h3','',title));if(note)block.append(catalogNode('p','',note));host.append(block);}
+function catalogButton(host,label,action,className='os-btn'){const button=catalogNode('button',className,label);button.type='button';button.addEventListener('click',action);host.append(button);return button;}
+function catalogLink(host,label,raw){const url=catalogURL(raw);if(!url)return;const a=catalogNode('a','os-btn',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';host.append(a);return a;}
+function catalogImage(raw,alt,className){const image=catalogNode('img',className);image.alt=alt;image.loading='lazy';image.referrerPolicy='no-referrer';const url=catalogURL(raw);if(url)image.src=url;else image.hidden=true;image.addEventListener('error',()=>{image.hidden=true;const note=catalogNode('span','catalog-image-missing','Image unavailable');image.after(note);},{once:true});return image;}
+function catalogCard(item,type){
+ const card=catalogNode('article','catalog-result');const button=catalogNode('button','catalog-result-open');button.type='button';button.dataset.catalogId=String(item.mal_id||item.url||'');
+ button.setAttribute('aria-current',String(document.getElementById(type+'-root')?.dataset.selected===String(item.mal_id)));
+ const cover=catalogNode('div','catalog-cover');cover.append(catalogImage(item.images?.jpg?.large_image_url||item.images?.jpg?.image_url,'',''));const copy=catalogNode('div','catalog-result-copy');
+ copy.append(catalogNode('h3','',item.title||'Untitled'),catalogNode('p','catalog-note',[item.type,item.year,item.episodes?item.episodes+' episodes':item.chapters?item.chapters+' chapters':'',item.status||item.progress].filter(Boolean).join(' · ')));
+ copy.append(catalogNode('p','catalog-result-summary',item.synopsis||'Open for synopsis and details'));
+ const score=Number.isFinite(item.score)?'Score '+item.score:'Not rated';copy.append(catalogNode('span','catalog-score',score));button.append(cover,copy);
+ button.addEventListener('click',()=>{if(Number.isSafeInteger(item.mal_id)&&item.mal_id>0)os[type+'Open'](item.mal_id);else{const url=catalogURL(item.url);if(url)window.open(url,'_blank','noopener,noreferrer');}});card.append(button);return card;
+}
+function catalogOpen(type,id){const host=document.getElementById(type+'-detail');if(!host)return;host._request=(host._request||0)+1;const root=document.getElementById(type+'-root');if(root){root.dataset.selected=String(id);for(const button of root.querySelectorAll('[data-catalog-id]'))button.setAttribute('aria-current',String(button.dataset.catalogId===String(id)));}catalogMessage(host,'Loading details…');os.catalogSetView(type,'detail');host.scrollTop=0;return host;}
+function catalogSection(article,title){const section=catalogNode('section','catalog-section');section.append(catalogNode('h3','',title));article.append(section);return section;}
+function catalogDossier(item,type){
+ const article=catalogNode('article','catalog-paper');article.dataset.preserveSurface='';const hero=catalogNode('header','catalog-dossier-heading');
+ const cover=catalogImage(item.images?.jpg?.large_image_url||item.images?.jpg?.image_url||item.img,'','catalog-dossier-cover');const text=catalogNode('div');
+ text.append(catalogNode('p','catalog-note',[item.type||type,item.status].filter(Boolean).join(' · ')),catalogNode('h2','',item.title||'Untitled'));
+ if(item.title_japanese)text.append(catalogNode('p','catalog-note',item.title_japanese));
+ const stats=catalogNode('dl','catalog-facts'),pairs=type==='anime'?[['Score',item.score],['Episodes',item.episodes],['Rank',item.rank],['Year',item.year]]:[['Score',item.score],['Chapters',item.chapters],['Volumes',item.volumes],['Rank',item.rank]];
+ for(const [label,value]of pairs){const group=catalogNode('div');group.append(catalogNode('dt','',label),catalogNode('dd','',value??'Not listed'));stats.append(group);}
+ text.append(stats);const genres=Array.isArray(item.genres)?item.genres.map(g=>g.name).filter(g=>typeof g==='string'):[];if(genres.length)text.append(catalogNode('p','catalog-note',genres.join(' · ')));
+ const actions=catalogNode('div','catalog-actions');catalogLink(actions,'MyAnimeList',item.url);text.append(actions);hero.append(cover,text);article.append(hero);
+ const synopsis=catalogSection(article,'Synopsis');synopsis.append(catalogNode('p','catalog-synopsis',item.synopsis||'No synopsis provided by the catalog.'));return article;
+}
+let mangaSaved=null,mangaStorageNote='';
+function catalogReadSaved(){
+ if(!mangaSaved){try{const raw=JSON.parse(localStorage.getItem('AetherOS_Manga_List')||'[]');if(!Array.isArray(raw))throw Error('Invalid list');mangaSaved=raw.filter(item=>item&&typeof item.title==='string'&&catalogURL(item.url)).slice(0,80);if(mangaSaved.length!==raw.length)mangaStorageNote='Some saved titles could not be restored · original storage unchanged';}catch{mangaSaved=[];mangaStorageNote='Reading list could not be restored · original storage unchanged';}}
+ const count=document.getElementById('manga-saved-count');if(count)count.textContent=mangaSaved.length;return mangaSaved;
+}
+function catalogSave(list){mangaSaved=list;try{localStorage.setItem('AetherOS_Manga_List',JSON.stringify(list));mangaStorageNote='Reading list saved in this browser';}catch{mangaStorageNote='Session-only reading list · browser storage unavailable';}catalogReadSaved();catalogStatus('manga',mangaStorageNote);}
+function catalogMangaDossier(item){
+ const host=document.getElementById('manga-detail');if(!host)return;const article=catalogDossier(item,'manga'),actions=article.querySelector('.catalog-actions');
+ catalogButton(actions,'Find English chapters',()=>os.mangaDexResolve(item.title));const saved=catalogReadSaved().some(saved=>saved.url===item.url),button=catalogButton(actions,saved?'In reading list':'Save to reading list',()=>os.mangaAdd(os._currentMangaObj));button.id='manga-save-title';button.disabled=saved;
+ const section=catalogSection(article,'Chapters'),panel=catalogNode('div');panel.id='mangadex-panel';panel.tabIndex=-1;panel.append(catalogNode('p','catalog-note','Find English chapters on MangaDex. Availability and matching editions vary by title.'));section.append(panel);
+ const reader=catalogNode('section','catalog-reader');reader.id='manga-reader';reader.tabIndex=-1;reader.setAttribute('aria-label','Manga chapter pages');article.append(reader);host.replaceChildren(article);
+}
+
 // AetherOS — Anime Hub, Manga Reader, Retro TV & Reddit Gallery
 window.extendOS({
     ytchtv: {
@@ -175,100 +220,104 @@ window.extendOS({
         }
     },
 
-    _mediaCard: (a, type = 'anime') => {
-        const img = a.images?.jpg?.large_image_url || a.images?.jpg?.image_url || '';
-        const meta = [a.type, a.year || a.published?.prop?.from?.year, a.episodes ? a.episodes + ' eps' : a.chapters ? a.chapters + ' ch' : '', a.status].filter(Boolean).join(' · ');
-        const genres = (a.genres || []).slice(0, 3).map((g) => `<span class="px-1.5 py-0.5 rounded-md bg-white/[0.05] border border-white/[0.07] text-[10.5px] text-gray-300">${os._html(g.name)}</span>`).join('');
-        return `<button type="button" onclick="${type === 'anime' ? `os.animeOpen(${a.mal_id})` : `os.mangaOpen(${a.mal_id})`}" class="w-full text-left rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 transition overflow-hidden cursor-none hover-target group"><div class="flex gap-3 p-2.5"><div class="w-16 h-24 rounded-lg overflow-hidden bg-black/60 shrink-0">${img ? `<img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy">` : ''}</div><div class="min-w-0 flex-1"><div class="text-white font-semibold text-xs line-clamp-2 leading-snug">${os._html(a.title)}</div><div class="text-[11px] text-sky-300 mt-1 font-medium">★ ${a.score || '--'} · <span class="text-gray-400 font-normal">${os._html(meta)}</span></div><div class="flex flex-wrap gap-1 mt-1.5">${genres}</div><div class="text-[11px] text-gray-400 line-clamp-2 mt-1.5 leading-relaxed">${os._html(a.synopsis || 'No synopsis available.')}</div></div></div></button>`;
+    catalogSetView: (type,view) => {if(!['anime','manga'].includes(type))return;window.AetherSplitView?.show(type+'-root',view,type+(view==='list'?'-results':'-detail'));},
+    catalogFeed: async (type,feed,query='') => {
+        const el=document.getElementById(type+'-results');if(!el)return;
+        const request=el._request=(el._request||0)+1;os.catalogSetCollection(type,feed);
+        const paths={airing:'top/anime?filter=airing&limit=18',season:'seasons/now?sfw=true&limit=18',recommendations:'recommendations/anime',top:'top/manga?limit=18',search:type+'?q='+encodeURIComponent(query)+'&sfw=true&limit=20'};
+        if(!paths[feed])return;
+        catalogMessage(el,'Loading catalog…');el.setAttribute('aria-busy','true');catalogStatus(type,'Loading '+(feed==='search'?'search results':feed)+'…');
+        try{
+            const result=await os._fetchJson('https://api.jikan.moe/v4/'+paths[feed]);if(request!==el._request||!el.isConnected)return;
+            if(!Array.isArray(result.data))throw Error('Unexpected catalog response');
+            let items=result.data;if(feed==='recommendations')items=items.flatMap(item=>Array.isArray(item.entry)?item.entry:[]);
+            items=items.filter(item=>Number.isSafeInteger(item?.mal_id)&&item.mal_id>0&&typeof item.title==='string').slice(0,30);
+            el.replaceChildren();const ids=new Set();for(const item of items){if(ids.has(item.mal_id))continue;ids.add(item.mal_id);el.append(catalogCard(item,type));}
+            if(!ids.size)catalogMessage(el,'No matching titles','Try another keyword or collection.');
+            const count=document.getElementById(type+'-result-count');if(count)count.textContent=ids.size+' titles';catalogStatus(type,'Jikan catalog · '+ids.size+' titles');
+        }catch(error){if(request!==el._request||!el.isConnected)return;catalogMessage(el,'Catalog unavailable',error.message+'. Retry the search or choose a collection.');catalogStatus(type,'Could not load catalog');}
+        finally{if(request===el._request)el.setAttribute('aria-busy','false');}
     },
-
-    animeTrending: async () => { const el = document.getElementById('anime-results'); if (!el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Loading top airing anime...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/top/anime?filter=airing&limit=18'); if (request !== el._request || !el.isConnected) return; el.innerHTML = (j.data || []).map((a) => os._mediaCard(a, 'anime')).join(''); } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Jikan unavailable: ${os._html(e.message)}</div>`; } },
-
-    animeSeasonal: async () => { const el = document.getElementById('anime-results'); if (!el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Loading seasonal anime...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/seasons/now?sfw=true&limit=18'); if (request !== el._request || !el.isConnected) return; el.innerHTML = (j.data || []).map((a) => os._mediaCard(a, 'anime')).join(''); } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Seasonal feed unavailable: ${os._html(e.message)}</div>`; } },
-
-    animeRecommendations: async () => { const el = document.getElementById('anime-results'); if (!el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Loading recommendations...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/recommendations/anime'); if (request !== el._request || !el.isConnected) return; const items = (j.data || []).flatMap((r) => r.entry || []).slice(0, 18).map((e) => ({ mal_id: e.mal_id, title: e.title, images: e.images, synopsis: 'Community recommendation' })); el.innerHTML = items.map((a) => os._mediaCard(a, 'anime')).join(''); } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Recommendations unavailable: ${os._html(e.message)}</div>`; } },
-
-    animeSearch: async () => { const q = document.getElementById('anime-search')?.value.trim(); const el = document.getElementById('anime-results'); if (!q || !el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Searching anime...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/anime?q=' + encodeURIComponent(q) + '&sfw=true&limit=20'); if (request !== el._request || !el.isConnected) return; el.innerHTML = (j.data || []).map((a) => os._mediaCard(a, 'anime')).join('') || '<div class="text-gray-400 text-center mt-8">No anime found.</div>'; } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Search failed: ${os._html(e.message)}</div>`; } },
-
-    animeOpen: async (id) => {
-        const el = document.getElementById('anime-detail'); if (!el) return; const request = el._request = (el._request || 0) + 1;
-        el.innerHTML = '<div class="text-center text-gray-400 mt-20 text-xs">Loading anime details...</div>';
-        try {
-            const [full, eps, streaming] = await Promise.allSettled([
-                os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/full`),
-                os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/episodes?page=1`),
-                os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/streaming`)
-            ]);
-            if (request !== el._request || !el.isConnected) return;
-            const a = full.value?.data;
-            if (!a) throw new Error('No anime details returned');
-            const img = a.images?.jpg?.large_image_url || a.images?.jpg?.image_url || '';
-            const trailer = a.trailer?.embed_url || (a.trailer?.youtube_id ? `https://www.youtube-nocookie.com/embed/${a.trailer.youtube_id}` : '');
-            const streams = streaming.value?.data || [];
-            const epList = eps.value?.data || [];
-            el.innerHTML = `<div class="relative min-h-full"><div class="absolute inset-x-0 top-0 h-56 bg-cover bg-center opacity-20 blur-xl" style="background-image:url('${img}')"></div><div class="relative p-5"><div class="flex gap-5 flex-wrap sm:flex-nowrap"><img src="${img}" class="w-40 h-60 object-cover rounded-2xl border border-white/10 bg-black shadow-lg shrink-0"><div class="min-w-0 flex-1"><div class="text-sky-300 text-xs font-medium">${os._html(a.type || 'Anime')} · ${os._html(a.status || '')}</div><div class="text-white font-display font-bold text-2xl leading-tight mt-1">${os._html(a.title)}</div><div class="text-gray-400 text-xs mt-1">${os._html(a.title_japanese || '')}</div><div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs"><div class="os-card p-2"><b class="text-white text-sm">★ ${a.score || '--'}</b><br><span class="text-gray-400 text-[11px]">Score</span></div><div class="os-card p-2"><b class="text-white text-sm">${a.episodes || '--'}</b><br><span class="text-gray-400 text-[11px]">Episodes</span></div><div class="os-card p-2"><b class="text-white text-sm">#${a.rank || '--'}</b><br><span class="text-gray-400 text-[11px]">Rank</span></div><div class="os-card p-2"><b class="text-white text-sm">${a.year || '--'}</b><br><span class="text-gray-400 text-[11px]">Year</span></div></div><div class="flex flex-wrap gap-1.5 mt-3">${(a.genres || []).map((g) => `<span class="os-badge text-gray-300">${os._html(g.name)}</span>`).join('')}</div><div class="flex gap-2 mt-4">${trailer ? `<button type="button" onclick="os.animePlayTrailer('${trailer.replace(/'/g, '&#39;')}')" class="os-btn-primary px-3.5 py-1.5 text-xs cursor-none hover-target">▶ Watch Trailer</button>` : ''}<a href="${a.url}" target="_blank" rel="noopener" class="os-btn px-3 py-1.5">MyAnimeList ↗</a></div></div></div><div id="anime-player" class="mt-5 ${trailer ? '' : 'hidden'} rounded-2xl overflow-hidden border border-white/10 bg-black"></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5"><div class="os-card p-4"><div class="text-white font-semibold text-xs mb-2">Synopsis</div><div class="text-gray-300 text-xs leading-relaxed select-text">${os._html(a.synopsis || 'No synopsis.')}</div></div><div class="os-card p-4"><div class="text-white font-semibold text-xs mb-2">Streaming &amp; Episodes</div><div class="flex flex-wrap gap-1.5 mb-3">${streams.length ? streams.map((s) => `<a target="_blank" rel="noopener" href="${s.url}" class="os-btn text-emerald-300">${os._html(s.name)} ↗</a>`).join('') : '<span class="text-gray-500 text-xs">No official streaming links listed.</span>'}</div><div class="space-y-1.5 max-h-48 overflow-y-auto">${epList.slice(0, 20).map((ep) => `<div class="p-2 rounded-lg bg-black/30 border border-white/[0.06] text-xs"><span class="text-sky-300 font-mono mr-1.5">EP ${ep.mal_id}</span><span class="text-gray-200">${os._html(ep.title || 'Untitled')}</span></div>`).join('')}</div></div></div></div></div>`;
-        } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-20 text-xs">Anime details unavailable: ${os._html(e.message)}</div>`; }
+    catalogSetCollection: (type,feed) => {
+        const root=document.getElementById(type+'-root');if(root){root.dataset.collection=feed;for(const button of root.querySelectorAll('[data-catalog-feed]'))button.setAttribute('aria-pressed',String(button.dataset.catalogFeed===feed));}
+        window.AetherSplitView?.show(type+'-root','list');
     },
-
-    animePlayTrailer: (url) => { const p = document.getElementById('anime-player'); if (p) { p.classList.remove('hidden'); p.innerHTML = `<iframe src="${url}${url.includes('?') ? '&' : '?'}autoplay=1&rel=0" class="w-full h-72 border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } },
-
-    initManga: () => {
-        const list = JSON.parse(localStorage.getItem('AetherOS_Manga_List') || '[]');
-        if (list.length) os.mangaRenderList();
-        else os.mangaTrending();
+    animeTrending: ()=>os.catalogFeed('anime','airing'),
+    animeSeasonal: ()=>os.catalogFeed('anime','season'),
+    animeRecommendations: ()=>os.catalogFeed('anime','recommendations'),
+    animeSearch: ()=>{const q=document.getElementById('anime-search')?.value.trim();if(q)return os.catalogFeed('anime','search',q);},
+    animeOpen: async id => {
+        if(!Number.isSafeInteger(id)||id<=0)return;const el=catalogOpen('anime',id);if(!el)return;const request=el._request;
+        try{
+            const [full,episodes,streams]=await Promise.allSettled([os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/full`),os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/episodes?page=1`),os._fetchJson(`https://api.jikan.moe/v4/anime/${id}/streaming`)]);
+            if(request!==el._request||!el.isConnected)return;const item=full.value?.data;if(!item||typeof item.title!=='string')throw Error('No anime details returned');
+            const article=catalogDossier(item,'anime');el.replaceChildren(article);
+            const actions=article.querySelector('.catalog-actions');const youtube=item.trailer?.youtube_id||String(item.trailer?.embed_url||'').match(/^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})(?:[?]|$)/)?.[1];
+            if(typeof youtube==='string'&&/^[\w-]{11}$/.test(youtube))catalogButton(actions,'Watch trailer',()=>os.animePlayTrailer('https://www.youtube-nocookie.com/embed/'+youtube));
+            const player=catalogNode('div','catalog-player');player.id='anime-player';article.append(player);
+            const official=catalogSection(article,'Streaming & episodes');
+            const links=catalogNode('div','catalog-actions');official.append(links);
+            const providers=Array.isArray(streams.value?.data)?streams.value.data:[];for(const stream of providers.slice(0,30))catalogLink(links,stream.name||'Streaming provider',stream.url);
+            if(!links.children.length)official.append(catalogNode('p','catalog-note',streams.status==='rejected'?'Streaming provider lookup unavailable.':'No official streaming links listed.'));
+            const eps=Array.isArray(episodes.value?.data)?episodes.value.data:[];
+            if(eps.length){const list=catalogNode('ol','catalog-episodes');for(const ep of eps.slice(0,20)){const li=catalogNode('li');li.append(catalogNode('span','catalog-note','Episode '+String(ep.mal_id??'—')),catalogNode('span','',ep.title||'Untitled'));list.append(li);}official.append(list,catalogNode('p','catalog-note','First '+Math.min(eps.length,20)+' episodes from the provider’s first page'));}
+            else official.append(catalogNode('p','catalog-note',episodes.status==='rejected'?'Episode lookup unavailable.':'No episode records listed.'));
+            catalogStatus('anime',item.title);
+        }catch(error){if(request!==el._request||!el.isConnected)return;catalogMessage(el,'Details unavailable',error.message+'. Select this title to retry.');catalogStatus('anime','Could not load details');}
     },
-
-    mangaTrending: async () => { const el = document.getElementById('manga-results'); if (!el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Loading top manga...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/top/manga?limit=20'); if (request !== el._request || !el.isConnected) return; el.innerHTML = (j.data || []).map((a) => os._mediaCard(a, 'manga')).join(''); } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Jikan unavailable: ${os._html(e.message)}</div>`; } },
-
-    mangaSearch: async () => { const q = document.getElementById('manga-search')?.value.trim(); const el = document.getElementById('manga-results'); if (!q || !el) return; const request = el._request = (el._request || 0) + 1; el.innerHTML = '<div class="text-center text-gray-400 mt-16 text-xs">Searching manga...</div>'; try { const j = await os._fetchJson('https://api.jikan.moe/v4/manga?q=' + encodeURIComponent(q) + '&sfw=true&limit=20'); if (request !== el._request || !el.isConnected) return; el.innerHTML = (j.data || []).map((a) => os._mediaCard(a, 'manga')).join('') || '<div class="text-gray-400 text-center mt-8">No manga found.</div>'; } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-16 text-xs">Search failed: ${os._html(e.message)}</div>`; } },
-
-    mangaOpen: async (id) => {
-        const el = document.getElementById('manga-detail'); if (!el) return; const request = el._request = (el._request || 0) + 1;
-        el.innerHTML = '<div class="text-center text-gray-400 mt-20 text-xs">Loading manga details...</div>';
-        try {
-            const j = await os._fetchJson(`https://api.jikan.moe/v4/manga/${id}/full`);
-            if (request !== el._request || !el.isConnected) return;
-            const m = j.data;
-            const img = m.images?.jpg?.large_image_url || m.images?.jpg?.image_url || '';
-            os._currentMangaObj = { title: m.title, url: m.url, img, score: m.score || '', mal_id: m.mal_id };
-            el.innerHTML = `<div class="relative min-h-full"><div class="absolute inset-x-0 top-0 h-56 bg-cover bg-center opacity-20 blur-xl" style="background-image:url('${os._html(img)}')"></div><div class="relative p-5"><div class="flex gap-5 flex-wrap sm:flex-nowrap"><img src="${os._html(img)}" class="w-40 h-60 object-cover rounded-2xl border border-white/10 bg-black shrink-0"><div class="flex-1 min-w-0"><div class="text-emerald-300 text-xs font-medium">${os._html(m.type || 'Manga')} · ${os._html(m.status || '')}</div><div class="text-white font-display font-bold text-2xl leading-tight mt-1">${os._html(m.title)}</div><div class="text-gray-400 text-xs mt-1">${os._html(m.title_japanese || '')}</div><div class="grid grid-cols-4 gap-2 mt-4 text-center text-xs"><div class="os-card p-2"><b class="text-white text-sm">★ ${m.score || '--'}</b><br><span class="text-gray-400 text-[11px]">Score</span></div><div class="os-card p-2"><b class="text-white text-sm">${m.chapters || '--'}</b><br><span class="text-gray-400 text-[11px]">Chapters</span></div><div class="os-card p-2"><b class="text-white text-sm">${m.volumes || '--'}</b><br><span class="text-gray-400 text-[11px]">Volumes</span></div><div class="os-card p-2"><b class="text-white text-sm">#${m.rank || '--'}</b><br><span class="text-gray-400 text-[11px]">Rank</span></div></div><div class="flex flex-wrap gap-1.5 mt-3">${(m.genres || []).map((g) => `<span class="os-badge text-gray-300">${os._html(g.name)}</span>`).join('')}</div><div class="flex gap-2 mt-4 flex-wrap"><button type="button" onclick="os.mangaDexResolve(os._currentMangaObj.title)" class="os-btn-primary px-3.5 py-1.5 text-xs cursor-none hover-target">Read Chapters (MangaDex)</button><button type="button" onclick="os.mangaAdd(os._currentMangaObj)" class="os-btn text-emerald-300 px-3 py-1.5 cursor-none hover-target">+ Reading List</button><a href="${os._html(m.url)}" target="_blank" rel="noopener" class="os-btn px-3 py-1.5">MyAnimeList ↗</a></div></div></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5"><div class="os-card p-4"><div class="text-white font-semibold text-xs mb-2">Synopsis</div><div class="text-gray-300 text-xs leading-relaxed select-text">${os._html(m.synopsis || 'No synopsis.')}</div></div><div class="os-card p-4"><div class="text-white font-semibold text-xs mb-2">Chapter Selector</div><div id="mangadex-panel" class="text-gray-400 text-xs">Click “Read Chapters” to search English chapters on MangaDex.</div></div></div><div id="manga-reader" class="mt-5"></div></div></div>`;
-        } catch (e) { if (request !== el._request || !el.isConnected) return; el.innerHTML = `<div class="text-rose-300 text-center mt-20 text-xs">Manga details unavailable: ${os._html(e.message)}</div>`; }
+    animePlayTrailer: url => {
+        let parsed;try{parsed=new URL(url);}catch{return;}
+        if(!['www.youtube.com','www.youtube-nocookie.com'].includes(parsed.hostname)||parsed.protocol!=='https:'||!/^\/embed\/[\w-]{11}$/.test(parsed.pathname))return;
+        const host=document.getElementById('anime-player');if(!host)return;const iframe=document.createElement('iframe');iframe.src='https://www.youtube-nocookie.com'+parsed.pathname+'?autoplay=1&rel=0';iframe.title='Anime trailer on YouTube';iframe.allow='autoplay; encrypted-media; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';host.replaceChildren(iframe);iframe.focus({preventScroll:true});
     },
-
-    mangaDexResolveByIndex: (i) => { const list = JSON.parse(localStorage.getItem('AetherOS_Manga_List') || '[]'); if (list[i]?.title) os.mangaDexResolve(list[i].title); },
-
-    mangaDexResolve: async (title) => {
-        const panel = document.getElementById('mangadex-panel'); if (!panel) return;
-        panel.innerHTML = '<div class="text-gray-400 text-xs">Searching MangaDex...</div>';
-        try {
-            const md = await os._fetchJson('https://api.mangadex.org/manga?limit=8&availableTranslatedLanguage[]=en&includes[]=cover_art&title=' + encodeURIComponent(title));
-            const manga = (md.data || [])[0];
-            if (!manga) throw new Error('No MangaDex match');
-            const feed = await os._fetchJson(`https://api.mangadex.org/manga/${manga.id}/feed?translatedLanguage[]=en&order[chapter]=asc&limit=50`);
-            const chapters = (feed.data || []).filter((c) => c.type === 'chapter');
-            panel.innerHTML = `<div class="text-white font-semibold text-xs mb-2">${os._html(manga.attributes?.title?.en || title)}</div><div class="space-y-1 max-h-64 overflow-y-auto">${chapters.map((ch) => `<button type="button" onclick="os.mangaReadChapter('${ch.id}')" class="w-full text-left p-2 rounded-lg bg-black/35 border border-white/[0.06] hover:bg-white/10 text-xs cursor-none hover-target"><span class="text-emerald-300 font-mono mr-1.5">Ch. ${os._html(ch.attributes?.chapter || '?')}</span><span class="text-gray-300">${os._html(ch.attributes?.title || '')}</span></button>`).join('') || '<div class="text-gray-400">No English chapters hosted on MangaDex.</div>'}</div>`;
-        } catch (e) { panel.innerHTML = `<div class="text-rose-300 text-xs">MangaDex lookup failed: ${os._html(e.message)}</div>`; }
+    initManga: ()=>catalogReadSaved().length?os.mangaRenderList():os.mangaTrending(),
+    mangaTrending: ()=>os.catalogFeed('manga','top'),
+    mangaSearch: ()=>{const q=document.getElementById('manga-search')?.value.trim();if(q)return os.catalogFeed('manga','search',q);},
+    mangaOpen: async id => {
+        if(!Number.isSafeInteger(id)||id<=0)return;const el=catalogOpen('manga',id);if(!el)return;const request=el._request;
+        try{const result=await os._fetchJson(`https://api.jikan.moe/v4/manga/${id}/full`);if(request!==el._request||!el.isConnected)return;
+            const item=result.data;if(!item||typeof item.title!=='string')throw Error('No manga details returned');
+            os._currentMangaObj={title:item.title,url:catalogURL(item.url),img:catalogURL(item.images?.jpg?.large_image_url||item.images?.jpg?.image_url),score:Number.isFinite(item.score)?item.score:'',mal_id:id};
+            catalogMangaDossier(item);catalogStatus('manga',item.title);
+        }catch(error){if(request!==el._request||!el.isConnected)return;catalogMessage(el,'Details unavailable',error.message+'. Select this title to retry.');catalogStatus('manga','Could not load details');}
     },
-
-    mangaReadChapter: async (chapterId) => {
-        const r = document.getElementById('manga-reader'); if (!r) return;
-        r.innerHTML = '<div class="text-center text-gray-400 py-10 text-xs">Loading chapter pages...</div>';
-        try {
-            const at = await os._fetchJson(`https://api.mangadex.org/at-home/server/${chapterId}`);
-            const pages = at.chapter?.data || [];
-            const base = at.baseUrl, hash = at.chapter.hash;
-            r.innerHTML = `<div class="rounded-2xl border border-white/10 bg-black/60 p-3"><div class="sticky top-0 z-10 bg-black/85 backdrop-blur border border-white/10 rounded-xl px-3 py-2 mb-3 flex justify-between items-center"><span class="text-white font-semibold text-xs">MangaDex Reader · ${pages.length} pages</span><button type="button" onclick="document.getElementById('manga-reader').innerHTML=''" class="os-btn text-rose-300 cursor-none hover-target">Close Reader</button></div><div class="space-y-3">${pages.map((pg) => `<img src="${base}/data/${hash}/${pg}" class="mx-auto max-w-full rounded-lg border border-white/10 bg-black" loading="lazy">`).join('')}</div></div>`;
-            r.scrollIntoView({ behavior: 'smooth' });
-        } catch (e) { r.innerHTML = `<div class="text-rose-300 text-center py-10 text-xs">Chapter reader unavailable: ${os._html(e.message)}</div>`; }
+    mangaDexResolveByIndex: async index => {
+        const item=catalogReadSaved()[index];if(!item)return;
+        if(Number.isSafeInteger(item.mal_id))await os.mangaOpen(item.mal_id);else{os._currentMangaObj=item;catalogMangaDossier(item);os.catalogSetView('manga','detail');}
+        if(os._currentMangaObj?.title===item.title)return os.mangaDexResolve(item.title);
     },
-
-    mangaAdd: (m) => { const list = JSON.parse(localStorage.getItem('AetherOS_Manga_List') || '[]'); if (!list.some((x) => x.url === m.url)) list.unshift({ ...m, progress: m.progress || 'Reading', added: Date.now() }); localStorage.setItem('AetherOS_Manga_List', JSON.stringify(list.slice(0, 80))); os.mangaRenderList(); if (window.Notifications) Notifications.push('Manga Reader', 'Saved to Reading List.'); },
-
-    mangaRenderList: () => { const el = document.getElementById('manga-results'); if (!el) return; const list = JSON.parse(localStorage.getItem('AetherOS_Manga_List') || '[]'); el.innerHTML = list.length ? list.map((m, i) => `<div class="flex gap-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08]"><img src="${os._html(m.img)}" class="w-14 h-20 object-cover rounded-lg bg-black shrink-0"><div class="min-w-0 flex-1"><button type="button" onclick="${m.mal_id ? `os.mangaOpen(${Number(m.mal_id)})` : `window.open('${os._html(m.url)}','_blank')`}" class="text-white font-semibold text-xs hover:underline text-left line-clamp-2 cursor-none hover-target">${os._html(m.title)}</button><div class="text-gray-400 text-[11px] mt-1">★ ${os._html(m.score || '--')} · ${os._html(m.progress || 'Saved')}</div><div class="flex gap-2 mt-2"><button type="button" onclick="os.mangaDexResolveByIndex(${i})" class="text-emerald-300 text-[11px] cursor-none hover-target">Chapters</button><button type="button" onclick="os.mangaRemove(${i})" class="text-rose-400 text-[11px] cursor-none hover-target">Remove</button></div></div></div>`).join('') : '<div class="text-gray-400 text-center mt-10 text-xs">Your reading list is empty.</div>'; },
-
-    mangaRemove: (i) => { const list = JSON.parse(localStorage.getItem('AetherOS_Manga_List') || '[]'); list.splice(i, 1); localStorage.setItem('AetherOS_Manga_List', JSON.stringify(list)); os.mangaRenderList(); },
-
-    mangaClearList: () => { if (confirm('Clear manga reading list?')) { localStorage.removeItem('AetherOS_Manga_List'); os.mangaRenderList(); } },
+    mangaDexResolve: async title => {
+        const panel=document.getElementById('mangadex-panel');if(!panel)return;const request=panel._request=(panel._request||0)+1;catalogMessage(panel,'Finding English chapters…');
+        try{const result=await os._fetchJson('https://api.mangadex.org/manga?limit=8&availableTranslatedLanguage[]=en&title='+encodeURIComponent(title));if(!panel.isConnected||panel._request!==request)return;
+            const match=Array.isArray(result.data)?result.data.find(item=>catalogUUID(item.id)):null;if(!match)throw Error('No MangaDex match');
+            const feed=await os._fetchJson(`https://api.mangadex.org/manga/${match.id}/feed?translatedLanguage[]=en&order[chapter]=asc&limit=50`);if(!panel.isConnected||panel._request!==request)return;
+            const chapters=(Array.isArray(feed.data)?feed.data:[]).filter(ch=>ch.type==='chapter'&&catalogUUID(ch.id));panel.replaceChildren(catalogNode('p','catalog-note','MangaDex match: '+(match.attributes?.title?.en||title)+'. Verify the edition before reading. Showing up to 50 English chapters.'));
+            for(const chapter of chapters.slice(0,50))catalogButton(panel,'Chapter '+(chapter.attributes?.chapter||'?')+' · '+(chapter.attributes?.title||'Untitled'),()=>os.mangaReadChapter(chapter.id),'catalog-chapter');
+            if(!chapters.length)panel.append(catalogNode('p','catalog-note','No English chapters hosted for this match.'));
+        }catch(error){if(panel.isConnected&&panel._request===request)catalogMessage(panel,'Chapters unavailable',error.message+'. Try again or check MangaDex.');}
+    },
+    mangaReadChapter: async id => {
+        if(!catalogUUID(id))return;const reader=document.getElementById('manga-reader');if(!reader)return;const request=reader._request=(reader._request||0)+1;catalogMessage(reader,'Loading chapter pages…');
+        try{const result=await os._fetchJson('https://api.mangadex.org/at-home/server/'+id);if(!reader.isConnected||request!==reader._request)return;
+            const base=catalogURL(result.baseUrl),hash=result.chapter?.hash,pages=result.chapter?.data;
+            if(!base||typeof hash!=='string'||!/^\w+$/.test(hash)||!Array.isArray(pages)||pages.length>200||pages.some(pg=>typeof pg!=='string'||!/^[-\w.]+$/.test(pg)||pg==='..'))throw Error('Unsupported page response');
+            reader.replaceChildren();const tools=catalogNode('div','catalog-reader-tools');tools.append(catalogNode('span','',pages.length+' pages'));catalogButton(tools,'Close reader',()=>{reader._request++;reader.replaceChildren();document.getElementById('mangadex-panel')?.focus({preventScroll:true});});reader.append(tools);
+            if(!pages.length)reader.append(catalogNode('p','catalog-note','No pages returned for this chapter.'));
+            pages.forEach((page,index)=>{const image=catalogImage(base.replace(/\/$/,'')+'/data/'+hash+'/'+encodeURIComponent(page),'Chapter page '+(index+1),'catalog-page');reader.append(image);});reader.focus({preventScroll:true});
+        }catch(error){if(reader.isConnected&&request===reader._request)catalogMessage(reader,'Reader unavailable',error.message);}
+    },
+    mangaAdd: item => {
+        if(!item||typeof item.title!=='string'||!catalogURL(item.url))return;const list=catalogReadSaved();if(!list.some(saved=>saved.url===item.url))list.unshift({...item,progress:item.progress||'Reading',added:Date.now()});
+        catalogSave(list.slice(0,80));const button=document.getElementById('manga-save-title');if(button){button.textContent='In reading list';button.disabled=true;}if(document.getElementById('manga-root')?.dataset.collection==='saved')os.mangaRenderList();
+    },
+    mangaRenderList: ()=>{
+        const host=document.getElementById('manga-results');if(!host)return;host._request=(host._request||0)+1;os.catalogSetCollection('manga','saved');const list=catalogReadSaved();host.replaceChildren();
+        list.forEach((item,index)=>{const card=catalogCard({...item,images:{jpg:{image_url:item.img}}},'manga');const actions=catalogNode('div','catalog-saved-actions');catalogButton(actions,'Chapters',()=>os.mangaDexResolveByIndex(index));catalogButton(actions,'Remove',()=>os.mangaRemove(index));card.append(actions);host.append(card);});
+        if(!list.length)catalogMessage(host,'Your reading list is empty','Open a title and choose Save to reading list.');const count=document.getElementById('manga-result-count');if(count)count.textContent=list.length+' saved';catalogStatus('manga',mangaStorageNote||'Reading list stored in this browser');
+    },
+    mangaRemove: index => {const list=catalogReadSaved();if(!Number.isInteger(index)||index<0||index>=list.length)return;list.splice(index,1);catalogSave(list);os.mangaRenderList();const root=document.getElementById('manga-results');(root?.querySelectorAll('.catalog-saved-actions button')[Math.max(0,index-1)*2+1]||root)?.focus({preventScroll:true});},
+    mangaExportList: ()=>{const list=catalogReadSaved(),url=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='aether-manga-reading-list.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);catalogStatus('manga','Reading-list download requested');},
+    mangaClearList: ()=>{if(confirm('Clear manga reading list?')){catalogSave([]);os.mangaRenderList();}},
 
     memeSource: 'memes',
     memeSort: 'hot',
@@ -423,3 +472,5 @@ window.extendOS({
         }
     }
 });
+
+})();

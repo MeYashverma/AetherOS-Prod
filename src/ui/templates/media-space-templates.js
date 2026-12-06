@@ -134,7 +134,7 @@ Object.assign(WindowContents, {
                 <div id="rb-search-bar" class="p-2.5 border-b border-white/[0.06] flex gap-1.5 items-center bg-black/25 shrink-0 flex-wrap">
                     <div class="flex-1 min-w-[140px] relative">
                         <i data-lucide="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400"></i>
-                        <input type="text" id="rb-search-input" class="w-full os-input py-1.5 pl-8 pr-2.5 text-xs cursor-text" placeholder="Search station or city..." onkeydown="if(event.key === 'Enter') os.searchRadioBrowser(this.value)">
+                        <input type="text" id="rb-search-input" aria-label="Search radio stations or countries" class="w-full os-input py-1.5 pl-8 pr-2.5 text-xs cursor-text" placeholder="Search station or city..." onkeydown="if(event.key === 'Enter') os.searchRadioBrowser(this.value)">
                     </div>
                     <select id="rb-genre-select" onchange="os.searchRadioBrowser(document.getElementById('rb-search-input')?.value || '')" class="os-input py-1.5 px-2 text-xs cursor-none hover-target">
                         <option value="">All Genres</option>
@@ -209,7 +209,7 @@ Object.assign(WindowContents, {
                                 <span class="text-white font-medium" id="ytchtv-custom-chan-name">Lofi Hip Hop Radio</span>
                             </div>
                             <div class="flex items-center gap-1.5 flex-1 max-w-xs">
-                                <input id="ytchtv-custom-url-input" type="text" placeholder="Paste YouTube URL or Video ID..."
+                                <input id="ytchtv-custom-url-input" aria-label="YouTube URL or video ID" type="text" placeholder="Paste YouTube URL or Video ID..."
                                     class="flex-1 os-input py-1 px-2.5 text-[11px] font-mono cursor-text"
                                     onkeydown="if(event.key==='Enter') os.ytchtvPlayCustomUrl && os.ytchtvPlayCustomUrl(this.value)">
                                 <button type="button" onclick="os.ytchtvPlayCustomUrl && os.ytchtvPlayCustomUrl(document.getElementById('ytchtv-custom-url-input').value)" class="os-btn hover-target cursor-none">Tune</button>
@@ -258,58 +258,25 @@ Object.assign(WindowContents, {
     `,
 
     anime: `
-        <div class="flex h-full bg-[#07090f] text-xs overflow-hidden" id="anime-root">
-            <div class="w-[38%] min-w-[290px] border-r border-white/[0.08] flex flex-col bg-black/25">
-                <div class="p-3 border-b border-white/[0.07] bg-black/35 flex gap-2 shrink-0">
-                    <input id="anime-search" class="flex-1 os-input px-3 py-1.5 text-xs cursor-text" placeholder="Search anime..." onkeydown="if(event.key==='Enter') os.animeSearch()">
-                    <button type="button" onclick="os.animeSearch()" class="os-btn-primary px-3 py-1.5 text-xs cursor-none hover-target">Search</button>
-                </div>
-                <div class="px-3 py-2 border-b border-white/[0.06] flex gap-1.5">
-                    <button type="button" onclick="os.animeTrending()" class="os-btn text-pink-300 cursor-none hover-target">Top Airing</button>
-                    <button type="button" onclick="os.animeSeasonal()" class="os-btn cursor-none hover-target">This Season</button>
-                    <button type="button" onclick="os.animeRecommendations()" class="os-btn cursor-none hover-target">Recommended</button>
-                </div>
-                <div id="anime-results" class="flex-1 overflow-y-auto p-2.5 space-y-2"></div>
-            </div>
-            <div class="flex-1 min-w-0 flex flex-col relative">
-                <div id="anime-detail" class="flex-1 overflow-y-auto select-text">
-                    <div class="h-full flex items-center justify-center text-center text-gray-400 p-6">
-                        <div class="max-w-xs space-y-2">
-                            <div class="text-3xl">🎬</div>
-                            <div class="text-white font-display font-bold text-base">Anime Hub</div>
-                            <div class="text-xs text-gray-500 leading-relaxed">Select a series to view trailers, episode counts, studios, cast, and streaming links.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div id="anime-root" class="catalog-studio" data-app-design="2" data-pane="list" data-workspace-owned-tools>
+        <header class="catalog-heading"><div><h2>Anime</h2><p>Find a series. Explore its story.</p></div><span id="anime-status" class="catalog-status" role="status">Jikan / MyAnimeList catalog</span></header>
+        <form class="catalog-search" onsubmit="event.preventDefault();os.animeSearch()"><label class="sr-only" for="anime-search">Search anime</label><input class="os-input" id="anime-search" type="search" maxlength="200" placeholder="Title or keyword"><button type="submit" class="os-btn os-btn-primary">Search</button></form>
+        <div class="catalog-filterbar"><nav aria-label="Anime collections"><button type="button" class="os-btn" data-catalog-feed="airing" onclick="os.animeTrending()">Airing</button><button type="button" class="os-btn" data-catalog-feed="season" onclick="os.animeSeasonal()">This season</button><button type="button" class="os-btn" data-catalog-feed="recommendations" onclick="os.animeRecommendations()">Recommended</button></nav><span id="anime-result-count" aria-live="polite"></span></div>
+        <nav class="catalog-views" aria-label="Anime views"><button type="button" data-pane-target="list" aria-controls="anime-results" aria-pressed="true" onclick="os.catalogSetView('anime','list')">Browse</button><button type="button" data-pane-target="detail" aria-controls="anime-detail" aria-pressed="false" onclick="os.catalogSetView('anime','detail')">Details</button></nav>
+        <div class="catalog-workspace"><section id="anime-results" class="catalog-results" tabindex="0" aria-label="Anime results"></section><section id="anime-detail" class="catalog-detail" tabindex="0" aria-label="Selected anime"><div class="catalog-empty"><i data-lucide="clapperboard" aria-hidden="true"></i><h3>Choose a series</h3><p>Browse the catalog to see episode information, a synopsis and official streaming links.</p></div></section></div>
+        <footer class="catalog-footer"><span>Jikan metadata · playback availability varies by provider</span><a href="https://myanimelist.net/" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a></footer>
+      </div>
     `,
 
     manga: `
-        <div class="flex h-full bg-[#07090f] text-xs overflow-hidden" id="manga-root">
-            <div class="w-[35%] min-w-[280px] border-r border-white/[0.08] flex flex-col bg-black/25">
-                <div class="p-3 border-b border-white/[0.07] bg-black/35 flex gap-2 shrink-0">
-                    <input id="manga-search" class="flex-1 os-input px-3 py-1.5 text-xs cursor-text" placeholder="Search manga..." onkeydown="if(event.key==='Enter') os.mangaSearch()">
-                    <button type="button" onclick="os.mangaSearch()" class="os-btn-primary px-3 py-1.5 text-xs cursor-none hover-target">Search</button>
-                </div>
-                <div class="px-3 py-2 border-b border-white/[0.06] flex gap-1.5">
-                    <button type="button" onclick="os.mangaTrending()" class="os-btn text-emerald-300 cursor-none hover-target">Top Rated</button>
-                    <button type="button" onclick="os.mangaRenderList()" class="os-btn cursor-none hover-target">Reading List</button>
-                </div>
-                <div id="manga-results" class="flex-1 overflow-y-auto p-2.5 space-y-2"></div>
-            </div>
-            <div class="flex-1 min-w-0 flex flex-col">
-                <div id="manga-detail" class="flex-1 overflow-y-auto select-text">
-                    <div class="h-full flex items-center justify-center text-center text-gray-400 p-6">
-                        <div class="max-w-xs space-y-2">
-                            <div class="text-3xl">📖</div>
-                            <div class="text-white font-display font-bold text-base">Manga Reader</div>
-                            <div class="text-xs text-gray-500 leading-relaxed">Browse top manga, save titles to your reading list, and read available MangaDex chapters inline.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div id="manga-root" class="catalog-studio" data-app-design="2" data-pane="list" data-workspace-owned-tools>
+        <header class="catalog-heading"><div><h2>Manga library</h2><p>Discover a title. Keep your place.</p></div><span id="manga-status" class="catalog-status" role="status">Jikan / MyAnimeList catalog</span></header>
+        <form class="catalog-search" onsubmit="event.preventDefault();os.mangaSearch()"><label class="sr-only" for="manga-search">Search manga</label><input class="os-input" id="manga-search" type="search" maxlength="200" placeholder="Title or keyword"><button type="submit" class="os-btn os-btn-primary">Search</button></form>
+        <div class="catalog-filterbar"><nav aria-label="Manga library collections"><button type="button" class="os-btn" data-catalog-feed="top" onclick="os.mangaTrending()">Discover</button><button type="button" class="os-btn" data-catalog-feed="saved" onclick="os.mangaRenderList()">Reading list <span id="manga-saved-count">0</span></button></nav><span id="manga-result-count" aria-live="polite"></span></div>
+        <nav class="catalog-views" aria-label="Manga library views"><button type="button" data-pane-target="list" aria-controls="manga-results" aria-pressed="true" onclick="os.catalogSetView('manga','list')">Browse</button><button type="button" data-pane-target="detail" aria-controls="manga-detail" aria-pressed="false" onclick="os.catalogSetView('manga','detail')">Details</button></nav>
+        <div class="catalog-workspace"><section id="manga-results" class="catalog-results" tabindex="0" aria-label="Manga library results"></section><section id="manga-detail" class="catalog-detail" tabindex="0" aria-label="Selected manga"><div class="catalog-empty"><i data-lucide="book-open" aria-hidden="true"></i><h3>Choose a title</h3><p>Open a title to save it, read the synopsis or find available English chapters.</p></div></section></div>
+        <footer class="catalog-footer"><span>Reading list stays in this browser · chapter availability varies</span><button type="button" class="os-btn" onclick="os.mangaExportList()">Export list</button><a href="https://mangadex.org/" target="_blank" rel="noopener noreferrer">MangaDex ↗</a></footer>
+      </div>
     `,
 
     memes: `
@@ -319,7 +286,7 @@ Object.assign(WindowContents, {
                 <div class="flex items-center gap-1.5 shrink-0">
                     <div class="relative">
                         <span class="text-gray-500 font-mono text-[11px] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none">r/</span>
-                        <input id="memes-custom-sub" type="text" placeholder="earthporn, cats..."
+                        <input id="memes-custom-sub" aria-label="Subreddit names" type="text" placeholder="earthporn, cats..."
                             class="os-input pl-6 pr-2.5 py-1 w-32 text-xs cursor-text"
                             onkeydown="if(event.key==='Enter' && this.value.trim()) os.setMemeSubreddit(this.value.trim().replace(/^r\\//i,''))">
                     </div>
@@ -368,7 +335,7 @@ Object.assign(WindowContents, {
 
     weather: `
         <div id="weather-root" class="weather-studio">
-          <header class="studio-app-heading"><div><span class="studio-eyebrow">OUTSIDE / AT A GLANCE</span><h2>A clearer forecast.</h2><p>Weather, rain chances and air quality for a place you choose.</p></div></header>
+          <header class="studio-app-heading"><div><h2>Weather forecast</h2><p>Weather, rain chances and air quality for a place you choose.</p></div></header>
           <form class="weather-tools" onsubmit="event.preventDefault();os.searchWeather(document.getElementById('weather-search-city').value)">
             <input id="weather-search-city" aria-label="Search city" placeholder="Find a city…" maxlength="120" required><button class="os-btn" type="submit">Find city</button><button type="button" class="os-btn" onclick="os.resetWeatherLocation()">Use device location</button><button type="button" class="os-btn" onclick="os.initWeatherStation(true)">Refresh</button><button id="weather-unit" type="button" class="os-btn" aria-label="Toggle Celsius and Fahrenheit" onclick="os.toggleWeatherUnit()">°C</button>
           </form>

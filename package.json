@@ -6,9 +6,19 @@
     "dev": "python3 scripts/serve.py --host 0.0.0.0 --port 4174",
     "test:server": "python3 -m unittest discover -s tests -p test_wallpaper_server.py",
     "metadata": "python3 scripts/generate-project-metadata.py",
-    "icons:dark": "python3 scripts/generate-dark-icons.py"
+    "icons:dark": "python3 scripts/generate-dark-icons.py",
+    "build:ui": "node scripts/build-ui.mjs",
+    "test:browser": "node scripts/test-workspaces-browser.mjs",
+    "test:browser:design": "node scripts/test-design-browser.mjs",
+    "test:browser:readers": "node scripts/test-readers-browser.mjs",
+    "test:browser:materials": "node scripts/test-materials-browser.mjs",
+    "test:browser:catalogs": "node scripts/test-catalogs-browser.mjs"
   },
   "devDependencies": {
-    "jsdom": "26.1.0"
+    "gsap": "3.12.2",
+    "jsdom": "26.1.0",
+    "lucide": "0.468.0",
+    "tailwindcss": "3.4.19",
+    "three": "0.128.0"
   }
 }

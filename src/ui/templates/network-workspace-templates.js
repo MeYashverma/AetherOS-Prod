@@ -5,15 +5,15 @@ Object.assign(WindowContents, {
     `,
 
     feed: `
-        <div class="news-studio" id="signal-feed-root">
-          <header class="studio-app-heading"><div><span class="studio-eyebrow">THE READING ROOM</span><h2>A fresh perspective.</h2><p>Technology, ideas and open source · public API digests, not a custom RSS subscription client.</p></div><button class="os-btn" type="button" onclick="os.initSignalFeed(true)">Refresh sources</button></header>
+        <div class="news-studio" id="signal-feed-root" data-pane="list">
+          <header class="studio-app-heading"><div><h2>News &amp; saved stories</h2><p>Technology, ideas and open source · public API digests, not a custom RSS subscription client.</p></div><button class="os-btn" type="button" onclick="os.initSignalFeed(true)">Refresh sources</button></header>
           <div class="news-source-overview" id="feed-source-health" aria-label="Feed source availability"></div>
           <div class="news-toolbar"><div class="os-segmented" id="feed-source-tabs">
             <button type="button" data-feed-src="all" onclick="os.feedSetSource('all')" class="os-seg-btn active">All</button><button type="button" data-feed-src="hn" onclick="os.feedSetSource('hn')" class="os-seg-btn">HN</button><button type="button" data-feed-src="devto" onclick="os.feedSetSource('devto')" class="os-seg-btn">DEV</button><button type="button" data-feed-src="github" onclick="os.feedSetSource('github')" class="os-seg-btn">GitHub</button><button type="button" data-feed-src="reddit" onclick="os.feedSetSource('reddit')" class="os-seg-btn">Reddit</button><button type="button" data-feed-src="saved" onclick="os.feedSetSource('saved')" class="os-seg-btn">Saved <span id="feed-saved-count">0</span></button></div>
             <input id="feed-search-input" aria-label="Filter stories" placeholder="Find in stories…" oninput="os.feedSetSearch(this.value)"><button type="button" class="os-btn" id="feed-unread" aria-pressed="false" onclick="os.feedToggleUnread(this)">Unread only</button><button type="button" class="os-btn" onclick="os.feedExportSaved()">Export saved</button>
           </div>
           <p id="feed-status" class="news-status" role="status">Saved links stay in this browser · read/unread state lasts for this tab</p>
-          <div class="news-workspace"><section id="signal-stream-container" tabindex="0" aria-label="Story list"></section><section id="feed-reader-pane" tabindex="0" aria-label="Article reader"></section></div>
+          <nav class="workspace-pane-nav" aria-label="News views"><button type="button" data-pane-target="list" aria-controls="signal-stream-container" aria-pressed="true" onclick="os.feedSetView('list')">Stories</button><button type="button" data-pane-target="reader" aria-controls="feed-reader-pane" aria-pressed="false" onclick="os.feedSetView('reader')">Reader</button></nav><div class="news-workspace"><section id="signal-stream-container" tabindex="0" aria-label="Story list"></section><section id="feed-reader-pane" tabindex="0" aria-label="Article reader"></section></div>
           <footer class="news-footer"><span id="signal-sources-lbl">Waiting for public feeds</span><span id="signal-buffer-count">0 stories</span></footer>
         </div>
     `,
@@ -38,7 +38,7 @@ Object.assign(WindowContents, {
                         <div class="relative min-w-0">
                             <iframe id="floor796-frame" title="Floor796 Blob Bridge" src="about:blank" class="absolute inset-0 w-full h-full border-0 bg-[#101014]" style="pointer-events:auto!important;cursor:auto!important;" allow="fullscreen; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
                             <div id="floor796-guide" class="absolute left-4 top-4 w-[360px] max-w-[calc(100%-2rem)] rounded-2xl border border-white/10 bg-black/80 backdrop-blur-xl shadow-os-panel p-4 text-[10px] text-gray-400 space-y-3">
-                                <div class="flex items-start justify-between gap-3"><div><div class="text-yellow-200 font-display uppercase tracking-widest text-base">Iframe Workaround</div><div class="text-gray-600 uppercase tracking-[0.2em] text-[8px]">floor796.com blocks normal embedding</div></div><button onclick="os.floor796ToggleGuide(false)" class="text-gray-500 hover:text-white cursor-none hover-target"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                                <div class="flex items-start justify-between gap-3"><div><div class="text-yellow-200 font-display uppercase tracking-widest text-base">Iframe Workaround</div><div class="text-gray-600 uppercase tracking-[0.2em] text-[8px]">floor796.com blocks normal embedding</div></div><button aria-label="Close panorama guide" onclick="os.floor796ToggleGuide(false)" class="text-gray-500 hover:text-white cursor-none hover-target"><i data-lucide="x" class="w-4 h-4"></i></button></div>
                                 <p class="leading-relaxed select-text">Floor796 sends <span class="text-white">frame-ancestors 'self'</span>, so a normal iframe is expected to fail. Best first try: <span class="text-cyan-200">Live Rewrite</span>, which fetches the small live shell and rewrites it into a same-frame srcdoc app. Use Upload/Saved for the huge offline mirror.</p>
                                 <div class="rounded-lg bg-yellow-400/10 border border-yellow-400/20 p-2 text-yellow-100/80">The online mirror is huge (~180 MB). Uploading your local copy avoids the long network download. AetherOS stores it in IndexedDB, so after refresh use Saved (or it auto-restores when possible).</div>
                                 <div class="grid grid-cols-2 gap-2"><button onclick="os.floor796LoadLiveRewrite()" class="py-2 rounded bg-cyan-300 text-black font-bold uppercase text-[10px] cursor-none hover-target">Live Rewrite</button><button onclick="os.floor796PickLocalMirror()" class="py-2 rounded bg-green-400 text-black font-bold uppercase text-[10px] cursor-none hover-target">Upload Local</button><button onclick="os.floor796LoadBlobBridge()" class="py-2 rounded bg-yellow-300 text-black font-bold uppercase text-[10px] cursor-none hover-target">Download Bridge</button><button onclick="os.floor796LoadIntel()" class="py-2 rounded bg-white/10 border border-white/10 text-white uppercase text-[10px] cursor-none hover-target">Load Intel</button></div>
@@ -51,7 +51,7 @@ Object.assign(WindowContents, {
                         </div>
                         <div class="border-l border-white/10 bg-black/50 flex flex-col min-w-0">
                             <div class="p-3 border-b border-white/10"><div class="text-yellow-200 uppercase tracking-widest text-[9px]">Scene Intel</div><div id="floor796-intel-summary" class="text-gray-500 text-[10px] mt-1">Awaiting changelog scan...</div></div>
-                            <div class="p-2 border-b border-white/5"><input id="floor796-search" oninput="os.floor796RenderIntel(this.value)" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1.5 text-[10px] text-white outline-none cursor-text" placeholder="Filter updates / refs..."></div>
+                            <div class="p-2 border-b border-white/5"><input id="floor796-search" aria-label="Filter panorama updates and references" oninput="os.floor796RenderIntel(this.value)" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1.5 text-[10px] text-white outline-none cursor-text" placeholder="Filter updates / refs..."></div>
                             <div id="floor796-intel-list" class="flex-1 overflow-y-auto p-2 space-y-2 text-[10px]"><div class="text-gray-600 p-3 text-center">Press Intel to load recent updates.</div></div>
                         </div>
                     </div>
@@ -71,7 +71,7 @@ Object.assign(WindowContents, {
                     <div class="relative z-10 flex-1 min-h-0 bg-black/35">
                         <iframe id="wplace-frame" title="Wplace Live" src="about:blank" class="absolute inset-0 w-full h-full border-0 bg-black" allow="clipboard-read; clipboard-write; fullscreen; geolocation; web-share" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         <div id="wplace-overlay" class="absolute left-4 top-4 w-80 max-w-[calc(100%-2rem)] rounded-2xl border border-white/10 bg-black/75 backdrop-blur-xl shadow-os-panel p-4 text-[10px] text-gray-400 space-y-3">
-                            <div class="flex items-start justify-between gap-3"><div><div class="text-fuchsia-200 font-display uppercase tracking-widest text-base">Wplace Bridge</div><div class="text-gray-600 uppercase tracking-[0.2em] text-[8px]">https://wplace.live/</div></div><button onclick="os.wplaceToggleOverlay(false)" class="text-gray-500 hover:text-white cursor-none hover-target"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                            <div class="flex items-start justify-between gap-3"><div><div class="text-fuchsia-200 font-display uppercase tracking-widest text-base">Wplace Bridge</div><div class="text-gray-600 uppercase tracking-[0.2em] text-[8px]">https://wplace.live/</div></div><button aria-label="Close canvas guide" onclick="os.wplaceToggleOverlay(false)" class="text-gray-500 hover:text-white cursor-none hover-target"><i data-lucide="x" class="w-4 h-4"></i></button></div>
                             <p class="leading-relaxed select-text">This module embeds Wplace Live as an interactive external canvas. If the site or browser blocks iframe embedding, use <span class="text-white">Open Live</span>; the module still keeps a launcher/status panel inside AetherOS.</p>
                             <div class="grid grid-cols-2 gap-2"><div class="rounded-lg bg-white/[0.04] border border-white/5 p-2"><div class="text-gray-600 uppercase text-[8px]">Mode</div><div class="text-white">Live iframe</div></div><div class="rounded-lg bg-white/[0.04] border border-white/5 p-2"><div class="text-gray-600 uppercase text-[8px]">Fallback</div><div class="text-white">External launch</div></div></div>
                             <div class="flex gap-2"><button onclick="os.wplaceLoad()" class="flex-1 py-2 rounded bg-white text-black font-bold uppercase text-[10px] cursor-none hover-target">Start Embed</button><button onclick="os.wplaceOpenExternal()" class="flex-1 py-2 rounded bg-white/10 border border-white/10 text-white uppercase text-[10px] cursor-none hover-target">Open Tab</button></div>
@@ -82,7 +82,7 @@ Object.assign(WindowContents, {
 
     browser: `
         <div class="flex flex-col h-full bg-[#07090f] overflow-hidden text-xs" id="browser-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">READ / COLLECT / EXPLORE</span><h2>A quieter place to read.</h2><p>Wikipedia reader, optional site embeds and saved links. Other sites may block embedding.</p></div><button type="button" class="os-btn" onclick="os.browserShowHome()">New tab</button></header>
+            <header class="studio-app-heading"><div><h2>Web reader</h2><p>Wikipedia reader, optional site embeds and saved links. Other sites may block embedding.</p></div><button type="button" class="os-btn" onclick="os.browserShowHome()">New tab</button></header>
             <div class="flex items-center gap-1.5 px-3 py-2 border-b border-white/[0.07] bg-black/50 shrink-0">
                 <button type="button" onclick="os.browserNav('back')" id="browser-btn-back" aria-label="Back" title="Back" disabled
                     class="os-btn px-2 py-1.5 hover-target cursor-none disabled:opacity-35">
@@ -131,7 +131,7 @@ Object.assign(WindowContents, {
                         <div class="flex gap-2 mt-1">
                             <div class="flex-1 relative">
                                 <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"></i>
-                                <input id="browser-search-big" type="text"
+                                <input id="browser-search-big" aria-label="Search the web or enter a URL" type="text"
                                     class="w-full os-input pl-10 pr-4 py-2.5 text-sm cursor-text"
                                     placeholder="Search the web or Wikipedia..."
                                     onkeydown="if(event.key==='Enter') os.browserSearch(this.value)">
@@ -202,7 +202,7 @@ Object.assign(WindowContents, {
                 <div class="p-2.5 border-b border-white/[0.07] bg-black/35 space-y-2">
                     <div class="relative">
                         <i data-lucide="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500"></i>
-                        <input type="text" id="flight-radar-search"
+                        <input type="text" id="flight-radar-search" aria-label="Filter flights by callsign or country"
                             class="w-full os-input py-1.5 pl-8 pr-2.5 text-xs cursor-text"
                             placeholder="Callsign, country, ICAO..."
                             oninput="os.filterFlights(this.value)">
@@ -359,7 +359,7 @@ Object.assign(WindowContents, {
                             <span id="market-conv-sym" class="text-gray-300 font-mono font-semibold text-[11px]">BTC</span>
                             <span class="text-gray-500">=</span>
                             <span class="text-gray-400 font-mono">$</span>
-                            <input id="market-conv-usd" type="number" step="any" oninput="os.marketConvert('usd')" class="os-input w-32 py-1 px-2 text-xs font-mono tabular-nums">
+                            <input id="market-conv-usd" aria-label="Amount in US dollars" type="number" step="any" oninput="os.marketConvert('usd')" class="os-input w-32 py-1 px-2 text-xs font-mono tabular-nums">
                             <span class="text-gray-400 font-mono text-[11px]">USD</span>
                         </div>
                         <span class="text-[11px] text-gray-500" id="market-feed-note">Binance Vision REST + Live WebSocket</span>
@@ -518,7 +518,7 @@ Object.assign(WindowContents, {
 
     filemanager: `
         <div class="fm-shell flex flex-col h-full bg-[#07090f] text-xs overflow-hidden relative select-none" id="filemanager-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">YOUR BROWSER ARCHIVE</span><h2>Keep the useful things.</h2><p>Notes, uploads and web clips. Browser storage is not your device filesystem or a backup.</p></div></header>
+            <header class="studio-app-heading"><div><h2>Files &amp; clips</h2><p>Notes, uploads and web clips. Browser storage is not your device filesystem or a backup.</p></div></header>
             <div class="os-toolbar">
                 <div class="flex items-center gap-1.5 min-w-0 flex-1">
                     <button type="button" onclick="os.fmGoBack()" class="os-btn px-2 py-1.5 hover-target cursor-none" title="Back"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i></button>
@@ -528,7 +528,7 @@ Object.assign(WindowContents, {
                 <div class="flex items-center gap-1.5 flex-wrap">
                     <div class="w-56 relative">
                         <i data-lucide="search" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400"></i>
-                        <input id="fm-search-input" oninput="os.fmSearch(this.value)" onkeydown="if(event.key==='Enter' && this.value.trim()){os.fmWikiSearch(this.value)}" placeholder="Filter files or Enter for Wiki..." class="w-full os-input pl-8 pr-2.5 py-1.5 text-xs cursor-text">
+                        <input id="fm-search-input" aria-label="Filter files or search Wikipedia" oninput="os.fmSearch(this.value)" onkeydown="if(event.key==='Enter' && this.value.trim()){os.fmWikiSearch(this.value)}" placeholder="Filter files or Enter for Wiki..." class="w-full os-input pl-8 pr-2.5 py-1.5 text-xs cursor-text">
                     </div>
                     <button type="button" onclick="os.fmPromptNewFile && os.fmPromptNewFile()" class="os-btn hover-target cursor-none" title="Create new text/markdown file"><i data-lucide="file-plus" class="w-3.5 h-3.5 text-sky-300"></i> New File</button>
                     <button type="button" onclick="os.fmPromptNewFolder && os.fmPromptNewFolder()" class="os-btn hover-target cursor-none" title="Create new folder"><i data-lucide="folder-plus" class="w-3.5 h-3.5 text-amber-300"></i> New Folder</button>
@@ -594,8 +594,8 @@ Object.assign(WindowContents, {
                 <div class="flex flex-col h-full bg-[#050505] relative overflow-hidden" id="wikiboard-root">
                     <div class="wb-toolbar">
                         <div class="wb-toolbar-search">
-                            <span class="wb-toolbar-search-icon">&#x1F50D;</span>
-                            <input type="text" id="wb-search-input" placeholder="Search Wikipedia article..." onkeydown="if(event.key==='Enter'){os.wikiboard.engine.searchAndSpawn(this.value);this.value='';}">
+                            <i data-lucide="search" class="wb-toolbar-search-icon" aria-hidden="true"></i>
+                            <input type="text" id="wb-search-input" aria-label="Search Wikipedia articles" placeholder="Search Wikipedia article..." onkeydown="if(event.key==='Enter'){os.wikiboard.engine.searchAndSpawn(this.value);this.value='';}">
                         </div>
                         <button onclick="os.wikiboard.engine.addTextNote()" class="wb-toolbar-btn" title="Create a persistent note card">+ Note</button>
                         <button onclick="os.wikiboard.engine.addUrlCard()" class="wb-toolbar-btn" title="Preview any website URL">+ URL</button>
@@ -634,7 +634,7 @@ Object.assign(WindowContents, {
             `,
 
     aetherbridge: `
-                <div class="h-full flex text-xs text-gray-300 overflow-hidden" style="background:linear-gradient(135deg,rgba(7,9,15,0.98),rgba(10,13,22,0.98));position:relative">
+                <div id="bridge-workspace" class="h-full flex text-xs text-gray-300 overflow-hidden" style="background:linear-gradient(135deg,rgba(7,9,15,0.98),rgba(10,13,22,0.98));position:relative">
                     <div class="w-56 shrink-0 flex flex-col border-r border-white/5" style="background:rgba(0,0,0,0.45)">
                         <div class="px-3 py-2.5 border-b border-white/5 flex items-center gap-2">
                             <i data-lucide="radio-tower" class="w-3.5 h-3.5 text-emerald-400"></i>
@@ -658,8 +658,8 @@ Object.assign(WindowContents, {
                         <div class="px-3 py-2 border-b border-white/[0.04]">
                             <div class="text-[8px] text-white/25 uppercase tracking-[0.18em] mb-2">Connect to Device</div>
                             <div class="text-[7px] text-white/25 mb-1.5 leading-relaxed">Enter the connect code shown on the other device's "Start Hosting" panel</div>
-                            <input id="ab-connect-ip" type="text" placeholder="e.g. ab-93a012c6170b" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/40 cursor-text mb-1.5" autocomplete="off">
-                            <input id="ab-connect-name" type="text" placeholder="Device name (optional)" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/40 cursor-text mb-1.5" autocomplete="off">
+                            <input id="ab-connect-ip" aria-label="Device connect code" type="text" placeholder="e.g. ab-93a012c6170b" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/40 cursor-text mb-1.5" autocomplete="off">
+                            <input id="ab-connect-name" aria-label="Device name (optional)" type="text" placeholder="Device name (optional)" class="w-full bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/40 cursor-text mb-1.5" autocomplete="off">
                             <button onclick="os.abConnectToDevice()" class="w-full py-1.5 text-[9px] font-bold uppercase tracking-wider rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-all hover-target cursor-none">Connect</button>
                         </div>
                         <div class="flex-1 overflow-y-auto no-scrollbar px-3 py-2">
@@ -675,21 +675,21 @@ Object.assign(WindowContents, {
                     </div>
                     <div class="flex-1 flex flex-col overflow-hidden">
                         <div class="flex items-center gap-2 px-3 py-2 border-b border-white/5 shrink-0" style="background:rgba(0,0,0,0.3)">
-                            <button onclick="os.abNavBack()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-left" class="w-3 h-3"></i></button>
-                            <button onclick="os.abNavForward()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-right" class="w-3 h-3"></i></button>
-                            <button onclick="os.abNavUp()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-up" class="w-3 h-3"></i></button>
+                            <button aria-label="Previous shared folder" onclick="os.abNavBack()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-left" class="w-3 h-3"></i></button>
+                            <button aria-label="Next shared folder" onclick="os.abNavForward()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-right" class="w-3 h-3"></i></button>
+                            <button aria-label="Parent shared folder" onclick="os.abNavUp()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="arrow-up" class="w-3 h-3"></i></button>
                             <div class="flex-1 flex items-center gap-1.5 bg-black/50 border border-white/8 rounded px-2 py-1">
                                 <i data-lucide="hard-drive" class="w-2.5 h-2.5 text-white/30 shrink-0"></i>
                                 <span class="text-[9px] text-white/40 truncate" id="ab-path-display">No device selected</span>
                             </div>
                             <div class="relative">
                                 <i data-lucide="search" class="w-3 h-3 text-white/30 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                                <input id="ab-search" type="text" placeholder="Search…" oninput="os.abSearch(this.value)" class="bg-black/50 border border-white/8 rounded pl-6 pr-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/30 w-28 cursor-text">
+                                <input id="ab-search" aria-label="Search shared files" type="text" placeholder="Search…" oninput="os.abSearch(this.value)" class="bg-black/50 border border-white/8 rounded pl-6 pr-2 py-1 text-[9px] text-white focus:outline-none focus:border-emerald-500/30 w-28 cursor-text">
                             </div>
-                            <select id="ab-sort" onchange="os.abSort(this.value)" class="bg-black/50 border border-white/8 rounded px-1.5 py-1 text-[9px] text-white/60 focus:outline-none cursor-none">
+                            <select id="ab-sort" aria-label="Sort shared files" onchange="os.abSort(this.value)" class="bg-black/50 border border-white/8 rounded px-1.5 py-1 text-[9px] text-white/60 focus:outline-none cursor-none">
                                 <option value="name">Name</option><option value="size">Size</option><option value="type">Type</option><option value="modified">Modified</option>
                             </select>
-                            <button onclick="os.abRefresh()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
+                            <button aria-label="Refresh shared files" onclick="os.abRefresh()" class="p-1.5 rounded hover:bg-white/8 text-white/35 hover:text-white transition hover-target cursor-none"><i data-lucide="refresh-cw" class="w-3 h-3"></i></button>
                         </div>
                         <div class="flex-1 overflow-y-auto no-scrollbar p-3" id="ab-file-grid">
                             <div id="ab-empty-state" class="h-full flex flex-col items-center justify-center gap-4 text-white/20">
@@ -771,7 +771,7 @@ Object.assign(WindowContents, {
             `,
 
     aetherlink: `
-                <div class="h-full flex text-xs text-gray-300 overflow-hidden" style="background:linear-gradient(135deg,rgba(7,9,16,0.98),rgba(11,9,22,0.98));position:relative">
+                <div id="link-workspace" class="h-full flex text-xs text-gray-300 overflow-hidden" style="background:linear-gradient(135deg,rgba(7,9,16,0.98),rgba(11,9,22,0.98));position:relative">
                     <div class="w-52 shrink-0 flex flex-col border-r border-white/5" style="background:rgba(0,0,0,0.5)">
                         <div class="px-3 py-2.5 border-b border-white/5 flex items-center gap-2">
                             <i data-lucide="link-2" class="w-3.5 h-3.5 text-violet-400"></i>
@@ -786,7 +786,7 @@ Object.assign(WindowContents, {
                             </div>
                             <div class="text-[8px] text-white/25 mb-1">Join with code</div>
                             <div class="flex gap-1">
-                                <input id="al-join-code" type="text" maxlength="9" placeholder="XXXX-XXXX" class="flex-1 bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-violet-500/40 cursor-text font-bold tracking-widest uppercase text-center" autocomplete="off">
+                                <input id="al-join-code" aria-label="Peer session code" type="text" maxlength="9" placeholder="XXXX-XXXX" class="flex-1 bg-black/60 border border-white/10 rounded px-2 py-1 text-[9px] text-white focus:outline-none focus:border-violet-500/40 cursor-text font-bold tracking-widest uppercase text-center" autocomplete="off">
                                 <button onclick="os.alJoinSession()" class="px-2 py-1 rounded bg-violet-500/15 border border-violet-500/30 text-violet-300 text-[8px] hover:bg-violet-500/25 transition hover-target cursor-none">Join</button>
                             </div>
                         </div>
@@ -835,7 +835,7 @@ Object.assign(WindowContents, {
                             <div class="px-3 py-1.5 border-b border-white/[0.04] flex items-center gap-2 shrink-0">
                                 <span class="text-[8px] text-white/30">To:</span>
                                 <select id="al-chat-peer" class="flex-1 bg-black/50 border border-white/8 rounded px-2 py-1 text-[9px] text-white/70 focus:outline-none cursor-none"><option value="">— Select peer —</option></select>
-                                <button onclick="os.alClearChat()" class="p-1 rounded hover:bg-white/5 text-white/25 hover:text-white/50 transition hover-target cursor-none"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                                <button aria-label="Clear chat history" onclick="os.alClearChat()" class="p-1 rounded hover:bg-white/5 text-white/25 hover:text-white/50 transition hover-target cursor-none"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
                             </div>
                             <div class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-2" id="al-chat-messages">
                                 <div class="flex flex-col items-center justify-center h-full gap-3 text-white/20">
@@ -846,9 +846,9 @@ Object.assign(WindowContents, {
                             <div id="al-typing-indicator" class="px-3 py-1 text-[8px] text-white/30 italic hidden"></div>
                             <div class="flex items-end gap-2 px-3 py-2 border-t border-white/5 shrink-0">
                                 <div class="flex-1 bg-black/50 border border-white/8 rounded-xl px-3 py-2 flex items-end gap-2">
-                                    <textarea id="al-chat-input" rows="1" placeholder="Send a message…" class="flex-1 bg-transparent text-[10px] text-white resize-none focus:outline-none cursor-text" style="max-height:80px" oninput="os.alChatInputChange(this)" onkeydown="os.alChatKeydown(event)"></textarea>
-                                    <button onclick="os.alToggleEmoji()" class="text-white/30 hover:text-yellow-300 transition hover-target cursor-none"><i data-lucide="smile" class="w-3.5 h-3.5"></i></button>
-                                    <button onclick="os.alAttachFile()" class="text-white/30 hover:text-violet-300 transition hover-target cursor-none"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i></button>
+                                    <textarea id="al-chat-input" aria-label="Message to connected peers" rows="1" placeholder="Send a message…" class="flex-1 bg-transparent text-[10px] text-white resize-none focus:outline-none cursor-text" style="max-height:80px" oninput="os.alChatInputChange(this)" onkeydown="os.alChatKeydown(event)"></textarea>
+                                    <button aria-label="Choose emoji" onclick="os.alToggleEmoji()" class="text-white/30 hover:text-yellow-300 transition hover-target cursor-none"><i data-lucide="smile" class="w-3.5 h-3.5"></i></button>
+                                    <button aria-label="Attach file" onclick="os.alAttachFile()" class="text-white/30 hover:text-violet-300 transition hover-target cursor-none"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i></button>
                                 </div>
                                 <button onclick="os.alSendMessage()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:rgba(139,92,246,0.25);border:1px solid rgba(139,92,246,0.4)">
                                     <i data-lucide="send" class="w-3.5 h-3.5 text-violet-300"></i>

@@ -1,5 +1,12 @@
 # App audit and implementation boundaries
 
+<!-- docs-visual:start -->
+![App audit and implementation boundaries — evidence & delivery](images/covers/docs-app-audit.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<sub>[Improvements in this change](#improvements-in-this-change) · [Remaining work / acceptance boundaries](#remaining-work--acceptance-boundaries) · [Automatic metadata](#automatic-metadata) · [Per-app findings](#per-app-findings) · [Follow-up: Mac-style lock, author voice & app-wide polish](#follow-up-mac-style-lock-author-voice--app-wide-polish)</sub>
+<!-- docs-visual:end -->
+
 All **48 registered apps** received a static source review. This is not a claim that
 all external APIs, embeds, devices or permission paths were exercised live.
 The same inventory powers About → App guide and each window’s information button.
@@ -18,7 +25,7 @@ The same inventory powers About → App guide and each window’s information bu
 
 ## Remaining work / acceptance boundaries
 
-Permission denial, media cleanup on every error path, relay outages, third-party embed policy changes, large datasets, reduced-capability browsers and full mobile visual QA need ongoing testing. Regex utilities may block the main thread; JWT decode is not signature verification. Provider credentials stored in the browser are not secrets. No external provider uptime or universal 60 FPS guarantee is made.
+Permission denial, media cleanup on every error path, relay outages, third-party embed policy changes, large datasets, reduced-capability browsers and full mobile visual QA need ongoing testing. The regex tester requires a Web Worker and stops it after 750 ms; JWT decode is not signature verification. Provider credentials stored in the browser are not secrets. No external provider uptime or universal 60 FPS guarantee is made.
 
 ## Automatic metadata
 
@@ -26,294 +33,296 @@ Run `python3 scripts/generate-project-metadata.py` at build/release time. It rea
 
 ## Per-app findings
 
+These entries are synchronized with `assets/app-audit.json`. They describe
+source-level capability, not successful live-provider or device checks.
+
 ### System Settings (`settings`) · local
 
-Implementation: `src/modules/shell-and-theme.js`. Local preferences, feature gates, themes and optional wallpaper adapters.
+[Implementation](../src/modules/shell-and-theme.js). Local preferences, feature gates, themes and optional wallpaper adapters.
 
-**Boundary / follow-up:** Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend.
+**Boundary:** Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend.
 
 ### About AetherOS (`about`) · local
 
-Implementation: `src/ui/about-system.js`. Registry-derived app guide, measured browser capabilities and Git/GitHub commit history.
+[Implementation](../src/ui/about-system.js). Registry-derived app guide, measured browser capabilities and Git/GitHub commit history.
 
-**Boundary / follow-up:** Build metadata is a snapshot; GitHub history may be cached or unavailable. No invented hardware or performance guarantees.
+**Boundary:** Build metadata is a snapshot; GitHub history may be cached or unavailable. No invented hardware or performance guarantees.
 
 ### Terminal (`terminal`) · local
 
-Implementation: `src/modules/diagnostics-and-tasks.js`. JavaScript command dispatcher operating on the browser VFS.
+[Implementation](../src/modules/diagnostics-and-tasks.js). JavaScript command dispatcher operating on the browser VFS.
 
-**Boundary / follow-up:** Not a Unix shell; cannot execute host commands or inspect operating-system processes.
+**Boundary:** JavaScript command console, not a Unix shell. The ping command is an HTTP timing probe, not ICMP or a reachability guarantee. Cannot execute host commands or inspect OS processes.
 
 ### Files (`filemanager`) · hybrid
 
-Implementation: `src/modules/workspace-apps.js`. IndexedDB files, uploads, previews and Wikipedia imports.
+[Implementation](../src/modules/workspace-apps.js). IndexedDB files, uploads, previews and Wikipedia imports.
 
-**Boundary / follow-up:** Storage can be evicted, denied or session-only; export backups. Not access to arbitrary host files.
+**Boundary:** Browser storage may be denied or evicted; saves await transaction results and disclose session-only fallback. Nested file paths and custom empty folders are mounted from stored data. No host filesystem access, trash, undo deletion, or recursive folder deletion.
 
 ### WikiBoard (`wikiboard`) · hybrid
 
-Implementation: `src/modules/workspace-apps.js`. WikiBoardEngine DOM/SVG research canvas with Wikipedia requests.
+[Implementation](../src/modules/workspace-apps.js). WikiBoardEngine DOM/SVG research canvas, validated HTTP(S)/YouTube additions and editable v2 JSON board export.
 
-**Boundary / follow-up:** External content can fail; verify graph persistence and large-board performance.
+**Boundary:** Browser storage is not a backup; failed saves are reported. Remote card content may be blocked and imported board content should be trusted.
 
 ### Web Browser (`browser`) · embed
 
-Implementation: `src/modules/web-and-feeds.js`. Iframe navigation plus a reader/clipper.
+[Implementation](../src/modules/web-and-feeds.js). Iframe navigation plus a reader/clipper.
 
-**Boundary / follow-up:** Sites can refuse framing; not a full isolated browser. External sites receive requests.
+**Boundary:** Reader/embed workspace, not a complete browser. HTTP(S) URLs only; per-tab navigation works within the reader. Public relays require per-URL consent and can see the full URL. Third-party embeds may be blocked. External favicon services may receive domains.
 
 ### Music & Podcasts (`media`) · hybrid
 
-Implementation: `src/modules/media-and-lyrics.js`. Music-theater player adapters, podcast/audio playback, LRCLIB and Last.fm metadata.
+[Implementation](../src/modules/media-and-lyrics.js). Music-theater player adapters, podcast/audio playback, LRCLIB and Last.fm metadata.
 
-**Boundary / follow-up:** External presence is not a playback clock. Missing lyrics do not imply an instrumental track. Legacy visual meter is not an FFT.
+**Boundary:** External presence is not a playback clock. Missing lyrics do not imply an instrumental track. Legacy visual meter is not an FFT.
 
 ### Stickers & Profiles (`stickers`) · network
 
-Implementation: `src/modules/media-library.js`. Manual StickersAPI media search with licensed-source links and fallbacks.
+[Implementation](../src/modules/media-library.js). Manual StickersAPI media search with source links and fallbacks.
 
-**Boundary / follow-up:** CDN failures and content moderation depend on providers; automatic reaction matching is heuristic.
+**Boundary:** CDN failures and content moderation depend on providers; automatic reaction matching is heuristic.
 
 ### World Radio (`radiobrowser`) · network
 
-Implementation: `src/modules/radio-and-youtube.js`. Radio Browser station directory and HTML audio streams.
+[Implementation](../src/modules/radio-and-youtube.js). Radio Browser directory, latest-search-wins filtering, browser favorites/export and validated HTTP(S) audio streams.
 
-**Boundary / follow-up:** Station counts are not guaranteed; browser codec, HTTPS, CORS and autoplay restrictions apply.
+**Boundary:** Unknown bitrates remain unknown. Stream URLs may be blocked, unavailable or insecure. Browser storage failures are reported; a flat visualizer means audio analysis is unavailable, not simulated audio.
 
 ### Weather (`weather`) · network
 
-Implementation: `src/modules/space-and-weather.js`. Open-Meteo forecast and air-quality requests.
+[Implementation](../src/modules/space-and-weather.js). Explicit city match selection or permission-based device coordinates; Open-Meteo forecast/AQI with local-time hourly/daily views, units, timeout/cancellation and labelled cached fallback.
 
-**Boundary / follow-up:** Forecasts are model output, not a personal weather sensor; location requires consent or manual entry.
+**Boundary:** Live provider access not verified in this sandbox. Forecast models are not local sensors or severe-weather alerts. Optional AQI may be unavailable; cached refresh failures are labelled. Selected coordinates are browser-stored and shared with Open-Meteo on requests. No silent IP lookup/default local city.
 
 ### News & RSS (`feed`) · network
 
-Implementation: `src/modules/web-and-feeds.js`. HN, Dev.to, GitHub, Reddit and RSS retrieval.
+[Implementation](../src/modules/web-and-feeds.js). Curated HN/DEV/GitHub/Reddit API reading room with per-source cached/error states, safe plain-text reader, tab-session read filters, validated saved links/export and awaited visible-text clipping.
 
-**Boundary / follow-up:** RSS/CORS relays and provider rate limits can fail; verify source timestamps before calling data live.
+**Boundary:** Not a general RSS subscription client. Source APIs may be blocked, rate-limited or unavailable; live access not verified here. DEV preview is bounded plain Markdown; HN is a partial discussion, other sources summaries. Saved links are not offline articles; browser storage can fail. Shared shell digest scheduling remains active when enabled.
 
 ### Activity & Speed (`sysmon`) · local
 
-Implementation: `src/modules/diagnostics-and-tasks.js`. requestAnimationFrame deltas, optional JS heap/storage/battery APIs and network speed requests.
+[Implementation](../src/modules/diagnostics-and-tasks.js). requestAnimationFrame deltas, optional JS heap/storage/battery APIs and network speed requests.
 
-**Boundary / follow-up:** Measures this page, not host CPU/RAM. Missing metrics must remain unavailable; speed tests transfer data.
+**Boundary:** Measures this page, not host CPU/RAM. Missing metrics must remain unavailable; speed tests transfer data.
 
 ### Task Manager (`taskmanager`) · local
 
-Implementation: `src/modules/diagnostics-and-tasks.js`. Window registry and optional page-wide JS heap inspection.
+[Implementation](../src/modules/diagnostics-and-tasks.js). Native window inventory with confirmed close/focus actions, bounded measured browser-page heap/DOM/timer-delay history, pause/resume and JSON report export.
 
-**Boundary / follow-up:** Windows are not OS processes; per-app RAM is not observable. Shared heap cannot be attributed to individual apps.
+**Boundary:** Not an OS process manager: no per-app CPU or RAM, and window close is not a device process kill. Heap is an optional browser estimate; callback delay includes timer scheduling/throttling effects. Session-only history, skipped while hidden or paused. Export includes open window titles.
 
 ### Focus & Soundscapes (`focus`) · local
 
-Implementation: `src/modules/focus-and-devpad.js`. Pomodoro/session state and generated WebAudio soundscapes.
+[Implementation](../src/modules/focus-and-devpad.js). Pomodoro/session state and generated WebAudio soundscapes.
 
-**Boundary / follow-up:** Soundscapes are synthesis, not live environmental recordings; background tab throttling can affect timing.
+**Boundary:** Timer uses wall-clock deadlines while this page is running; closing/reloading ends the timer. Noise and two-tone pads are synthesized locally, not recordings or validated health interventions. Browser storage may be unavailable.
 
 ### Dev Studio (`devpad`) · local
 
-Implementation: `src/modules/focus-and-devpad.js`. Markdown editor and JSON/Base64/JWT/regex/SHA tools.
+[Implementation](../src/modules/focus-and-devpad.js). Markdown editor and JSON/Base64/JWT/regex/SHA tools.
 
-**Boundary / follow-up:** Decoding JWT does not verify its signature; untrusted regex can block the main thread. Review Markdown sanitization.
+**Boundary:** JWT decoding does not verify signatures. Regex runs in a worker with a 750 ms timeout and bounded input/output. Markdown is a limited renderer. Browser storage is not a backup; export important documents.
 
 ### Kanban Board (`kanban`) · local
 
-Implementation: `src/modules/power-tools.js`. Saved boards/cards, priorities, drag-and-drop and export.
+[Implementation](../src/modules/power-tools.js). Saved boards/cards, priorities, drag-and-drop and export.
 
-**Boundary / follow-up:** Drag-and-drop needs a keyboard alternative; browser-only persistence is not team synchronization.
+**Boundary:** Local single-browser board, not multi-user collaboration. Edits, moves and one-level deletion undo are supported; use Markdown export as a backup. Storage errors leave data session-only.
 
 ### Photo Booth (`photobooth`) · local
 
-Implementation: `src/modules/native-media-studios.js`. getUserMedia capture, real canvas filters and exports.
+[Implementation](../src/modules/native-media-studios.js). Opt-in video capture, local image import, nine canvas effects, cancellable countdown/strips, session gallery, PNG download and awaited Files saves.
 
-**Boundary / follow-up:** Camera permission and a secure context are required. Procedural preview is a demo, not camera input. Pending camera requests are invalidated on close and their tracks are stopped.
+**Boundary:** Camera requires permission and a secure context; physical webcam not certified. Clearly labelled procedural demo is not camera input. Creative filters are not thermal or medical imaging. Last 12 captures are session-only until downloaded or durably saved; import is limited to 10 MiB/16 MP (pixel check after decoding). Close invalidates requests and stops camera tracks.
 
 ### SynthPad Studio (`synthstudio`) · local
 
-Implementation: `src/modules/native-media-studios.js`. WebAudio synthesis, sequencer and oscillator display.
+[Implementation](../src/modules/native-media-studios.js). Local Web Audio one-shot instruments, live output waveform, editable 16-step drum grid, look-ahead audio clock, master gain, validated pattern save/import/export.
 
-**Boundary / follow-up:** Procedural audio is intentional, not a recording; timing may drift when backgrounded.
+**Boundary:** Synthesised tones/noise, not sampled instruments or a DAW. Starts with an empty pattern; named grooves are examples. Patterns are session-only until saved in browser or exported as JSON, not audio. No recording, MIDI or held-note envelopes. Playback stops on close or hidden tab; browser audio and background policies apply. Headless output verified, not real-device listening/latency certification.
 
 ### Photopea Studio (`photopea`) · embed
 
-Implementation: `src/modules/opensource-webapps-suite.js`. Official Photopea iframe and postMessage file bridge.
+[Implementation](../src/modules/opensource-webapps-suite.js). Explicit Photopea connection, ready-message-gated canvas presets and bounded local-file bridge, requested PNG/WebP export, awaited Files save and retained download.
 
-**Boundary / follow-up:** Third-party editor, not a native implementation. Uploaded content goes to the iframe; bridge now checks exact origin and source.
+**Boundary:** Third-party editor, not native; opened files are shared with its iframe. Live provider availability unverified. Exact source/origin checks and 25 MiB limits apply. Raster exports do not preserve layers; use provider PSD save. Timeout disables bridge until reload. External links do not transfer unsaved editor state.
 
 ### Whiteboard Studio (`whiteboard`) · embed
 
-Implementation: `src/modules/opensource-webapps-suite.js`. Excalidraw, diagrams.net and tldraw embeds.
+[Implementation](../src/modules/opensource-webapps-suite.js). Explicit visual selection of Excalidraw, diagrams.net or tldraw; diagrams.net ready handshake, validated editable XML import/download and awaited Files saving.
 
-**Boundary / follow-up:** Cross-origin persistence and framing policies vary; Draw.io messages require source/origin verification.
+**Boundary:** Third-party embeds with their own privacy/storage/framing policies; no live provider certification. Excalidraw/tldraw use provider save/export controls. Only diagrams.net XML is bridged (2 MiB, no DTD/entities). Diagrams remain session-only unless saved/downloaded. Switching/reload may lose provider work. External links do not transfer unsaved state.
 
 ### Retro & 3D Makers (`chiptune`) · embed
 
-Implementation: `src/modules/iconic-web-universes.js`. BeepBox, Blockbench and JSPaint external studios.
+[Implementation](../src/modules/iconic-web-universes.js). BeepBox, Blockbench and JSPaint external studios.
 
-**Boundary / follow-up:** Third-party tools; availability, storage and export formats are controlled by each service.
+**Boundary:** Third-party tools; availability, storage and export formats are controlled by each service.
 
 ### World Museum Gallery (`worldmuseums`) · network
 
-Implementation: `src/modules/live-world-and-science-apis.js`. Art Institute of Chicago and Met Museum object APIs.
+[Implementation](../src/modules/live-world-and-science-apis.js). Three included real public-domain reproductions, optional Art Institute online search, pinned IIIF images/retries, zoom viewer, 50-reference collection, link export and awaited reference saving.
 
-**Boundary / follow-up:** Open-access flags vary per object; retain provenance. Failed image fetches are not missing artworks.
+**Boundary:** Online API may be unreachable (Failed to fetch); included local works remain usable and are never labelled live search results. Included reproductions are browsing-size, not archival downloads; attribution in assets/museum/SOURCES.md. Collection exports/Files saves contain references, not artwork binaries. Empty valid searches remain empty. Live metadata was checked; full remote image availability is unverified.
 
 ### Open Bookshelf (`gutendex`) · network
 
-Implementation: `src/modules/live-world-and-science-apis.js`. Gutendex discovery and Gutenberg reading sources.
+[Implementation](../src/modules/live-world-and-science-apis.js). Gutendex catalog with real Gutenberg covers/pagination, direct bounded Gutenberg text, local TXT reading, typography/themes, progress positions and text export.
 
-**Boundary / follow-up:** Public-domain status varies by jurisdiction; large book loads need cancellation/pagination.
+**Boundary:** Live provider/CORS access not verified here. Direct text can be blocked; no public relays used. 2 MiB text limit is explicit, never silently truncated. Text remains in this tab; saved positions are browser storage, not book backups. Copyright and availability vary by jurisdiction; download counts are not reads.
 
 ### Earth Monitor (`earthpulse`) · hybrid
 
-Implementation: `src/modules/api-earth-archive-oss.js`. USGS earthquake and EONET event APIs with Windy embed.
+[Implementation](../src/modules/api-earth-archive-oss.js). USGS earthquake and NASA EONET observations, responsive coordinate map, event selection, JSON observation export and optional Windy embed.
 
-**Boundary / follow-up:** Not an emergency alert service; refresh time and network status determine freshness.
+**Boundary:** No invented fallback events or hazard magnitudes. Failed requests clear observations; provider tsunami flags are not official warnings. Not an emergency alert service.
 
 ### Space Launches (`spacexhub`) · network
 
-Implementation: `src/modules/api-earth-archive-oss.js`. Launch APIs and astronauts feed.
+[Implementation](../src/modules/api-earth-archive-oss.js). Launch Library 2 upcoming schedule and in-space crew, selected-mission imagery and NET estimate, local/UTC times, static ICS calendar export, optional real-coordinate Atlas handoff.
 
-**Boundary / follow-up:** Schedules change and feeds can be stale; countdown is computed from provider dates, not a confirmed launch guarantee.
+**Boundary:** First 20 provider records per feed, not a complete mission/crew inventory. No fabricated fallback launch or crew. NET is an estimate, not liftoff confirmation; past times say verify status. Refresh failures mark retained real records stale. Calendar files do not update automatically. Live provider availability not certified.
 
 ### 3D Solar System & Sky (`stellarium`) · embed
 
-Implementation: `src/modules/iconic-web-universes.js`. NASA Eyes and Stellarium web embeds.
+[Implementation](../src/modules/iconic-web-universes.js). NASA Eyes and Stellarium web embeds.
 
-**Boundary / follow-up:** Remote simulations/visualizations, not measurements made by AetherOS.
+**Boundary:** Remote simulations/visualizations, not measurements made by AetherOS.
 
 ### Atlas & Landmarks (`georadar`) · hybrid
 
-Implementation: `src/modules/iconic-web-universes.js`. OSM map embeds and geotagged Wikipedia articles.
+[Implementation](../src/modules/iconic-web-universes.js). OSM map embeds and geotagged Wikipedia articles.
 
-**Boundary / follow-up:** Nearby article matches do not guarantee tourist access or precise physical location.
+**Boundary:** Nearby article matches do not guarantee tourist access or precise physical location.
 
 ### World Factbook & FX (`worldfactbook`) · network
 
-Implementation: `src/modules/live-world-and-science-apis.js`. REST Countries, World Bank and currency-rate requests.
+[Implementation](../src/modules/live-world-and-science-apis.js). REST Countries reference browser, World Bank GDP chart with selection-race protection, dated Frankfurter FX and JSON country export.
 
-**Boundary / follow-up:** Country indicators/FX have publication dates; not tick-level financial data.
+**Boundary:** Country and GDP indicators have different reporting dates. Country failures do not substitute sample statistics. FX dates are provider publication dates, not tick-level prices.
 
 ### Archive & DOS Vault (`wayback`) · hybrid
 
-Implementation: `src/modules/api-earth-archive-oss.js`. Archive.org search, Wayback snapshots and DOS embeds.
+[Implementation](../src/modules/api-earth-archive-oss.js). Archive.org search and DOS embeds plus confirmed closest-snapshot Wayback lookup with actual archive dates.
 
-**Boundary / follow-up:** An archive may have no snapshot or block embeds; preserve the actual snapshot date and original link.
+**Boundary:** No navigation is invented when lookup fails or has no snapshot. Archive media is not automatically public domain. Provider framing, sign-in and availability remain outside this client.
 
 ### Winamp + SomaFM (`winamp`) · hybrid
 
-Implementation: `src/modules/opensource-webapps-suite.js`. Webamp integration and SomaFM stream metadata.
+[Implementation](../src/modules/opensource-webapps-suite.js). Webamp/SomaFM deck with provider metadata, curated station fallback, stream mirrors and JSON directory export.
 
-**Boundary / follow-up:** Winamp skin is third-party Webamp, not a rewritten native player; external stream rights and availability vary.
+**Boundary:** Curated station names are not proof that streams work. Unknown listener counts/tracks are labelled unknown; Radio Browser votes are not listeners. Webamp is a third-party player.
 
 ### GitHub Explorer (`ossradar`) · network
 
-Implementation: `src/modules/api-earth-archive-oss.js`. GitHub repository search, tree and README APIs.
+[Implementation](../src/modules/api-earth-archive-oss.js). Live unauthenticated GitHub repository search and encoded Contents API directory/UTF-8 source browsing with ref selection, bounded previews and clipboard actions.
 
-**Boundary / follow-up:** Search ranking is not an objective trending metric; unauthenticated GitHub rate limits apply.
+**Boundary:** Public read-only repos only; unauthenticated GitHub rate limits and directory limits apply. No fake fallback statistics. Binary/non-UTF-8 or >256 KiB sources are not previewed. No Markdown execution/rendering or write operations.
 
 ### Shader Studio (`shadertoy`) · hybrid
 
-Implementation: `src/modules/iconic-web-universes.js`. Local WebGL shader compilation plus optional Shadertoy embeds.
+[Implementation](../src/modules/iconic-web-universes.js). Local WebGL GLSL ES 1.00 workbench, four built-in scenes, explicit compile with preserved last-good output, time/pointer uniforms, bounded preview buffers, draft/import/export, PNG capture and awaited Files save.
 
-**Boundary / follow-up:** WebGL and driver support required. Compilation does not guarantee a particular FPS; shader/program/buffer resources are released on recompile and close. External Shadertoy embeds have separate availability.
+**Boundary:** Single fragment pass only; no textures, buffers or sound compatibility. Trusted GLSL only: expensive shaders can freeze the GPU/tab; Pause is not isolation. Drafts/imports never auto-run. PNG is preview resolution, not source or guaranteed HD. Optional Shadertoy player needs network/framing permission; no live readiness guarantee. Headless WebGL verified, not physical-device GPU certification.
 
 ### Code Sandbox (`codeplay`) · local
 
-Implementation: `src/modules/dev-workbench.js`. Sandboxed srcdoc HTML/CSS/JS and captured console.
+[Implementation](../src/modules/dev-workbench.js). Local HTML/CSS/JS editor with explicit-run opaque-origin sandbox, restrictive preview CSP, captured console, validated editable project import/export and browser draft storage.
 
-**Boundary / follow-up:** Starter metric card uses sample data, now labelled. Source-verified bounded console bridge; user code can still freeze its frame.
+**Boundary:** Only run trusted code: synchronous loops can freeze the tab; Stop is not a CPU interrupt. Preview CSP restricts resource requests, not a network firewall; self-navigation can replace preview. Exported HTML runs without preview restrictions. Drafts are browser storage, not backups; Files may be session-only.
 
 ### Device Sync (`aetherbridge`) · network
 
-Implementation: `src/modules/shell-and-theme.js`. WebRTC device/folder sharing through AetherBridge service.
+[Implementation](../src/modules/shell-and-theme.js). WebRTC device/folder sharing through AetherBridge service.
 
-**Boundary / follow-up:** Requires signaling/peers; DTLS transport is not proof of peer identity or an authenticated filesystem.
+**Boundary:** Requires signaling/peers; DTLS transport is not proof of peer identity or an authenticated filesystem.
 
 ### AetherLink P2P (`aetherlink`) · network
 
-Implementation: `src/modules/shell-and-theme.js`. WebRTC data channels for rooms, chat and transfers.
+[Implementation](../src/modules/shell-and-theme.js). WebRTC data channels for rooms, chat and transfers.
 
-**Boundary / follow-up:** STUN/signaling may fail behind NAT without TURN; room codes are not a complete authentication system.
+**Boundary:** STUN/signaling may fail behind NAT without TURN; room codes are not a complete authentication system.
 
 ### Discord Presence (`presence`) · network
 
-Implementation: `src/modules/web-and-feeds.js`. Lanyard public Discord presence and optional webhook requests.
+[Implementation](../src/modules/web-and-feeds.js). Lanyard public Discord presence and optional webhook requests.
 
-**Boundary / follow-up:** Presence requires Lanyard participation. Webhook URLs are credentials; do not expose them in shared backups.
+**Boundary:** Presence requires Lanyard participation. Webhook URLs are credentials; do not expose them in shared backups.
 
 ### ISS 3D Tracker (`iss`) · hybrid
 
-Implementation: `src/modules/space-and-weather.js`. WhereTheISS position feed on a procedural Three.js globe.
+[Implementation](../src/modules/space-and-weather.js). WhereTheISS observed position and provider trajectory on a procedural Three.js globe, visible feed timestamps/unavailable states.
 
-**Boundary / follow-up:** Globe texture/stars are illustrative; coordinates are feed data, not a precision orbital propagator.
+**Boundary:** Globe textures/stars and broad region labels are illustrative. Missing provider trajectories are cleared, never replaced by invented orbital predictions. Not a precision propagator.
 
 ### NASA Space (`nasa`) · network
 
-Implementation: `src/modules/space-and-weather.js`. NASA APOD, EPIC and related source endpoints.
+[Implementation](../src/modules/space-and-weather.js). NASA APOD, EPIC, Mars and solar-weather viewers with latest-tab-wins rendering and source imagery.
 
-**Boundary / follow-up:** Demo-key limits and per-image copyrights apply; APOD can be video, not always a wallpaper.
+**Boundary:** DEMO_KEY limits, provider failures and image availability apply. Retrying a failed category keeps that category. Third-party media may restrict embedding.
 
 ### Flight Radar (`globe`) · network
 
-Implementation: `src/modules/radar-and-optics.js`. ADS-B provider flights drawn on a geographic viewport.
+[Implementation](../src/modules/radar-and-optics.js). ADS-B provider flights drawn on a geographic viewport.
 
-**Boundary / follow-up:** Not navigation/safety equipment; provider coverage, latency and rate limits apply. Network errors must not synthesize aircraft.
+**Boundary:** Not navigation/safety equipment; provider coverage, latency and rate limits apply. Network errors must not synthesize aircraft.
 
 ### Crypto Markets (`market`) · network
 
-Implementation: `src/modules/radar-and-optics.js`. CoinGecko crypto prices and chart history.
+[Implementation](../src/modules/radar-and-optics.js). Binance Vision historical OHLC and WebSocket candles with Kraken historical fallback, symbol/interval race protection and JSON candle export.
 
-**Boundary / follow-up:** Delayed provider data, not executable quotes or investment advice; verify rate-limit and stale states.
+**Boundary:** History and quotes may be delayed or unavailable. Switching symbols clears previous candles. Not executable quotes or investment advice; different provider quote currencies can differ.
 
 ### Arcade (`games`) · embed
 
-Implementation: `src/modules/anime-and-tv.js`. External web-game embeds.
+[Implementation](../src/modules/anime-and-tv.js). External web-game embeds.
 
-**Boundary / follow-up:** Browser framing, input and availability vary; not locally implemented games.
+**Boundary:** Browser framing, input and availability vary; not locally implemented games.
 
 ### Retro TV (`ytchtv`) · embed
 
-Implementation: `src/modules/anime-and-tv.js`. Curated video channels and YouTube embeds.
+[Implementation](../src/modules/anime-and-tv.js). Curated video channels and YouTube embeds.
 
-**Boundary / follow-up:** Curated playlists are not live television; no playback clock without a player adapter.
+**Boundary:** Curated playlists are not live television; no playback clock without a player adapter.
 
 ### Reddit Gallery (`memes`) · network
 
-Implementation: `src/modules/web-and-feeds.js`. Reddit image feeds and lightbox.
+[Implementation](../src/modules/web-and-feeds.js). Reddit image feeds and lightbox.
 
-**Boundary / follow-up:** Reddit can block anonymous browser requests; source content moderation/licensing varies.
+**Boundary:** Reddit can block anonymous browser requests; source content moderation/licensing varies.
 
 ### Anime (`anime`) · network
 
-Implementation: `src/modules/anime-and-tv.js`. Anime metadata search, seasons, trailers and external links.
+[Implementation](../src/modules/anime-and-tv.js). Jikan/MyAnimeList discovery with latest-query-wins search/details and explicit result selection, trailers and source links.
 
-**Boundary / follow-up:** Metadata does not grant streaming rights; trailers and episode links may be unavailable.
+**Boundary:** Metadata does not grant streaming rights. Provider limits, trailers and source links may be unavailable. No first-result auto-navigation on a new search.
 
 ### Manga Reader (`manga`) · network
 
-Implementation: `src/modules/anime-and-tv.js`. Manga discovery, reading list and MangaDex chapter data.
+[Implementation](../src/modules/anime-and-tv.js). Jikan discovery with latest-query-wins search/details, browser reading-list export and MangaDex chapter data.
 
-**Boundary / follow-up:** Chapters depend on language, availability and region; no promise of licensed access to every title.
+**Boundary:** Chapters depend on language, region and provider availability. No promise of licensed access to every title. Reading list is stored in this browser.
 
 ### Character Dex (`entityscanner`) · hybrid
 
-Implementation: `src/modules/workspace-apps.js`. Character API metadata and a local randomized battle mini-game.
+[Implementation](../src/modules/workspace-apps.js). Character API metadata and a local randomized battle mini-game.
 
-**Boundary / follow-up:** Battle damage and outcomes are game mechanics, not canon power rankings or live measurements.
+**Boundary:** Battle damage and outcomes are game mechanics, not canon power rankings or live measurements.
 
 ### Floor796 Panorama (`floor796`) · embed
 
-Implementation: `src/modules/web-and-feeds.js`. Floor796 external panorama/mirror viewer.
+[Implementation](../src/modules/web-and-feeds.js). Floor796 external panorama/mirror viewer.
 
-**Boundary / follow-up:** Artwork and updates belong to Floor796; mirrors may lag or block framing.
+**Boundary:** Artwork and updates belong to Floor796; mirrors may lag or block framing.
 
 ### Wplace World Canvas (`wplace`) · embed
 
-Implementation: `src/modules/web-and-feeds.js`. External collaborative canvas viewer.
+[Implementation](../src/modules/web-and-feeds.js). External collaborative canvas viewer.
 
-**Boundary / follow-up:** No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability.
-
+**Boundary:** No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability.
 
 ## Follow-up: Mac-style lock, author voice & app-wide polish
 

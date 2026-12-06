@@ -781,6 +781,7 @@ window.extendOS({
 
                 if (os.finderOpen) {
                     os.renderFinderGrid();
+                    os._finderReturnFocus = document.activeElement;
                     overlay.classList.add('finder-open');
                     gsap.fromTo(overlay,
                         { opacity: 0, scale: 0.88, y: 18 },
@@ -809,6 +810,7 @@ window.extendOS({
                 const overlay = document.getElementById('finder-overlay');
                 if (!overlay) return;
                 document.removeEventListener('mousedown', os._finderOutsideClick);
+                if (overlay.contains(document.activeElement)) os._finderReturnFocus?.focus?.();
                 gsap.to(overlay, {
                     opacity: 0, scale: 0.90, y: 14, duration: 0.2, ease: 'power3.in',
                     onComplete: () => overlay.classList.remove('finder-open')
@@ -870,10 +872,10 @@ window.extendOS({
                         const isWindow = SystemState.windows[mod.id];
                         const isRunning = isWindow && isWindow.isOpen;
                         const isPinned = pinned.includes(mod.id);
-                        html += `<div class="finder-app-item hover-target ${isRunning ? 'finder-running' : ''}" onclick="os.launchFromFinder('${mod.id}')" title="${mod.label}" oncontextmenu="event.preventDefault();os.togglePinDock('${mod.id}')">
-                            <button class="finder-pin-btn ${isPinned ? 'pinned' : ''} hover-target" onclick="event.stopPropagation();os.togglePinDock('${mod.id}')" title="${isPinned ? 'Unpin from Dock' : 'Pin to Dock'}"><i data-lucide="${isPinned ? 'pin-off' : 'pin'}" class="w-3 h-3"></i></button>
-                            <div class="finder-app-icon app-icon-tile" style="${window.AetherDesign?.iconStyle(mod.id) || ''}">${window.AetherDesign?.iconMarkup(mod.id) || `<i data-lucide="${mod.icon}" class="w-5 h-5 text-gray-300"></i>`}</div>
-                            <div class="finder-app-label">${mod.label}</div>
+                        html += `<div class="finder-app-item hover-target ${isRunning ? 'finder-running' : ''}" role="group" title="${mod.label}" oncontextmenu="event.preventDefault();os.togglePinDock('${mod.id}')">
+                            <button class="finder-pin-btn ${isPinned ? 'pinned' : ''} hover-target" onclick="event.stopPropagation();os.togglePinDock('${mod.id}')" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${mod.label} ${isPinned ? 'from' : 'to'} Dock" title="${isPinned ? 'Unpin from Dock' : 'Pin to Dock'}"><i data-lucide="${isPinned ? 'pin-off' : 'pin'}" class="w-3 h-3"></i></button>
+                            <button type="button" class="finder-launch" onclick="os.launchFromFinder('${mod.id}')" aria-label="Open ${mod.label}"><span class="finder-app-icon app-icon-tile" style="${window.AetherDesign?.iconStyle(mod.id) || ''}">${window.AetherDesign?.iconMarkup(mod.id) || `<i data-lucide="${mod.icon}" class="w-5 h-5 text-gray-300"></i>`}</span>
+                            <span class="finder-app-label">${mod.label}</span></button>
                         </div>`;
                     });
                     html += `<div class="finder-separator"></div>`;

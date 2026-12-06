@@ -1354,9 +1354,11 @@ window.extendOS({
         os.feedSetSource(os._feedSourceFilter);if(force||!os._feedItems.length)await os.fetchSignals(true);
         os.feedStatus(os._feedSessionOnly?'Saved links are session-only · export a backup':'Saved links stay in this browser · not full offline articles');
     },
+    feedSetView: view => window.AetherSplitView?.show('signal-feed-root',view,view==='list'?'signal-stream-container':'feed-reader-pane'),
     feedClearReader: () => {
+        window.AetherSplitView?.show('signal-feed-root','list');
         os._feedReaderID++;os._feedSelectedId=null;const pane=document.getElementById('feed-reader-pane');
-        if(pane)pane.innerHTML='<div class="news-reader-empty"><span class="news-empty-symbol">✦</span><span class="news-eyebrow">A LITTLE LESS NOISE</span><h3>Make room for a good read.</h3><p>Choose a story. DEV articles and Hacker News discussions load from their public APIs; other sources show a summary with a link to the original.</p></div>';
+        if(pane)pane.innerHTML='<div class="news-reader-empty"><h3>Choose a story to read</h3><p>Choose a story. DEV articles and Hacker News discussions load from their public APIs; other sources show a summary with a link to the original.</p></div>';
     },
     feedSetSource: source => {
         if(!['all','hn','devto','github','reddit','saved'].includes(source))return;os._feedSourceFilter=source;
@@ -1388,16 +1390,18 @@ window.extendOS({
         const saved=os._feedLoadSaved(),savedIDs=new Set(saved.map(item=>item.id)),source=os._feedSourceFilter;
         const pool=source==='saved'?saved:os._feedItems,query=os._feedSearchQuery;
         const items=pool.filter(item=>(source==='all'||source==='saved'||item.cat===source)&&(!query||(item.title+' '+item.source+' '+(item.author||'')).toLowerCase().includes(query))&&(!os._feedUnreadOnly||!os._feedRead.has(item.id)));
+        const active=document.activeElement,restore=root.contains(active)?{id:active.dataset.storyId,bookmark:active.classList.contains('news-bookmark')}:null;
         const scroll=root.scrollTop;root.replaceChildren();const count=document.getElementById('signal-buffer-count');if(count)count.textContent=items.length+' stories';
         if(!items.length){const empty=document.createElement('p');empty.className='news-list-empty';empty.textContent=source==='saved'?'No saved links match. Save a story to build your reading list.':'No matching stories. Change filters or refresh sources.';root.append(empty);}
         for(const item of items){
             const card=document.createElement('article');card.className='news-story-card';card.dataset.source=item.cat;card.classList.toggle('news-story-selected',os._feedSelectedId===item.id);card.classList.toggle('news-story-read',os._feedRead.has(item.id));
             const top=document.createElement('div');top.className='news-story-meta';const sourceLabel=document.createElement('span');sourceLabel.textContent=item.source+(item.stale?' · cached':'');
-            const save=document.createElement('button');save.type='button';save.className='news-bookmark';save.textContent=savedIDs.has(item.id)?'★':'☆';save.setAttribute('aria-label',(savedIDs.has(item.id)?'Unsave ':'Save ')+item.title);save.setAttribute('aria-pressed',String(savedIDs.has(item.id)));save.addEventListener('click',()=>os.feedToggleSave(item.id));top.append(sourceLabel,save);
-            const open=document.createElement('button');open.type='button';open.className='news-story-open';open.setAttribute('aria-current',os._feedSelectedId===item.id?'true':'false');
+            const save=document.createElement('button');save.type='button';save.className='news-bookmark';save.dataset.storyId=item.id;save.textContent=savedIDs.has(item.id)?'★':'☆';save.setAttribute('aria-label',(savedIDs.has(item.id)?'Unsave ':'Save ')+item.title);save.setAttribute('aria-pressed',String(savedIDs.has(item.id)));save.addEventListener('click',()=>os.feedToggleSave(item.id));top.append(sourceLabel,save);
+            const open=document.createElement('button');open.type='button';open.className='news-story-open';open.dataset.storyId=item.id;open.setAttribute('aria-current',os._feedSelectedId===item.id?'true':'false');
             const title=document.createElement('h3'),description=document.createElement('p'),meta=document.createElement('span');title.textContent=item.title;description.textContent=item.subtitle||'';meta.textContent=[item.time,item.author].filter(Boolean).join(' · ');open.append(title,description,meta);open.addEventListener('click',()=>os.feedOpenItem(item.id));card.append(top,open);root.append(card);
         }
         root.scrollTop=scroll;
+        if(restore){const candidates=[...root.querySelectorAll(restore.bookmark?'.news-bookmark':'.news-story-open')];(candidates.find(button=>button.dataset.storyId===restore.id)||candidates[0]||root).focus({preventScroll:true});}
     },
     feedClip: async item => {
         const button=document.getElementById('feed-clip-btn');if(button?.disabled)return;if(button)button.disabled=true;
@@ -1414,6 +1418,7 @@ window.extendOS({
         const body=pane.querySelector('#feed-reader-body');body.style.fontSize=(os._feedTextSize||15)+'px';body.textContent=item.subtitle||'No summary provided.';
         pane.querySelector('#feed-text-size').addEventListener('input',event=>{os._feedTextSize=Number(event.target.value);body.style.fontSize=os._feedTextSize+'px';});
         pane.querySelector('#feed-clip-btn').addEventListener('click',()=>os.feedClip(item));
+        os.feedSetView('reader');
         try{
             if(item.devtoId&&/^\d+$/.test(String(item.devtoId))){
                 const data=await(await os.feedFetch('https://dev.to/api/articles/'+item.devtoId)).json();if(token!==os._feedReaderID||!body.isConnected)return;

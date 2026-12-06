@@ -1,5 +1,32 @@
 // AetherOS — WikiBoard Infinite Research Canvas & Graph Minimap Engine
 class WikiBoardEngine {
+            _escape(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+            _mediaURL(value, type) {
+                if (typeof value !== 'string' || !value.trim()) return '';
+                try {
+                    const url = new URL(value, location.href);
+                    if (url.username || url.password) return '';
+                    if (type === 'youtube') return ['www.youtube.com','www.youtube-nocookie.com','youtube.com'].includes(url.hostname) && url.protocol === 'https:' && /^\/embed\/[a-zA-Z0-9_-]{11}$/.test(url.pathname) ? url.href : '';
+                    if (['http:','https:'].includes(url.protocol) || (url.protocol === 'blob:' && url.origin === location.origin)) return url.href;
+                    if (type === 'image' && /^data:image\/(png|jpeg|gif|webp);base64,[a-zA-Z0-9+/=]+$/.test(value)) return value;
+                } catch (_) {}
+                return '';
+            }
+            validateBoard(data) {
+                if (!data || !Array.isArray(data.cards) || data.cards.length > 500) throw Error('Board must contain at most 500 valid cards.');
+                const ids = new Set();
+                for (const card of data.cards) {
+                    if (!card || typeof card.id !== 'string' || !/^wb[0-9]{1,10}$/.test(card.id) || ids.has(card.id) || !['wiki','text','image','url','youtube','pdf'].includes(card.type) || typeof card.title !== 'string' || card.title.length > 4096 || !['x','y','width','height'].every(key=>Number.isFinite(card[key]) && Math.abs(card[key]) <= 1e6) || card.width < 80 || card.height < 34 || !card.data || typeof card.data !== 'object' || Array.isArray(card.data)) throw Error('Invalid card in board.');
+                    if (card.type === 'text' && card.data.text !== undefined && (typeof card.data.text !== 'string' || card.data.text.length > 1e6)) throw Error('Invalid note text.');
+                    if (['image','url','pdf','youtube'].includes(card.type) && !this._mediaURL(card.type==='youtube'?card.data.embedUrl:card.data.url,card.type)) throw Error('Unsupported card URL.');
+                    ids.add(card.id);
+                }
+                const pan = data.pan || {x:0,y:0}, zoom = data.zoom ?? 1, connections = data.connections || [];
+                if (!Number.isFinite(pan.x) || !Number.isFinite(pan.y) || Math.abs(pan.x)>1e6 || Math.abs(pan.y)>1e6 || !Number.isFinite(zoom) || zoom < .05 || zoom > 3.5 || !Array.isArray(connections) || connections.length > 2000 || !connections.every(c=>c && ids.has(c.from) && ids.has(c.to))) throw Error('Invalid viewport or connections.');
+                const nextId = Math.max(1,...data.cards.map(c=>Number(c.id.slice(2))+1));
+                return {cards:data.cards,pan,zoom,connections,nextId};
+            }
+
             constructor() {
                 this.viewport = null;
                 this.canvasLayer = null;
@@ -424,16 +451,16 @@ class WikiBoardEngine {
                     contentHTML = '<div class="wb-card-content"><textarea class="wb-textarea" placeholder="Type your notes here...">' + ((opts.data && opts.data.text) ? opts.data.text.replace(/</g,'&lt;') : '') + '</textarea></div>';
                 } else if (card.type === 'image') {
                     icon = '&#x1F5BC;';
-                    contentHTML = '<div class="wb-card-content wb-image-content"><img src="' + (opts.data.url||'') + '" alt="' + card.title.replace(/"/g,'&quot;') + '"></div>';
+                    contentHTML = '<div class="wb-card-content wb-image-content"><img src="' + this._escape(this._mediaURL(opts.data?.url, 'image')) + '" alt="' + this._escape(card.title) + '"></div>';
                 } else if (card.type === 'youtube') {
                     icon = '&#x25B6;';
-                    contentHTML = '<div class="wb-card-content wb-youtube-content"><iframe src="' + (opts.data.embedUrl||'') + '" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>';
+                    contentHTML = '<div class="wb-card-content wb-youtube-content"><iframe src="' + this._escape(this._mediaURL(opts.data?.embedUrl, 'youtube')) + '" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>';
                 } else if (card.type === 'url') {
                     icon = '&#x1F517;';
                     contentHTML = '<div class="wb-card-content wb-wiki-content" id="wb-c-' + id + '"><div class="wb-loading-spinner"></div></div>';
                 } else if (card.type === 'pdf') {
                     icon = '&#x1F4CB;';
-                    contentHTML = '<div class="wb-card-content wb-pdf-content"><iframe src="' + (opts.data.url||'') + '" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe></div>';
+                    contentHTML = '<div class="wb-card-content wb-pdf-content"><iframe src="' + this._escape(this._mediaURL(opts.data?.url, 'pdf')) + '" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe></div>';
                 }
 
                 let extraControl = '';
@@ -824,8 +851,7 @@ class WikiBoardEngine {
                 try {
                     const raw = localStorage.getItem('AetherOS_WikiBoard');
                     if (!raw) return;
-                    const data = JSON.parse(raw);
-                    if (!data || !Array.isArray(data.cards)) return;
+                    const data = this.validateBoard(JSON.parse(raw));
 
                     // Restore viewport
                     if (data.pan) this.pan = data.pan;
@@ -848,7 +874,7 @@ class WikiBoardEngine {
                     this.updateCardCount();
                     this.setStatus('Board restored (' + data.cards.length + ' cards)');
                     os.logTerminal('WikiBoard: State restored — ' + data.cards.length + ' cards.');
-                } catch(e) { console.warn('WikiBoard load failed', e); }
+                } catch(e) { this.setStatus('Saved board could not be restored. Original storage is unchanged; import a valid backup.'); console.warn('WikiBoard load failed', e); }
             }
 
             _restoreCard(cd) {
@@ -871,16 +897,16 @@ class WikiBoardEngine {
                     contentHTML = '<div class="wb-card-content"><textarea class="wb-textarea" placeholder="Type your notes here...">' + savedText.replace(/</g,'&lt;') + '</textarea></div>';
                 } else if (cd.type === 'image') {
                     icon = '&#x1F5BC;';
-                    contentHTML = '<div class="wb-card-content wb-image-content"><img src="' + (cd.data.url||'') + '" alt="' + cd.title.replace(/"/g,'&quot;') + '"></div>';
+                    contentHTML = '<div class="wb-card-content wb-image-content"><img src="' + this._escape(this._mediaURL(cd.data?.url, 'image')) + '" alt="' + this._escape(cd.title) + '"></div>';
                 } else if (cd.type === 'youtube') {
                     icon = '&#x25B6;';
-                    contentHTML = '<div class="wb-card-content wb-youtube-content"><iframe src="' + (cd.data.embedUrl||'') + '" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>';
+                    contentHTML = '<div class="wb-card-content wb-youtube-content"><iframe src="' + this._escape(this._mediaURL(cd.data?.embedUrl, 'youtube')) + '" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>';
                 } else if (cd.type === 'url') {
                     icon = '&#x1F517;';
                     contentHTML = '<div class="wb-card-content wb-wiki-content" id="wb-c-' + cd.id + '"><div class="wb-loading-spinner"></div></div>';
                 } else if (cd.type === 'pdf') {
                     icon = '&#x1F4CB;';
-                    contentHTML = '<div class="wb-card-content wb-pdf-content"><iframe src="' + (cd.data.url||'') + '" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe></div>';
+                    contentHTML = '<div class="wb-card-content wb-pdf-content"><iframe src="' + this._escape(this._mediaURL(cd.data?.url, 'pdf')) + '" frameborder="0" sandbox="allow-scripts allow-same-origin"></iframe></div>';
                 }
 
                 let extraControl = '';
@@ -1008,13 +1034,12 @@ class WikiBoardEngine {
                 input.onchange = (e) => {
                     const file = e.target.files[0];
                     if (!file) return;
+                    if (file.size > 5 * 1024 * 1024) { this.setStatus('Import stopped: board files must be under 5 MiB.'); return; }
                     const reader = new FileReader();
                     reader.onload = (evt) => {
                         try {
-                            const data = JSON.parse(evt.target.result);
-                            if (!data || !Array.isArray(data.cards)) {
-                                throw new Error('Invalid board schema');
-                            }
+                            const data = this.validateBoard(JSON.parse(evt.target.result));
+                            if (this.cards.size && !confirm('Replace this board? Export a backup first if you need to keep its cards.')) return;
                             
                             // Clear existing
                             this.cards.forEach((cd, cid) => {

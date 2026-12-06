@@ -3,10 +3,10 @@
 .os-window[data-workspace] {container-type:inline-size}
 .fleet-workspace {display:flex;flex-direction:column;min-height:0;min-width:0;color:var(--material-ink);isolation:isolate}
 .fleet-workspace > :not(.fleet-tools) {flex:1 1 0%;min-height:0;min-width:0;height:auto}
-.fleet-tools {display:flex;align-items:center;gap:5px;min-height:30px;padding:4px 10px;flex:0 0 auto;border-bottom:1px solid var(--material-line-soft);color:var(--material-muted);font:10px/1.4 Inter,system-ui,sans-serif;background:var(--material-inset)}
+.fleet-tools {display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;flex:0 0 auto;border-bottom:1px solid var(--material-line-soft);color:var(--material-muted);font:12px/1.4 Manrope,system-ui,sans-serif;background:var(--material-inset)}
 .fleet-note {min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fleet-tools button {flex:none;padding:3px 7px;border:1px solid var(--material-line-soft);border-radius:7px;background:var(--material-inset);color:var(--material-ink);font:inherit;cursor:pointer;white-space:nowrap;min-height:24px}
-.fleet-tools button:hover {background:var(--material-hover);border-color:var(--material-line)}
+.fleet-tools button {flex:none;padding:4px 8px;border:1px solid var(--material-line-soft);border-radius:7px;background:var(--material-inset);color:var(--material-ink);font:inherit;cursor:pointer;white-space:nowrap;min-height:32px}
+@media(hover:hover){.fleet-tools button:hover {background:var(--material-hover);border-color:var(--material-line)}}
 .fleet-tools button:focus-visible {outline:2px solid var(--material-accent);outline-offset:2px}
 .fleet-announcement:empty{display:none}.fleet-announcement {position:absolute;bottom:7px;left:10px;right:10px;z-index:60;padding:7px 10px;border:1px solid var(--material-line);border-radius:9px;background:var(--material-solid);color:var(--material-ink);pointer-events:none;box-shadow:0 3px 14px #0003}
 /* Compact inherited hero blocks without taking space from an editor or map. */
@@ -15,18 +15,11 @@
 [data-workspace] .studio-app-heading :is(p,.studio-eyebrow) {display:none}
 [data-workspace] .os-toolbar {padding:7px 10px;gap:7px;min-height:34px;flex-wrap:wrap}
 [data-workspace] .os-segmented {max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
-[data-workspace] .os-seg-btn {white-space:nowrap;font-size:10px;padding:5px 8px}
+[data-workspace] .os-seg-btn {white-space:nowrap;font-size:12px;padding:4px 8px}
 [data-workspace] :is(input,select,textarea) {max-width:100%;min-width:0}
 [data-workspace] :is(aside,main,section,[class*=overflow-]) {min-height:0;min-width:0;scrollbar-width:thin;scrollbar-color:var(--material-line) transparent}
 [data-workspace] :is(input,button,a,select,textarea):focus-visible {outline:2px solid var(--material-accent);outline-offset:2px}
 /* Reference libraries: consistent, dense split panes and image-led cards. */
-:is(#anime-root,#manga-root) > :first-child {width:32%;min-width:240px;max-width:340px;border-right:1px solid var(--material-line-soft)}
-:is(#anime-results,#manga-results) {padding:8px;gap:8px}
-:is(#anime-results,#manga-results) > button {border-radius:12px;border-color:var(--material-line-soft);background:var(--material-inset);box-shadow:inset 0 1px 0 #ffffff12}
-:is(#anime-results,#manga-results) > button:hover {border-color:var(--material-line);background:var(--material-hover)}
-:is(#anime-detail,#manga-detail) > div > .relative {padding:16px}
-:is(#anime-detail,#manga-detail) .text-2xl {font-size:20px;line-height:1.2}
-:is(#anime-detail,#manga-detail) .w-40 {width:112px;height:168px;border-radius:12px}
 #stickers-library-panel {padding:14px 18px;gap:10px}
 #stickers-library-panel .aether-library-eyebrow {display:none}
 #stickers-library-panel h1 {font-size:18px;margin:0}
@@ -60,15 +53,12 @@
 [data-workspace-kind=embed] iframe {min-width:0;min-height:0;border:0}
 [data-workspace-kind=embed] .p-6 {padding:12px}
 @container (max-width:620px) {
- .fleet-note {display:none}.fleet-tools {flex-wrap:wrap;justify-content:flex-end;padding:3px 7px;gap:4px}
- :is(#anime-root,#manga-root) {flex-direction:column;overflow-y:auto!important}
- :is(#anime-root,#manga-root)>:first-child {width:100%;max-width:none;min-width:0;flex:none;height:240px;border-right:0;border-bottom:1px solid var(--material-line)}
- :is(#anime-detail,#manga-detail) {flex:none;min-height:320px;overflow:visible}
+ .fleet-note {display:none}.fleet-tools {flex-wrap:wrap;justify-content:flex-end;padding:4px 8px;gap:4px}
  #rb-root {display:flex;flex-direction:column;overflow-y:auto!important}
  #rb-root > * {min-height:240px;flex:none}
  [data-workspace=winamp] #somafm-grid {grid-template-columns:1fr}
  #ep-selected-bar {flex-wrap:wrap}
- [data-workspace] .studio-app-heading > [role=status] {font-size:9px;max-width:140px}
+ [data-workspace] .studio-app-heading > [role=status] {font-size:11px;max-width:140px}
 }
 @media (forced-colors:active) {.fleet-tools,.fleet-tools button {border-color:CanvasText;background:Canvas;color:CanvasText}}
 /* Bound map/sidebar grid tracks so provider lists scroll inside the window. */

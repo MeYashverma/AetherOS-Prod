@@ -63,7 +63,7 @@
       "label": "Stickers & Profiles",
       "mode": "network",
       "file": "src/modules/media-library.js",
-      "mechanism": "Manual StickersAPI media search with licensed-source links and fallbacks",
+      "mechanism": "Manual StickersAPI media search with source links and fallbacks",
       "limitations": "CDN failures and content moderation depend on providers; automatic reaction matching is heuristic."
     },
     {

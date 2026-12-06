@@ -1,5 +1,17 @@
 # Desktop icon, dock and wallpaper refresh
 
+<!-- docs-visual:start -->
+![Desktop icon, dock and wallpaper refresh — design & craft](images/covers/docs-desktop-design.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<sub>[Icons and dock](#icons-and-dock) · [4K collection](#4k-collection) · [Online photographs: research and implementation](#online-photographs-research-and-implementation) · [Detailed icon source and reproducibility](#detailed-icon-source-and-reproducibility) · [Current wallpaper delivery and liquid glass (debugged revision)](#current-wallpaper-delivery-and-liquid-glass-debugged-revision) · [Multi-provider wallpaper update](#multi-provider-wallpaper-update)</sub>
+<!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
+
 ## Icons and dock
 
 `src/ui/desktop-design.js` assigns stable app hues to both Finder and dock tiles. Fifty app mappings now use the **Color** set from [Microsoft Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), pinned to `@fluentui/svg-icons` 1.1.347. These are detailed, full-color gradient SVGs sourced from the official published package, replacing the earlier simplified home-drawn artwork. Neutral dimensional backplates let the source artwork retain its color and detail. All registered apps have a mapping; unknown future apps retain a Lucide fallback. These are Microsoft Fluent icons, not Apple system icons. Pinning, opening, minimizing, previews and context menus retain the existing WindowManager behavior. Dock items support Enter/Space activation and Left/Right keyboard focus movement, including minimized-window thumbnails. Running indicators are visible outside the tile instead of being clipped. Long docks scroll horizontally instead of magnifying beyond the viewport; reduced-motion preference and motion-off disable proximity magnification.
@@ -112,7 +124,7 @@ The NexWall demo API returned real JSON during research, including `img.kodnexte
 
 ## System-wide liquid-glass material
 
-`styles/system-glass.css` is the final stylesheet in the shell. Shared material tokens control tint, rim, depth, radius, text colors and blur; theme accent variables remain available. This layer redesigns shell chrome rather than replacing app content or adding a UI framework:
+`styles/system-glass.css` defines the shared glass layer. In the current `index.html` cascade it is followed by app styles, `styles/design-system.css` and finally `styles/catalog-studios.css`; it is not the final stylesheet. Shared material tokens control tint, rim, depth, radius, text colors and blur; theme accent variables remain available. This layer redesigns shell chrome rather than replacing app content or adding a UI framework:
 
 - Desktop menu bar, Dock container, utility rail and mobile drawer.
 - Finder/search, system and desktop context menus, Dock previews, calendar.

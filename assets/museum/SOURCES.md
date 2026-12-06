@@ -1,13 +1,25 @@
 # Included public-domain artworks
 
+<!-- docs-visual:start -->
+![Included public-domain artworks — assets & attribution](../../docs/images/covers/assets-museum-sources.svg)
+
+[Documentation](../../docs/README.md) · [Project overview](../../README.md)
+<!-- docs-visual:end -->
+
+<p>
+<img src="seurat-grande-jatte.webp" alt="Included reproduction of Seurat’s A Sunday on La Grande Jatte" width="32%">
+<img src="renoir-two-sisters.webp" alt="Included reproduction of Renoir’s Two Sisters" width="20%">
+<img src="hokusai-great-wave.webp" alt="Included reproduction of Hokusai’s Great Wave" width="32%">
+</p>
+
 These are real reproductions included to make Museum useful without external API
 access. They are explicitly labelled as an included collection, **not** current
 museum search results. No generated art is used. Files were converted to WebP,
 without creative edits or enlargement. They are browsing-size reproductions, not
 archival/high-resolution downloads.
 
-Metadata was checked against the Art Institute of Chicago API for each record;
-all three returned `is_public_domain: true`. API metadata (except descriptions)
+During the original inclusion review, metadata was checked against the Art Institute of Chicago API for each record;
+all three then returned `is_public_domain: true`. API metadata (except descriptions)
 is designated CC0 by the museum. These faithful reproductions depict public-domain
 two-dimensional works; the linked pages document their provenance. The local
 image delivery does not depend on these external links remaining available.

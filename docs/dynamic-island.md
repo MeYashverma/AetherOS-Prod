@@ -1,5 +1,17 @@
 # Companion island and control shelf
 
+<!-- docs-visual:start -->
+![Companion island and control shelf — product & experience](images/covers/docs-dynamic-island.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<sub>[What changed](#what-changed) · [Validation](#validation) · [Follow-up — quieter UI, faster cold path and fluid glass](#follow-up--quieter-ui-faster-cold-path-and-fluid-glass) · [Action deck and motion refinement](#action-deck-and-motion-refinement) · [Companion usefulness correction (v4)](#companion-usefulness-correction-v4) · [Voice, reactions and soundtrack (v5)](#voice-reactions-and-soundtrack-v5)</sub>
+<!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
+
 An original Apple Dynamic Island–inspired shell treatment, not an implementation
 or claim of official iOS 27 features.
 

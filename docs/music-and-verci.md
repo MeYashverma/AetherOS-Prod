@@ -1,5 +1,21 @@
 # Music & Podcasts / Verci integration
 
+<!-- docs-visual:start -->
+![Music & Podcasts / Verci integration — media systems](images/covers/docs-music-and-verci.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<sub>[Architecture and audit decisions](#architecture-and-audit-decisions) · [Verification](#verification) · [Source provenance](#source-provenance) · [TTML multi-singer chat](#ttml-multi-singer-chat) · [Optional contextual chat reactions](#optional-contextual-chat-reactions)</sub>
+<!-- docs-visual:end -->
+
+> **Implementation history.** Test totals, cache identifiers, external research
+> and timing observations below belong to their original batches—not a fresh
+> certification. Read the [current fact-check ledger](current-status.md) for
+> rerun results and corrections. Later corrections supersede earlier decisions.
+
+![Music identity, local playback clock and matched lyrics have separate ownership](images/media-ownership.svg)
+
+*Conceptual flow; not evidence of live full-song playback.*
+
 ## Architecture and audit decisions
 
 The supplied `Verci-2.zip` was reviewed before integration. Its renderer, lyric parsing, recording matching and provider modules live under `src/vendor/verci/`. Native Design Map uses the local procedural city module (`viz/mapworld.js`) and scene controller (`viz/map.js`), projection (`viz/mapcamera.js`) and canvas artwork (`viz/mapart.js`); the artist-hometown lookup and its external map services have been removed. The desktop adapter is `src/modules/music-theater.js`; styles are `styles/music-theater.css` and `styles/verci-stage.css`.
@@ -94,7 +110,7 @@ Selections, notes and manually selected sticker/emote/Telegram images use a Weak
 
 ### Sticker.ly image source
 
-Source & connection now has **Sticker.ly + local fallback** and **Local only** choices. The initial remote set contains the nine static PNGs publicly featured on [Sticker.ly's homepage](https://sticker.ly/) in the **Hearts❤️💛🖤💚💙** pack by **Killthislove**. Their source and creator are recorded in `providers/stickerly.js`; assets are linked from Sticker.ly's CDN, not copied into the repository. The images are used only for love-tagged sticker slots. This is not a full Sticker.ly catalogue, trending feed, pack importer or an official API integration.
+Source & connection now has **Sticker.ly + local fallback** and **Local only** choices. The initial remote set contains the nine static PNGs publicly featured on [Sticker.ly's homepage](https://sticker.ly/) in the **Hearts (multicolor heart stickers)** pack by **Killthislove**. Their source and creator are recorded in `providers/stickerly.js`; assets are linked from Sticker.ly's CDN, not copied into the repository. The images are used only for love-tagged sticker slots. This is not a full Sticker.ly catalogue, trending feed, pack importer or an official API integration.
 
 Users may add up to 50 direct Sticker.ly image URLs, each assigned to one of the lyric moods, and remove them from their saved library. Pack/share pages are not direct image URLs and are not scraped. Only HTTPS PNG/WebP/GIF image URLs under `stickerly.pstatic.net/sticker_pack/` are allowed; credentials, query strings, hashes, unrelated hosts and other file formats are rejected. Use only images you have permission to use. Saving a custom sticker for a mood gives it preference over the featured set.
 
@@ -111,13 +127,13 @@ Source & connection → **Test Discord sticker API** checks the browser's catalo
 
 ### StickersAPI automatic media and app-wide library
 
-The **StickersAPI lyrics** switch beside the lyric-style selector is on by default. It controls *automatic stickers only* in all 18 lyric styles, including Classic Scroll; it does not disable manual emote browsing or selection in the Finder/library or the **✦ Media** picker. Non-chat styles show one small, non-interactive sticker in the lyric stage on sparse mood cues, without altering lyric text. In **WhatsApp-style lyric chat**, the sticker sits inside the **original lyric bubble, above its timestamp**—not in a second message. The first qualifying cue in a short song can show a sticker; chat sticker/GIF switches and selected source still apply there. If an image fails, its emoji fallback remains. No caption or provider credit appears below the sticker, including in an already-mounted older renderer.
+The **StickersAPI lyrics** switch beside the lyric-style selector is on by default. It controls *automatic stickers only* in all 18 lyric styles, including Classic Scroll; it does not disable manual emote browsing or selection in the Finder/library or the **Media** picker. Non-chat styles show one small, non-interactive sticker in the lyric stage on sparse mood cues, without altering lyric text. In **WhatsApp-style lyric chat**, the sticker sits inside the **original lyric bubble, above its timestamp**—not in a second message. The first qualifying cue in a short song can show a sticker; chat sticker/GIF switches and selected source still apply there. If an image fails, its emoji fallback remains. No caption or provider credit appears below the sticker, including in an already-mounted older renderer.
 
 StickersAPI (`https://stickerapi.sbs/api`) supplies mood-matched stickers from `/search`. Its `/emotes` catalogue (7TV/BTTV/FFZ) is used for manual browsing/selection and the connection test only; automatic lyrics never request or display emotes. Turning the lyric switch off stops automatic StickersAPI requests; the WhatsApp view keeps its Discord → Sticker.ly → built-in local sticker fallback and its existing GIF providers. Explicit Discord, Sticker.ly and local-only chat choices still work. Only fixed *mood labels* leave the browser automatically; neither lyric text nor song titles, replies, artist names nor profile data are sent. Manual searches send the terms you enter.
 
 While the lyric stage is visible, the current and next **two** sparse sticker cues warm their metadata and preview images off-DOM (at most two concurrent jobs and four retained images), rather than fetching the entire song. The browser can reuse its image cache when a cue appears. Seeking drops obsolete queued previews; turning the switch off, hiding the stage or changing songs cancels image jobs. Concurrent mood searches deduplicate, successful responses cache for ten minutes and failed requests cool down for one minute. Save-Data/2G skips automatic remote media; reduced-motion excludes known animated stickers and automatic GIFs. **Test StickersAPI stickers & emotes** checks *both* catalogues and loads a sample of each in your browser, including the manual-only emote catalogue; a successful sample does not guarantee every preview will load.
 
-Finder → **Stickers & Profiles**, the Music Theater **✦ Media** button, the chat composer **+**, and a lyric bubble’s reaction/reply menu all launch the same keyless library. Its five tabs browse stickers, 7TV/BTTV/FFZ emotes, public Telegram sets by set name, and tagged PFPs/banners (with pagination). For each item the desktop picker exposes a preview, copyable URL and download action; selected profile images/banners can be applied to the compact lyric chat header and removed to restore the default song artwork/header. Only validated media IDs and names are stored in local settings; the chat header never uses an arbitrary third-party URL. Telegram uses the service’s server-side token, **not** any client credential; a disabled/unavailable route reports an error instead of asking for a token. All remote searches/previews reveal ordinary network metadata such as IP address to the service; no copyrighted files are copied into this repository.
+Finder → **Stickers & Profiles**, the Music Theater **Media** button, the chat composer **+**, and a lyric bubble’s reaction/reply menu all launch the same keyless library. Its five tabs browse stickers, 7TV/BTTV/FFZ emotes, public Telegram sets by set name, and tagged PFPs/banners (with pagination). For each item the desktop picker exposes a preview, copyable URL and download action; selected profile images/banners can be applied to the compact lyric chat header and removed to restore the default song artwork/header. Only validated media IDs and names are stored in local settings; the chat header never uses an arbitrary third-party URL. Telegram uses the service’s server-side token, **not** any client credential; a disabled/unavailable route reports an error instead of asking for a token. All remote searches/previews reveal ordinary network metadata such as IP address to the service; no copyrighted files are copied into this repository.
 
 Selecting a sticker, emote or Telegram sticker from the chat picker appends a **You · local media** bubble after that lyric, not a singer line. It stays in the chat through playback and seeking, and is local to the current lyrics object like manual replies; opening another song does not inherit it. The menu can remove the last selected media for that lyric. PFP/banner choices change the header instead of sending media as a lyric. Offline/broken previews leave the lyric and local fallback intact. Browser integration tests use mocked API/images; actual provider availability and content rights depend on the third party.
 

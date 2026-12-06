@@ -8,7 +8,15 @@ class BackgroundEngine {
                 }
                 this.scene = new THREE.Scene();
                 this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-                this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
+                // A decorative GPU effect must never prevent window-manager startup.
+                try {
+                    this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "high-performance" });
+                } catch (error) {
+                    this.isRendering = false;
+                    this.container.dataset.unavailable = 'webgl';
+                    console.warn('Ambient particles unavailable; using the CSS wallpaper.', error.message);
+                    return;
+                }
                 this.particles = null;
                 this.mouseX = 0;
                 this.mouseY = 0;
