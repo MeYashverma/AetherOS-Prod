@@ -87,3 +87,20 @@ for y,title,lines in [(177,'Repository checks',['Source paths, versions, registr
     for i,line in enumerate(lines):p.append(text(70,y+48+i*23,line,16))
 save('verification-scope.svg',p)
 print('Generated 3 additional explanatory diagrams: material anatomy, media ownership and verification scope.')
+
+# Runtime README gets its own light, product-aligned diagram using actual app art.
+from docs_artwork import fluent_icon
+p=['''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc"><title id="title">From lockfile to browser</title><desc id="desc">npm ci installs pinned dependencies; build:ui copies five boot scripts and compiles utility CSS; the browser loads the committed outputs from the same origin. Uses bundled Fluent app icons.</desc><rect width="1200" height="450" rx="18" fill="#efede9"/><g font-family="Arial,Helvetica,sans-serif"><text x="44" y="61" font-size="32" font-weight="600" fill="#27242e">From lockfile to browser.</text><text x="44" y="96" font-size="17" fill="#68616f">Build once. Serve static files. Keep the startup path on the same origin.</text>''']
+for i,(app,title,lines) in enumerate([
+ ('terminal','01 / Pin',['package.json + package-lock.json','npm ci']),
+ ('devpad','02 / Build',['Five copied browser scripts','Compiled Tailwind utilities']),
+ ('browser','03 / Serve',['index.html + local assets','No mandatory application server'])]):
+    x=44+i*388
+    p.append(f'<rect x="{x}" y="140" width="336" height="220" rx="16" fill="#fff" stroke="#d5d0d9"/>')
+    p.append(fluent_icon(app,x+24,160,52,prefix=f'pipeline-{i}'))
+    p.append(text(x+24,255,title,23,'#27242e'))
+    for j,line in enumerate(lines):p.append(text(x+24,290+j*28,line,16,'#68616f'))
+    if i<2:p.append(f'<path d="M{x+348} 248h22m-7-7 7 7-7 7" fill="none" stroke="#81778c" stroke-width="2"/>')
+p.append(text(44,410,'Source: scripts/build-ui.mjs / package-lock.json / index.html. External features still have their own requirements.',15,'#68616f'))
+save('runtime-pipeline.svg',p)
+print('Generated runtime-pipeline.svg with bundled Fluent app icons.')

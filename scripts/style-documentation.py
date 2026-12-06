@@ -3,6 +3,7 @@
 
 Only project-authored Markdown is styled. Dependency license files are excluded.
 No remote images, fonts, emoji glyphs or CSS-dependent Markdown are required.
+READMEs have bespoke layouts and are intentionally not rewritten by this script.
 """
 from pathlib import Path
 from html import escape
@@ -12,16 +13,10 @@ import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'docs/images/covers'
-ICONS = {
-    'book': '<path d="M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4zM13 7a3 3 0 0 1 3-3h5v15h-4a4 4 0 0 0-4 2"/>',
-    'grid': '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
-    'layers': '<path d="m12 3 10 6-10 6L2 9zM2 14l10 6 10-6M2 18l10 6 10-6"/>',
-    'check': '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/>',
-    'palette': '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="9" r="1"/><circle cx="13" cy="6" r="1"/><circle cx="17" cy="10" r="1"/><path d="M6 17h5l2-3h7"/>',
-    'music': '<path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="18" cy="16" rx="3" ry="3"/>',
-    'code': '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
-    'image': '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 4 4 3-3 5 5"/>',
-}
+from docs_artwork import fluent_icon
+ICONS = {'book':'gutendex', 'grid':'finder', 'layers':'wikiboard',
+         'check':'taskmanager', 'palette':'settings', 'music':'media',
+         'code':'devpad', 'image':'photobooth'}
 
 def classify(path):
     n = path.stem
@@ -49,7 +44,7 @@ paths = sorted(set([ROOT / 'DESIGN.md', ROOT / 'PRODUCT.md', ROOT / '.claude/nap
                    * (ROOT / 'assets').glob('*/SOURCES.md'), ROOT / 'assets/vendor/README.md']))
 OUT.mkdir(parents=True, exist_ok=True)
 for path in paths:
-    if OUT in path.parents:
+    if OUT in path.parents or path.name == 'README.md':
         continue
     text = path.read_text()
     # Replace the generated block, never duplicate it on subsequent runs.
@@ -67,10 +62,10 @@ for path in paths:
     heading = ''.join(f'<text x="146" y="{101+i*40}" font-size="34" font-weight="600" fill="#edf2f8">{escape(line)}</text>' for i, line in enumerate(lines))
     image.write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-labelledby="title desc">
 <title id="title">{escape(name)}</title>
-<desc id="desc">AetherOS / {escape(category)}. Original line icon identifying the document subject.</desc>
+<desc id="desc">AetherOS / {escape(category)}. Bundled Microsoft Fluent Color app artwork identifying the document subject.</desc>
 <rect width="1200" height="140" rx="12" fill="#151a23"/>
 <rect x="24" y="37" width="64" height="64" rx="14" fill="#222e3e"/>
-<g transform="translate(37 50) scale(1.6)" fill="none" stroke="#a9c9ed" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">{ICONS[icon]}</g>
+{fluent_icon(ICONS[icon], 34, 47, 44, prefix='cover')}
 <g font-family="Arial,Helvetica,sans-serif">
 <text x="112" y="29" font-size="12" letter-spacing="2" fill="#a9c9ed">AETHEROS / {escape(category)}</text>
 {''.join(f'<text x="112" y="{70+i*36}" font-size="30" font-weight="600" fill="#edf2f8">{escape(line)}</text>' for i, line in enumerate(lines))}
@@ -93,4 +88,4 @@ for path in paths:
     # Remove decorative glyphs from prose while retaining the named controls.
     text = text.replace('Hearts❤️💛🖤💚💙', 'Hearts (multicolor heart stickers)').replace('✦ Media', 'Media')
     path.write_text(text)
-print(f'Styled {len(paths)} project-authored pages with local vector covers and line icons.')
+print('Styled supporting guides with the existing Fluent app artwork; bespoke READMEs preserved.')

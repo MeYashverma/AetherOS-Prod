@@ -16,7 +16,7 @@ links = 0
 for name in PAGES:
     path = ROOT / name
     text = path.read_text()
-    if name != 'README.md' and '<!-- docs-visual:start -->' not in text:
+    if name != 'README.md' and '<!-- docs-visual:start -->' not in text and '<!-- readme-design:custom -->' not in text:
         errors.append(f'{name}: missing documentation visual/navigation block')
     if re.search('[\U0001f000-\U0001faff\u2600-\u27bf]', text):
         errors.append(f'{name}: emoji/pictograph found; use a vector icon instead')

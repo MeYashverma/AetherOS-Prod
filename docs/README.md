@@ -1,59 +1,81 @@
-# AetherOS documentation
+<!-- readme-design:custom -->
+<p><a href="../README.md">AetherOS</a> / Documentation</p>
 
-<!-- docs-visual:start -->
-![AetherOS documentation — guides & reference](images/covers/docs-readme.svg)
+<img src="../assets/app-icons/gutendex.svg" alt="" width="56" height="56">
 
-[Project overview](../README.md) · [Guided tour](demo.md) · [Getting started](getting-started.md)
-<sub>[Choose a path](#choose-a-path) · [Design and engineering references](#design-and-engineering-references) · [Specialized systems](#specialized-systems) · [Reading historical records correctly](#reading-historical-records-correctly) · [README presentation](#readme-presentation) · [Images and diagrams](#images-and-diagrams)</sub>
-<!-- docs-visual:end -->
+# Get to know your workspace.
 
-A practical guide to using, understanding and contributing to the browser workspace.
+Start with a task. Learn the system when you need it.
 
-[Live site](https://yashardcore.devs.surf/) · [Repository overview](../README.md) · [Product principles](../PRODUCT.md)
+[**Follow the guided tour**](demo.md) &nbsp; / &nbsp; [Run AetherOS locally](getting-started.md) &nbsp; / &nbsp; [Check current status](current-status.md)
 
-![AetherOS desktop](images/desktop.jpg)
+![Editorial comparison of actual desktop and narrow-viewport Focus captures, using the bundled Bookshelf icon](images/docs-showcase.jpg)
 
-[**Current status and fact-check ledger →**](current-status.md)
+<sub>Real Chromium captures arranged for comparison—not a physical-device test or a single screenshot.</sub>
 
-## Choose a path
+## Start here
 
-| I want to… | Read |
-|---|---|
-| Run the desktop | [Getting started](getting-started.md) |
-| See a complete demonstration | [Guided tour](demo.md) |
-| Understand the app catalog | [48-app reference](apps.md) |
-| Understand code and data boundaries | [Architecture](architecture.md) |
-| Run checks or reproduce evidence | [Testing](testing.md) |
-| Follow the dedicated app rebuild | [Current redesign tracker](app-redesign-tracker.md) |
+### <img src="../assets/app-icons/focus.svg" width="30" height="30" alt=""> Use the workspace
 
-## Design and engineering references
+Set preferences, draft a document, plan a board and start a focused session.
+[Illustrated tour](demo.md) · [Setup & troubleshooting](getting-started.md)
 
-- [Design system](../DESIGN.md): materials, typography, spacing and interaction contract.
-- [Design intelligence](design-intelligence.md): original reference research and scope.
-- [Unslop application](unslop-refinement.md): nine-pass craft audit; read the material correction at its top.
-- [UI Skills follow-up](ui-skills-refinement.md): restored glass, color roles and touch/hover behavior.
-- [Workspace refinement](workspace-refinement.md): persistence, imports, lifecycle and reader work.
-- [Validation record](refinement-validation.md): evidence and remaining verification limits.
+### <img src="../assets/app-icons/finder.svg" width="30" height="30" alt=""> Find the right app
 
-## Specialized systems
+See all 48 apps, what they do and where browser or provider limits apply.
+[App reference](apps.md) · [Current rebuild tracker](app-redesign-tracker.md)
 
-- [Desktop artwork, dock and wallpapers](desktop-design.md)
-- [Dynamic Island and companion](dynamic-island.md)
-- [Music playback and Verci integration](music-and-verci.md)
-- [Music discovery](music-discovery.md)
-- [Source-level app audit](app-audit.md)
+### <img src="../assets/app-icons/codeplay.svg" width="30" height="30" alt=""> Understand the system
 
-## Reading historical records correctly
+Trace the static entry point, app modules, shared services and saved data.
+[Architecture & data flow](architecture.md) · [Build dependencies](../assets/vendor/README.md)
 
-[app-redesign-progress.md](app-redesign-progress.md) records earlier coordinated workspace work. Its “48/48 coverage” statement does not mean 48 bespoke native rebuilds. [app-redesign-tracker.md](app-redesign-tracker.md) is the current from-scratch tracker: 3 rebuilt / 48 total. External viewer interiors remain provider-owned.
+### <img src="../assets/app-icons/settings.svg" width="30" height="30" alt=""> Design with intention
 
-Test counts in older batch reports describe those runs. Use [testing.md](testing.md) for commands and keep new results tied to their exact scope. Screenshots in this documentation show the local working tree, not proof of the deployed revision.
+Keep Liquid Glass on the frame and make the actual task easy to read and operate.
+[Design system](../DESIGN.md) · [Product principles](../PRODUCT.md)
 
-## README presentation
 
-[Reference review and design decisions](readme-design.md): direct project README
-research, visual hierarchy and GitHub-compatible presentation.
+## Verify before you claim
 
-## Images and diagrams
+**Source review, controlled browser tests and live-device tests are different
+evidence.** The [current fact-check ledger](current-status.md) records the latest
+reruns, corrections and unresolved provider checks. Use it before quoting a
+number or describing a feature as verified.
 
-[Asset provenance](images/README.md) describes the captures, demonstration content and graph sources. Regenerate diagrams with `python3 scripts/generate-docs-diagrams.py`. Do not replace real interface screenshots with generated mockups or add charts without a measurable source.
+[Run the tests →](testing.md) &nbsp; · &nbsp; [Image sources & capture conditions →](images/README.md)
+
+## Explore a subsystem
+
+| Area | Read | Expect |
+| :--- | :--- | :--- |
+| Desktop | [Icons, dock & wallpaper](desktop-design.md) | Source decisions, provider boundaries and historical validation |
+| Companion | [Island & controls](dynamic-island.md) | Interaction history, voice/model limits and media behavior |
+| Music | [Playback & Verci](music-and-verci.md) · [Discovery](music-discovery.md) | Real clock ownership, lyric timing and controls-safe Fit/Fill |
+| Apps | [Source audit](app-audit.md) | Synchronized capabilities and implementation links for all 48 apps |
+| Visual assets | [Image library](images/README.md) | Original captures, editorial compositions and regeneration |
+
+## Research & implementation history
+
+<details>
+<summary><strong>Open the reference shelf</strong></summary>
+
+These records describe earlier work. Their test counts, cache versions and
+provider observations are not fresh certifications.
+
+- [Design intelligence](design-intelligence.md) — research behind the original transformation.
+- [Unslop application](unslop-refinement.md) — craft audit, including the superseded flattened-material decision.
+- [UI Skills follow-up](ui-skills-refinement.md) — restored glass and input refinements.
+- [Workspace refinement](workspace-refinement.md) — persistence, imports and reader workflows.
+- [Validation history](refinement-validation.md) — scoped observations and limitations.
+- [Earlier coordinated app pass](app-redesign-progress.md) — shared coverage, not 48 bespoke rebuilds.
+- [README design record](readme-design.md) — references, visual decisions and maintenance.
+
+The dedicated from-scratch rebuild remains **3 of 48**; the [current tracker](app-redesign-tracker.md)
+is authoritative for that scope.
+
+</details>
+
+---
+
+[Open the live workspace](https://yashardcore.devs.surf/) · [Repository overview](../README.md) · [Fluent icon attribution](../assets/app-icons/LICENSE.txt)

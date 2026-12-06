@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import vm from 'node:vm';
+import {createHash} from 'node:crypto';
 const read=p=>readFileSync(p,'utf8');
 const json=p=>JSON.parse(read(p));
 const checks=[];
@@ -66,5 +67,18 @@ check('custom domain, static manifest paths and truthful description',()=>{
 });
 check('repository-wide license is not misrepresented as MIT',()=>{
  assert.equal(existsSync('LICENSE'),false);assert.match(read('README.md'),/do not infer a blanket MIT grant/);
+});
+check('four bespoke READMEs use existing, unmodified Fluent app artwork',()=>{
+ const source=json('assets/app-icons/SOURCES.json');
+ for(const file of ['README.md','docs/README.md','assets/vendor/README.md','docs/images/README.md']){
+  const text=read(file);assert.ok(text.includes('<!-- readme-design:custom -->'),file);
+  assert.ok(!text.includes('<!-- docs-visual:start -->'),file+' must not regain a generic cover');
+  const icons=[...text.matchAll(/(?:assets\/)?app-icons\/([a-z0-9-]+)\.svg/g)].map(m=>m[1]);
+  assert.ok(icons.length>0,file);
+  for(const icon of icons){
+   assert.ok(source.icons[icon],icon);
+   assert.equal(createHash('sha256').update(readFileSync('assets/app-icons/'+icon+'.svg')).digest('hex'),source.icons[icon].sha256,icon);
+  }
+ }
 });
 console.log(`\n${checks.length} repository-fact checks passed. No network or hardware certification.`);

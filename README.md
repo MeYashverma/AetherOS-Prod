@@ -1,96 +1,82 @@
+<!-- readme-design:custom -->
 <div align="center">
 
-<img src="assets/aether-mark.svg" alt="" width="48" height="48">
+<img src="assets/aether-mark.svg" alt="AetherOS" width="64" height="64">
 
 # AetherOS
 
-**A personal desktop. One browser tab.**
+### Your tools. Your rhythm. One browser tab.
 
-Write, plan, focus and explore in a multi-window workspace with a Liquid Glass identity.
+A personal workspace for writing, planning, focusing and exploring.<br>
+Built for the web, with a Liquid Glass identity.
 
-[**Open AetherOS ↗**](https://yashardcore.devs.surf/) &nbsp; · &nbsp; [Take the tour](docs/demo.md) &nbsp; · &nbsp; [Documentation](docs/README.md)
+[**Open the workspace**](https://yashardcore.devs.surf/) &nbsp; / &nbsp; [Take the tour](docs/demo.md) &nbsp; / &nbsp; [Read the docs](docs/README.md)
 
 </div>
 
-![A little space for everything you do. Work, explore, create.](docs/images/readme-cover.svg)
+[![Editorial composition of real Dev Studio and Focus captures, with AetherOS’s bundled wallpaper and Fluent app icons](docs/images/workspace-showcase.jpg)](docs/demo.md)
+
+<p align="center"><sub>Real interface captures, composed for this page. Example content is illustrative.<br>The local working tree may differ from the deployed site.</sub></p>
 
 <p align="center">
-  <a href="#the-workspace">The workspace</a> ·
-  <a href="#a-closer-look">A closer look</a> ·
-  <a href="#run-locally">Quick start</a> ·
-  <a href="#quality-and-current-status">Project status</a> ·
-  <a href="#documentation">Docs</a>
+<a href="#a-place-for-your-next-idea">Explore</a> &nbsp; · &nbsp;
+<a href="#make-yourself-at-home">Appearance</a> &nbsp; · &nbsp;
+<a href="#run-it-locally">Quick start</a> &nbsp; · &nbsp;
+<a href="#built-in-the-open">Project status</a>
 </p>
 
-## The workspace
+## A place for your next idea
 
-AetherOS brings **48 registered apps** into one browser desktop. Draft a note,
-move a task forward, start a focus session or browse an open archive—without
-switching away from your workspace.
+### <img src="assets/app-icons/devpad.svg" width="30" height="30" alt=""> Get it down.
 
-[![Actual AetherOS desktop with wallpaper, glass chrome and application dock](docs/images/desktop.jpg)](docs/demo.md)
+Write a local document, preview Markdown and keep an exported copy.
+[Explore Dev Studio →](docs/demo.md#2-draft-a-note-in-dev-studio)
 
-<p align="center"><sub>Real local interface · Night appearance · Balanced glass<br>Local captures may differ from the deployed site. Demo tasks are illustrative, not shipped data.</sub></p>
+### <img src="assets/app-icons/kanban.svg" width="30" height="30" alt=""> Move it forward.
 
-| Make room for work | Follow your curiosity | Find your rhythm |
-| :--- | :--- | :--- |
-| Documents, developer utilities, Kanban and Files | Books, news, art, countries and source code | Focus sessions, local soundscapes, music and creative tools |
-| [Write & plan →](docs/demo.md#2-draft-a-note-in-dev-studio) | [Explore the catalog →](docs/apps.md) | [Try a focus session →](docs/demo.md#4-start-a-focused-session) |
+Plan a board, move a card without dragging, and undo a deletion.
+[Explore Kanban →](docs/demo.md#3-put-the-next-actions-on-a-board)
 
-**Built for the web, not pretending to be your computer.** The shell is static
-HTML, CSS and vanilla JavaScript. Its console cannot run host commands, its
-activity tools do not inspect whole-device processes and its privacy curtain
-is not device security.
+### <img src="assets/app-icons/focus.svg" width="30" height="30" alt=""> Find your focus.
 
-## A closer look
+Set a session, choose an objective and adjust local sound channels.
+[Explore Focus →](docs/demo.md#4-start-a-focused-session)
 
-### From a first thought to a finished next step
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h4>01 / Make time</h4>
-<p>A session timer, a local checklist and independently controlled sound channels.</p>
-<a href="docs/demo.md#4-start-a-focused-session"><img src="docs/images/focus.jpg" alt="Focus timer and sound mixer, with one demonstration objective" width="100%"></a>
-</td>
-<td width="50%" valign="top">
-<h4>02 / Get it down</h4>
-<p>Local documents, Markdown preview and developer utilities. Export a separate copy.</p>
-<a href="docs/demo.md#2-draft-a-note-in-dev-studio"><img src="docs/images/devpad.jpg" alt="Dev Studio showing Markdown source and a rendered demonstration document" width="100%"></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h4>03 / Keep it moving</h4>
-<p>Editable Kanban cards, keyboard-friendly move actions and deletion undo.</p>
-<a href="docs/demo.md#3-put-the-next-actions-on-a-board"><img src="docs/images/kanban.jpg" alt="Kanban board with three demonstration documentation tasks" width="100%"></a>
-</td>
-<td width="50%" valign="top">
-<h4>04 / Make it yours</h4>
-<p>Day, Night or Auto. Clear, Balanced or Solid. Glass is a choice, not an obstacle.</p>
-<a href="docs/demo.md#1-make-the-desktop-yours"><img src="docs/images/settings.jpg" alt="Settings window with grouped preferences and material controls" width="100%"></a>
-</td>
-</tr>
-</table>
+### Follow your curiosity
 
-[**Walk through the complete demonstration →**](docs/demo.md)
+<p>
+<img src="assets/app-icons/gutendex.svg" width="40" height="40" alt="Bookshelf">
+<img src="assets/app-icons/worldmuseums.svg" width="40" height="40" alt="Museum">
+<img src="assets/app-icons/worldfactbook.svg" width="40" height="40" alt="Factbook">
+<img src="assets/app-icons/ossradar.svg" width="40" height="40" alt="GitHub Explorer">
+<img src="assets/app-icons/media.svg" width="40" height="40" alt="Music">
+<img src="assets/app-icons/synthstudio.svg" width="40" height="40" alt="Synth Studio">
+</p>
 
-### Glass on the outside. Clarity where it matters.
+Browse books, art, countries and source code. Listen, experiment and create.
+**48 registered apps** share the desktop; **15 are opt-in**. Local tools, remote
+services and embedded editors have different requirements—not every app works
+offline or owns the interface it displays.
 
-Windows and floating chrome carry the backdrop; reading and editing surfaces
-keep a stable background. Readers, maps, instruments and catalogs get layouts
-suited to their tasks—not 48 copies of a dashboard.
+[Browse the app reference →](docs/apps.md)
 
-- **Your input:** named controls, visible focus, move alternatives and responsive panes.
-- **Your preferences:** appearance modes, motion and transparency fallbacks.
-- **Honest state:** loading, empty, unavailable and session-only are different states.
-- **Your data:** browser-local storage where supported, with exports for independent copies.
+## Make yourself at home
 
-[Design system](DESIGN.md) · [Material refinement](docs/ui-skills-refinement.md) · [Small-screen tour](docs/demo.md#on-a-narrow-screen)
+<img src="assets/app-icons/settings.svg" width="40" height="40" alt="">
 
-## Run locally
+**Day, Night or Auto. Clear, Balanced or Solid.** The wallpaper supplies the
+expression; the window supplies the glass; actual reading surfaces keep a stable
+background. Reduced-motion and transparency preferences have explicit fallbacks.
 
-**Requires:** Git and Python 3 for a basic static preview. Node.js and npm are needed to rebuild UI assets or run JavaScript tests.
+[![Real Settings window showing grouped controls and glass materials](docs/images/settings.jpg)](docs/demo.md#1-make-the-desktop-yours)
+
+[See the design contract →](DESIGN.md) &nbsp; · &nbsp; [Desktop and narrow-screen tour →](docs/demo.md)
+
+## Run it locally
+
+The core is static **HTML, CSS and vanilla JavaScript**. Git and Python 3 are
+enough for a basic preview:
 
 ```sh
 git clone https://github.com/MeYashverma/AetherOS-Prod.git
@@ -98,9 +84,12 @@ cd AetherOS-Prod
 python3 -m http.server 4174 --bind 0.0.0.0
 ```
 
-Open **http://localhost:4174**. Use HTTP, not `file://`, for module loading and browser APIs.
+Open **http://localhost:4174**. Use HTTP rather than `file://`.
 
-For development, including the optional local wallpaper adapter:
+<details>
+<summary><strong>Develop, rebuild and test</strong></summary>
+
+Node.js and npm are needed for the pinned build tools and JavaScript tests.
 
 ```sh
 npm ci
@@ -108,86 +97,54 @@ npm run build:ui
 npm run dev
 ```
 
-The production core remains static. `build:ui` refreshes the pinned local runtime libraries and precompiled Tailwind CSS; it is **not** an application-server requirement. Optional wallpaper adapter routes are supplied by the Python development server, not GitHub Pages.
+`build:ui` copies local boot libraries and compiles Tailwind utilities. The Python
+development server adds restricted wallpaper-adapter routes; GitHub Pages does
+not run those routes. The core desktop needs no mandatory application backend.
 
-[Setup, deployment and troubleshooting →](docs/getting-started.md)
+```sh
+npm test
+npm run test:server
+node scripts/check-docs-facts.mjs
+python3 scripts/check-docs.py
+```
 
-## Under the surface
-
-A static web core, modular vanilla JavaScript and browser-native storage. No
-mandatory backend for the desktop; individual apps can require remote providers.
-
-<details>
-<summary><strong>Architecture, app dependency graph and data boundaries</strong></summary>
-
-## How it fits together
-
-![Architecture diagram: static delivery feeds the shell, which opens apps and uses browser storage and external providers](docs/images/architecture.svg)
-
-| Layer | Where to look | Responsibility |
-| :--- | :--- | :--- |
-| Entry & delivery | `index.html`, `sw.js`, `manifest.json` | Static boot, installation metadata, cached assets |
-| Desktop engines | `src/engines/` | Windows, interaction, rendering and canvases |
-| App behavior | `src/modules/` | Task-specific tools and provider workflows |
-| Interface | `src/ui/`, `styles/` | Templates, shell components, materials and layouts |
-| Services & data | `src/services/`, `src/core/` | Persistence, shared state and integrations |
-
-[Architecture and data lifecycle →](docs/architecture.md)
-
-## Know what is local—and what is not
-
-![Horizontal bar chart of app capability modes: 18 network, 11 local, 10 hybrid and 9 embedded](docs/images/app-landscape.svg)
-
-*Classification source: [`assets/app-audit.json`](assets/app-audit.json). These are dependency modes, not performance scores, uptime measurements or redesign-completion counts.*
-
-- **Local:** browser-local tools and capabilities; some still require permissions.
-- **Hybrid:** local workflows with external content or services.
-- **Network:** remote data, streams or connectivity are central to the feature.
-- **Embedded:** AetherOS hosts another provider’s interface; that provider controls its content and framing policy.
-
-[All 48 apps and their boundaries →](docs/apps.md)
-
-## Data, privacy and capability limits
-
-![Data lifecycle: create or edit, persist in browser storage, export an independent copy](docs/images/data-lifecycle.svg)
-
-Preferences use browser storage, and Files uses IndexedDB where available. Storage may be denied, evicted or session-only. Keep separate exported copies of important material.
-
-Remote features contact external services when used. Browser-stored integration keys are not a secret vault. Camera, microphone, speech, clipboard, audio playback, WebRTC and graphics support vary by browser and permission. Embedded sites may refuse to load. Initial service-worker caching does not make remote content available offline.
-
-[Practical limits and troubleshooting →](docs/getting-started.md#troubleshooting)
-
+[Complete setup guide](docs/getting-started.md) · [Testing and browser runners](docs/testing.md)
 
 </details>
 
-## Quality and current status
+## Built in the open
 
-The latest local review reran **331 Node tests and 9 Python tests**, all passing. Browser evidence includes controlled workflows and 48 app frames at two widths. These results are scoped checks—not certification of every app, external service or device.
+<img src="assets/app-icons/terminal.svg" width="40" height="40" alt="">
 
-The full from-scratch redesign is **in progress**: **3 of 48 interfaces** are recorded as rebuilt in the current dedicated pass. Earlier shared workspace/craft improvements are tracked separately and are not counted as bespoke rebuilds.
+**In active development—not a finished operating system.** The current dedicated
+app-rebuild pass is **3 of 48 complete**. Earlier shared improvements are a
+separate scope. The latest recorded review passed **331 Node tests**, **9 Python
+tests** and four controlled browser suites; these do not certify every app,
+external provider or physical device.
 
-| Check | Run it |
+| Understand the system | Follow the work |
 | :--- | :--- |
-| JavaScript regression suite | `npm test` |
-| Python wallpaper-server suite | `npm run test:server` |
-| Shared UI build | `npm run build:ui` |
-| Workspace browser checks | `npm run test:browser` |
-| Reader, material, design & catalog checks | See [testing guide](docs/testing.md) |
-| Regenerate documentation diagrams | `python3 scripts/generate-docs-diagrams.py` |
+| [Architecture & data flow](docs/architecture.md) | [Current status & fact-check ledger](docs/current-status.md) |
+| [App capabilities & boundaries](docs/apps.md) | [Dedicated rebuild tracker](docs/app-redesign-tracker.md) |
+| [Design system](DESIGN.md) | [Verification guide](docs/testing.md) |
 
-[Current fact-check ledger](docs/current-status.md) · [Redesign tracker](docs/app-redesign-tracker.md) · [Validation boundaries](docs/refinement-validation.md) · [Testing guide](docs/testing.md)
+### A few honest boundaries
 
-## Documentation
+- **Your work stays in this browser where supported.** Storage can fail or be cleared. Export important documents, boards and files.
+- **Connected apps depend on their providers.** API limits, permissions, media rights and framing policies still apply. A cached shell is not an offline internet.
+- **This is a browser workspace.** The console cannot run host commands; the privacy curtain is not device authentication or file encryption.
 
-| Start here | Go deeper |
-| :--- | :--- |
-| [Getting started](docs/getting-started.md) | [Architecture](docs/architecture.md) |
-| [Guided demonstration](docs/demo.md) | [48-app reference](docs/apps.md) |
-| [Documentation index](docs/README.md) | [Design system](DESIGN.md) |
-| [Testing](docs/testing.md) | [Music integration](docs/music-and-verci.md) |
+[Setup and troubleshooting →](docs/getting-started.md#troubleshooting)
 
 ## Credits & reuse
 
-Created by **Yash Verma**. Built with open web technologies and third-party projects including GSAP, Three.js, Lucide, Tailwind CSS and the providers documented in the app reference. App artwork, fonts, bundled libraries and external media retain their own licenses and attribution requirements; see [`assets/app-icons/LICENSE.txt`](assets/app-icons/LICENSE.txt), [`assets/vendor/`](assets/vendor/) and [`assets/fonts/Manrope-LICENSE.txt`](assets/fonts/Manrope-LICENSE.txt).
+Created by **Yash Verma**. The colorful icons above are the **same bundled
+Microsoft Fluent UI System Icons — Color** used by the launcher, not emoji or a
+new icon family. Shared in-app controls use Lucide.
 
-The documentation’s design methodology draws on the references credited in [design intelligence](docs/design-intelligence.md), [Unslop](docs/unslop-refinement.md) and [UI Skills](docs/ui-skills-refinement.md). A repository-wide license file is not currently present; do not infer a blanket MIT grant for the entire project from dependency licenses.
+[App icon source & MIT notice](assets/app-icons/LICENSE.txt) · [Runtime dependency notices](assets/vendor/README.md) · [Manrope OFL](assets/fonts/Manrope-LICENSE.txt) · [Image provenance](docs/images/README.md)
+
+Artwork, libraries, fonts and external media retain their own terms. A
+repository-wide license file is not present: **do not infer a blanket MIT grant**
+for the project from dependency licenses. Design references are credited in
+[the research record](docs/design-intelligence.md).

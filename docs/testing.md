@@ -4,7 +4,7 @@
 ![Testing & evidence — evidence & delivery](images/covers/docs-testing.svg)
 
 [Documentation](README.md) · [Project overview](../README.md)
-<sub>[Fast checks](#fast-checks) · [Optional browser checks](#optional-browser-checks) · [Recorded baseline](#recorded-baseline) · [What is still not certified](#what-is-still-not-certified) · [Updating evidence](#updating-evidence)</sub>
+<sub>[Fast checks](#fast-checks) · [Optional browser checks](#optional-browser-checks) · [Recorded baseline](#recorded-baseline) · [What is still not certified](#what-is-still-not-certified) · [Updating evidence](#updating-evidence) · [README presentation checks](#readme-presentation-checks)</sub>
 <!-- docs-visual:end -->
 
 [Documentation](README.md) / Verification
@@ -31,7 +31,7 @@ git diff --check
 | `npm run test:server` | Python wallpaper-server tests |
 | `npm run build:ui` | Local runtime distributions and compiled utility CSS |
 | `python3 scripts/sync-app-docs.py` | Synchronize both app references from the curated capability audit |
-| `node scripts/check-docs-facts.mjs` | Check 15 repository contracts behind documented counts, versions, commands and boundaries |
+| `node scripts/check-docs-facts.mjs` | Check 16 repository contracts behind documented counts, versions, commands and boundaries |
 | `python3 scripts/generate-docs-diagrams.py` | Regenerate six explanatory diagrams and data figures |
 | `python3 scripts/check-docs.py` | Check documentation relative links, image formats and graph-source totals |
 
@@ -94,3 +94,20 @@ captures were produced before promoting that runner to its reusable script.
 The subsequent fact-check review reran workspace, reader, material and catalog
 browser workflows; see [the current ledger](current-status.md). Live-provider
 certification is still not claimed.
+
+## README presentation checks
+
+All four READMEs have independent layouts and reuse the actual bundled Fluent
+app icons. The fact checker verifies their icon bytes against the source manifest.
+The header generator intentionally skips these pages.
+
+`node scripts/check-readmes-browser.mjs` renders local GitHub-style previews at
+1100px and 390px, checks image loading and outer-page width, and can save temporary
+screenshots with `README_SCREENSHOTS=1`. This is not exact GitHub rendering or an
+accessibility certificate. It requires optional external `marked` and
+`github-markdown-css` packages; set `MARKED_MODULE` to `marked/lib/marked.esm.js`
+and `GITHUB_MARKDOWN_CSS` to `github-markdown-light.css`. It shares the Playwright
+environment variables above. These tools do not become app runtime dependencies.
+
+`node scripts/build-readme-visuals.mjs` rebuilds the three editorial JPEGs from
+original captures. See [image provenance](images/README.md) before refreshing them.

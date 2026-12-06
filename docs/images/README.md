@@ -1,103 +1,114 @@
-# Documentation image provenance
+<!-- readme-design:custom -->
+<p><a href="../../README.md">AetherOS</a> / <a href="../README.md">Documentation</a> / Image library</p>
 
-<!-- docs-visual:start -->
-![Documentation image provenance — assets & attribution](covers/docs-images-readme.svg)
+<img src="../../assets/app-icons/photobooth.svg" alt="" width="56" height="56">
 
-[Documentation](../README.md) · [Project overview](../../README.md)
-<sub>[Interface captures](#interface-captures) · [Editorial cover](#editorial-cover) · [Diagrams](#diagrams) · [Refreshing captures](#refreshing-captures) · [Documentation-wide visual system](#documentation-wide-visual-system)</sub>
-<!-- docs-visual:end -->
+# The real interface, thoughtfully presented.
 
-## Interface captures
+Actual app captures. Editorial compositions. Diagrams with a source.
 
-`desktop.jpg`, `focus.jpg`, `focus-mobile.jpg`, `kanban.jpg`, `devpad.jpg` and
-`settings.jpg` are real Chromium captures of the local working tree, not
-AI-generated product mockups. Desktop viewport: 1440×960; narrow Focus viewport:
-390×844. Individual desktop apps are cropped to their actual window bounds.
+![Labeled image-library overview containing the six original desktop and app captures](capture-atlas.jpg)
 
-Conditions: remote traffic blocked, WebGL unavailable, reduced motion requested,
-Night appearance, Balanced glass. The shell remains functional without WebGL.
-The wallpaper uses the app’s bundled selection. A separate ephemeral browser
-context was used; no real credentials or user documents were imported.
+<sub>Thumbnail reference sheet—not a single desktop state. Open an original below for detail.</sub>
 
-The task titles and Markdown document were entered through actual app fields
-for illustration. They are demonstration content, not default seeded tasks,
-customer data, performance evidence or completed user work. Transient status
-messages in the desktop capture are genuine UI state.
+## Original captures
 
-The images show this working tree, not necessarily the production deployment.
-They do not certify remote playback, physical-device behavior or all-app
-accessibility. Screenshots are JPEGs for a small GitHub-friendly documentation
-footprint; use descriptive alt text and adjacent captions in Markdown.
+| View | Original | Content |
+| :--- | :--- | :--- |
+| Desktop | [desktop.jpg](desktop.jpg) | Shell, wallpaper and application dock |
+| Focus | [focus.jpg](focus.jpg) | Timer, local objective and sound controls |
+| Narrow Focus | [focus-mobile.jpg](focus-mobile.jpg) | 390 × 844 viewport layout |
+| Dev Studio | [devpad.jpg](devpad.jpg) | Demonstration Markdown source and preview |
+| Kanban | [kanban.jpg](kanban.jpg) | Three tasks entered for the walkthrough |
+| Settings | [settings.jpg](settings.jpg) | Grouped preferences in the glass window |
 
-## Editorial cover
+**Capture conditions:** Chromium; remote traffic blocked; WebGL unavailable;
+reduced motion requested; Night appearance; Balanced glass. The desktop viewport
+was **1440 × 960**. Desktop app images are cropped to their real window bounds.
+A fresh browser context isolated the example content from user data.
 
-`readme-cover.svg` is original, authored vector artwork for the README. It uses
-no borrowed project branding, external fonts or generated product mockups.
-It is maintained directly rather than overwritten by the diagram generator.
+The document and tasks were entered through actual controls. They are not
+shipped defaults, customer content or proof of completed work. The captures show
+the local working tree, not necessarily the production revision. Narrow viewport
+emulation is not physical-device or Safari verification.
 
-## Diagrams
+## Compositions, not invented UI
 
-- `architecture.svg`: conceptual subsystem ownership, based on the repository.
-- `data-lifecycle.svg`: browser storage/export and provider boundaries.
-- `material-anatomy.svg`: schematic of wallpaper, glass frame and reading planes.
-- `media-ownership.svg`: metadata, local playback clock and lyric synchronization.
-- `verification-scope.svg`: repository, controlled browser and live-device evidence.
-- `app-landscape.svg`: exact app-mode counts from `assets/app-audit.json`:
-  18 network, 11 local, 10 hybrid and 9 embedded apps (48 total).
+| Asset | Ingredients | Purpose |
+| :--- | :--- | :--- |
+| [workspace-showcase.jpg](workspace-showcase.jpg) | Real Dev Studio/Focus captures, bundled Iris wallpaper, project mark and actual Fluent icons | Product introduction |
+| [docs-showcase.jpg](docs-showcase.jpg) | Real desktop/narrow Focus captures and the bundled Bookshelf icon | Guide orientation and layout comparison |
+| [capture-atlas.jpg](capture-atlas.jpg) | The six original captures | Visual asset index |
 
-The diagrams use selectable SVG text, accessible titles/descriptions, explicit
-labels and a restrained neutral/blue palette. They do not encode meaning only
-through color. There are no invented revenue, performance, reliability or
-completion figures.
+These are deliberately arranged editorial images, **not single screenshots**.
+They do not add fictional interface controls, provider data or performance
+figures. Original captures remain available above. The compositions use bundled
+Manrope; the project’s existing artwork and icon terms still apply.
 
-Regenerate deterministically:
+## Diagrams that explain something
+
+<p>
+<img src="../../assets/app-icons/wikiboard.svg" width="40" height="40" alt="">
+<img src="../../assets/app-icons/media.svg" width="40" height="40" alt="">
+<img src="../../assets/app-icons/terminal.svg" width="40" height="40" alt="">
+</p>
+
+| Diagram | Source / meaning |
+| :--- | :--- |
+| [Architecture](architecture.svg) | Conceptual subsystem ownership, based on repository structure |
+| [App profiles](app-landscape.svg) | Curated `assets/app-audit.json`: 18 network, 11 local, 10 hybrid, 9 embedded |
+| [Data lifecycle](data-lifecycle.svg) | Browser persistence and separate exported copies |
+| [Material anatomy](material-anatomy.svg) | Schematic of wallpaper, glass chrome and reading planes |
+| [Media ownership](media-ownership.svg) | Metadata, active local playback clock and lyric synchronization |
+| [Verification scope](verification-scope.svg) | Repository, controlled-browser and live-device evidence |
+| [Runtime pipeline](runtime-pipeline.svg) | Pinned dependencies, UI build and same-origin outputs |
+
+SVGs include accessible titles and descriptions. Labels carry meaning without
+relying only on color. These are explanatory models—not runtime traces,
+performance benchmarks, uptime charts or all-app completion scores.
+
+## Use the actual project icons
+
+READMEs use **Microsoft Fluent UI System Icons — Color**, the same assets as the
+app launcher. Supporting guide headers embed that same artwork. Lucide remains
+the app’s shared-control icon set. No emoji, icon-font service or third icon family
+is needed.
+
+[Icon source manifest](../../assets/app-icons/SOURCES.json) · [Icon license](../../assets/app-icons/LICENSE.txt) · [Font license](../../assets/fonts/Manrope-LICENSE.txt)
+
+## Reproduce the library
+
+Run from the repository root. Browser scripts use the optional Playwright
+configuration described in the [testing guide](../testing.md).
 
 ```sh
-python3 scripts/generate-docs-diagrams.py
-python3 scripts/check-docs.py
-```
-
-## Refreshing captures
-
-Serve the current tree, use a fresh browser context, set a documented appearance
-and viewport, and operate real controls. Capture a stable state after transitions.
-Do not replace failed provider content with unlabeled sample results. Never
-include keys, webhook URLs, private messages or personal data. Keep source app
-artwork/library attribution and the repository’s license boundaries intact.
-
-A reusable capture runner is available at `scripts/capture-docs-browser.mjs`:
-
-```sh
-AETHER_URL=http://localhost:4174 \
-PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
+# Refresh the six original UI captures (requires a running local app)
 node scripts/capture-docs-browser.mjs
-```
 
-Install a Playwright-supported Chromium first, or set `CHROMIUM_EXECUTABLE` and
-`CHROMIUM_ARGS` as described in the testing guide. The runner overwrites only
-the six documentation JPEGs and uses an isolated browser context. It never
-changes the app’s shipped default data.
+# Compose the README images from those captures
+node scripts/build-readme-visuals.mjs
 
-## Documentation-wide visual system
-
-Every project-authored guide, design record, source note and runtime README has
-an original compact category-specific SVG header and native documentation navigation and section jumps. The header is 140px tall
-instead of the earlier repeated 232px billboard.
-The root README retains its editorial cover. Dependency license documents are
-excluded to preserve their exact text.
-
-Covers use original stroke-based vector icons, not emoji, icon fonts or remote
-badge services. The categories distinguish guides, design, engineering,
-verification, product, media and asset provenance. Headings, instructions and
-commands remain native searchable Markdown below the artwork.
-
-Regenerate the covers and verify all authored pages:
-
-```sh
+# Rebuild diagrams and supporting guide headers
+python3 scripts/generate-docs-diagrams.py
 python3 scripts/style-documentation.py
+
+# Check links, contracts and rendered SVG text bounds
 python3 scripts/check-docs.py
+node scripts/check-docs-facts.mjs
+node scripts/check-docs-visuals.mjs
 ```
 
-The generator replaces only its marked visual block and the covers it owns.
-It does not regenerate real interface captures or overwrite architecture/data
-diagrams. Cover text follows the page's first-level heading.
+Set `PLAYWRIGHT_MODULE` for an external install, and `CHROMIUM_EXECUTABLE` /
+`CHROMIUM_ARGS` only when the environment needs them. Use `AETHER_URL` to change
+the app address for capture. The composition script reads local files and never
+changes app defaults or saved user data.
+
+### Before replacing an image
+
+- Use a fresh browser context and record viewport, appearance and capabilities.
+- Wait for a stable state. Never replace a failed service with unlabeled sample results.
+- Exclude credentials, webhook URLs, private messages and personal documents.
+- Keep alt text, source notes and asset names aligned.
+- Inspect the GitHub-rendered result. Local geometry checks are not full visual certification.
+
+[Back to the guides](../README.md) · [README design record](../readme-design.md)

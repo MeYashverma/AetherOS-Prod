@@ -19,8 +19,8 @@ production deployment or certification of every third-party service.
 | `npm run build:ui` | Passed | Browser behavior or network availability |
 | `npm test` | 331 tests passed; zero failures | Every internal app workflow |
 | `npm run test:server` | 9 tests passed | Live wallpaper-provider delivery |
-| `node scripts/check-docs-facts.mjs` | 15 repository-fact checks passed | Semantic correctness of every sentence or remote provider policy |
-| `python3 scripts/check-docs.py` | 28 pages, 421 local references (including heading anchors), 34 SVGs and all 48 app records passed | External URLs and exact GitHub rendering |
+| `node scripts/check-docs-facts.mjs` | 16 repository-fact checks passed | Semantic correctness of every sentence or remote provider policy |
+| `python3 scripts/check-docs.py` | Authored pages, local references/anchors, SVG metadata, JPEG budgets and all 48 app records passed (totals printed by the checker) | External URLs and exact GitHub rendering |
 
 The test totals above were rerun for this review, rather than copied from a
 historical batch. Fresh controlled Chromium runs also passed:
@@ -37,7 +37,7 @@ WebGL-unavailable fallbacks. They are interaction evidence, not live-provider,
 physical-device, real audio or all-app accessibility certification.
 
 `scripts/check-docs-visuals.mjs` also passed browser-rendered text bounds for
-all 34 SVGs. The material schematic was visually inspected; text bounds alone
+all documentation SVGs. The material schematic and new README compositions were visually inspected; text bounds alone
 do not certify every visual detail.
 
 ## Confirmed repository facts
@@ -70,7 +70,7 @@ proof that a provider currently responds.
 | Old test totals looked like current totals | Marked implementation histories as historical; linked this ledger for the rerun baseline |
 | Cache-version notes could look like current instructions | Labeled them as batch-specific snapshots; current source identifier is separate |
 | Source-level app findings diverged from the current audit | Regenerated per-app findings from the same inventory as the app reference |
-| Every guide had a large near-identical banner | Reduced header height; added native section navigation and subject-specific explanatory diagrams |
+| READMEs inherited near-identical generic headers | Rebuilt all four independently with actual launcher artwork, bespoke images and preserved source-backed content; supporting headers use the same Fluent assets |
 
 ## Current behavior versus historical notes
 
@@ -120,7 +120,7 @@ is mechanically verified. Historical observations retain their original scope.
 |---|---|
 | [README](../README.md), [product brief](../PRODUCT.md), [documentation index](README.md) | Registry, npm scripts and current ledger; removed the unmeasured one-minute setup promise |
 | [Setup](getting-started.md) | `package.json`, `scripts/serve.py`, manifest and CNAME |
-| [Demonstration](demo.md) | Actual capture runner and fixture-labeled local screenshots; provider path completion not implied |
+| [Demonstration](demo.md) | Actual capture runner and demo-labeled local screenshots; provider path completion not implied |
 | [Architecture](architecture.md) | Boot entry, engines, appearance controller and VFS source; lifecycle drawings explicitly conceptual |
 | [App reference](apps.md), [source audit](app-audit.md) | All 48 IDs, labels and source paths checked; descriptions synchronized from the curated audit |
 | [Design contract](../DESIGN.md) | Shared CSS tokens and token-pair tests; not a whole-app contrast certificate |
