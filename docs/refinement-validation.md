@@ -1,5 +1,11 @@
 # Refinement validation
 
+<!-- docs-visual:start -->
+![Refinement validation — evidence & delivery](images/covers/docs-refinement-validation.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 Date: 2026-11-22. Local static preview: port 4174. No production deployment.
 
 ## Automated checks

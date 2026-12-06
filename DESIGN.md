@@ -1,5 +1,11 @@
 # AetherOS — Quiet precision
 
+<!-- docs-visual:start -->
+![AetherOS — Quiet precision — design & craft](docs/images/covers/design.svg)
+
+[Documentation](docs/README.md) · [Project overview](README.md)
+<!-- docs-visual:end -->
+
 ## Product mode and identity
 
 A browser workspace for moving between local tools, media and public information.

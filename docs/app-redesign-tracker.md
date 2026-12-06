@@ -1,5 +1,11 @@
 # Full app redesign tracker
 
+<!-- docs-visual:start -->
+![Full app redesign tracker — evidence & delivery](images/covers/docs-app-redesign-tracker.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 ## Scope and current completion
 
 The request is to rebuild **all 48 registered apps**, preserving useful

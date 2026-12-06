@@ -1,5 +1,11 @@
 # Companion island and control shelf
 
+<!-- docs-visual:start -->
+![Companion island and control shelf — product & experience](images/covers/docs-dynamic-island.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 An original Apple Dynamic Island–inspired shell treatment, not an implementation
 or claim of official iOS 27 features.
 

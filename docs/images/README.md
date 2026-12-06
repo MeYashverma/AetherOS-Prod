@@ -1,5 +1,11 @@
 # Documentation image provenance
 
+<!-- docs-visual:start -->
+![Documentation image provenance — assets & attribution](covers/docs-images-readme.svg)
+
+[Documentation](../README.md) · [Project overview](../../README.md)
+<!-- docs-visual:end -->
+
 ## Interface captures
 
 `desktop.jpg`, `focus.jpg`, `focus-mobile.jpg`, `kanban.jpg`, `devpad.jpg` and
@@ -67,3 +73,26 @@ Install a Playwright-supported Chromium first, or set `CHROMIUM_EXECUTABLE` and
 `CHROMIUM_ARGS` as described in the testing guide. The runner overwrites only
 the six documentation JPEGs and uses an isolated browser context. It never
 changes the app’s shipped default data.
+
+## Documentation-wide visual system
+
+Every project-authored guide, design record, source note and runtime README has
+an original category-specific SVG cover and native documentation navigation.
+The root README retains its editorial cover. Dependency license documents are
+excluded to preserve their exact text.
+
+Covers use original stroke-based vector icons, not emoji, icon fonts or remote
+badge services. The categories distinguish guides, design, engineering,
+verification, product, media and asset provenance. Headings, instructions and
+commands remain native searchable Markdown below the artwork.
+
+Regenerate the covers and verify all authored pages:
+
+```sh
+python3 scripts/style-documentation.py
+python3 scripts/check-docs.py
+```
+
+The generator replaces only its marked visual block and the covers it owns.
+It does not regenerate real interface captures or overwrite architecture/data
+diagrams. Cover text follows the page's first-level heading.

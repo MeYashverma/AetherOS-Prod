@@ -1,5 +1,11 @@
 # AetherOS
 
+<!-- docs-visual:start -->
+![AetherOS — product & experience](docs/images/covers/product.svg)
+
+[Documentation](docs/README.md) · [Project overview](README.md)
+<!-- docs-visual:end -->
+
 A browser workspace for local creative tools, media, and public information.
 The first useful outcome is opening a tool and completing a task without leaving
 the desktop. The core runs as static files on GitHub Pages at the existing custom

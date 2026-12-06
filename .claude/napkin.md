@@ -1,5 +1,11 @@
 # AetherOS runbook
 
+<!-- docs-visual:start -->
+![AetherOS runbook — guides & reference](../docs/images/covers/claude-napkin.svg)
+
+[Documentation](../docs/README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 Curate by importance, not chronology. Keep at most ten rules per section.
 
 ## Product safety

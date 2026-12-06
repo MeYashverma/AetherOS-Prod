@@ -1,5 +1,11 @@
 # README design references
 
+<!-- docs-visual:start -->
+![README design references — design & craft](images/covers/docs-readme-design.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 This pass reviews actual project README source, not profile-stat templates.
 The Pinterest inspiration URL returned HTTP 403, so its pins could not be
 inspected. No claims are made about that board’s contents.
@@ -41,3 +47,17 @@ Markdown, basic HTML tables, native disclosures and local image paths.
 Run `python3 scripts/check-docs.py` after changes. Inspect GitHub’s rendered
 README for sanitizer/layout differences; a local Markdown view is not exact
 GitHub rendering certification.
+
+## Documentation-wide extension
+
+The same restrained ink/blue visual language now covers all project-authored
+Markdown, including historical implementation records and asset source notes.
+Category-specific original line icons provide visual orientation without emoji.
+Native page titles remain outside the artwork for search, accessibility and
+readers that do not load images. Each page links back to the documentation
+index and project overview; the index instead links to setup and the tour.
+
+`python3 scripts/style-documentation.py` reproduces the system. The documentation
+checker validates the covers' SVG metadata, checks every authored page for
+missing visual blocks and rejects emoji/pictographs. Third-party license files
+are deliberately unchanged.

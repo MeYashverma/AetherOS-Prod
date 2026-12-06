@@ -1,5 +1,11 @@
 # A guided tour of AetherOS
 
+<!-- docs-visual:start -->
+![A guided tour of AetherOS — guides & reference](images/covers/docs-demo.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 [Documentation](README.md) / Demonstration
 
 This walkthrough follows a simple outcome: **draft a note, plan the next step and make time to work on it**. It also explains what to expect from connected apps.

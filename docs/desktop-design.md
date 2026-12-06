@@ -1,5 +1,11 @@
 # Desktop icon, dock and wallpaper refresh
 
+<!-- docs-visual:start -->
+![Desktop icon, dock and wallpaper refresh — design & craft](images/covers/docs-desktop-design.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 ## Icons and dock
 
 `src/ui/desktop-design.js` assigns stable app hues to both Finder and dock tiles. Fifty app mappings now use the **Color** set from [Microsoft Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), pinned to `@fluentui/svg-icons` 1.1.347. These are detailed, full-color gradient SVGs sourced from the official published package, replacing the earlier simplified home-drawn artwork. Neutral dimensional backplates let the source artwork retain its color and detail. All registered apps have a mapping; unknown future apps retain a Lucide fallback. These are Microsoft Fluent icons, not Apple system icons. Pinning, opening, minimizing, previews and context menus retain the existing WindowManager behavior. Dock items support Enter/Space activation and Left/Right keyboard focus movement, including minimized-window thumbnails. Running indicators are visible outside the tile instead of being clipped. Long docks scroll horizontally instead of magnifying beyond the viewport; reduced-motion preference and motion-off disable proximity magnification.

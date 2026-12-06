@@ -1,5 +1,11 @@
 # Architecture & data flow
 
+<!-- docs-visual:start -->
+![Architecture & data flow — engineering](images/covers/docs-architecture.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 [Documentation](README.md) / Engineering
 
 AetherOS is a modular vanilla-web desktop. A static entry point assembles engines, app modules, templates and shared services. The browser supplies storage, media, graphics and permission boundaries.

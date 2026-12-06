@@ -1,5 +1,11 @@
 # Unslop application — AetherOS
 
+<!-- docs-visual:start -->
+![Unslop application — AetherOS — design & craft](images/covers/docs-unslop-refinement.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 **Follow-up correction:** the user correctly flagged that this pass flattened
 window glass. The material decisions below are historical evidence, not the
 current frame contract. See [ui-skills-refinement.md](ui-skills-refinement.md):

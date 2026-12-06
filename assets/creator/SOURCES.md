@@ -1,5 +1,11 @@
 # Author portrait and copy
 
+<!-- docs-visual:start -->
+![Author portrait and copy — assets & attribution](../../docs/images/covers/assets-creator-sources.svg)
+
+[Documentation](../../docs/README.md) · [Project overview](../../README.md)
+<!-- docs-visual:end -->
+
 Portrait: `assets/images/avatar-dotmatrix.webp` from
 https://github.com/MeYashverma/yashverma-dev — supplied public portfolio of this
 project's author, reused for his requested About page. Not stock or AI imagery.

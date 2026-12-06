@@ -1,5 +1,11 @@
 # Testing & evidence
 
+<!-- docs-visual:start -->
+![Testing & evidence — evidence & delivery](images/covers/docs-testing.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 [Documentation](README.md) / Verification
 
 Good screenshots show the interface. They do not prove persistence, keyboard access, provider availability or performance. Keep those checks separate.

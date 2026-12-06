@@ -1,5 +1,11 @@
 # Historical coordinated workspace pass
 
+<!-- docs-visual:start -->
+![Historical coordinated workspace pass — evidence & delivery](images/covers/docs-app-redesign-progress.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 > This is an earlier implementation record. For the current dedicated
 > from-scratch rebuild and completion count, use
 > [app-redesign-tracker.md](app-redesign-tracker.md). Shared fleet coverage is

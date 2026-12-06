@@ -1,5 +1,11 @@
 # Included public-domain artworks
 
+<!-- docs-visual:start -->
+![Included public-domain artworks — assets & attribution](../../docs/images/covers/assets-museum-sources.svg)
+
+[Documentation](../../docs/README.md) · [Project overview](../../README.md)
+<!-- docs-visual:end -->
+
 These are real reproductions included to make Museum useful without external API
 access. They are explicitly labelled as an included collection, **not** current
 museum search results. No generated art is used. Files were converted to WebP,

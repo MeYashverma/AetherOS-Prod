@@ -1,5 +1,11 @@
 # Getting started
 
+<!-- docs-visual:start -->
+![Getting started — guides & reference](images/covers/docs-getting-started.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 [Documentation](README.md) / Setup
 
 ## Pick a serving mode

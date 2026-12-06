@@ -1,5 +1,11 @@
 # UI Skills: material and interaction follow-up
 
+<!-- docs-visual:start -->
+![UI Skills: material and interaction follow-up — design & craft](images/covers/docs-ui-skills-refinement.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 ## Guidance actually used
 
 Reviewed the [UI Skills catalog](https://www.ui-skills.com/) and its

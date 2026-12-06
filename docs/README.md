@@ -1,5 +1,11 @@
 # AetherOS documentation
 
+<!-- docs-visual:start -->
+![AetherOS documentation — guides & reference](images/covers/docs-readme.svg)
+
+[Project overview](../README.md) · [Guided tour](demo.md) · [Getting started](getting-started.md)
+<!-- docs-visual:end -->
+
 A practical guide to using, understanding and contributing to the browser workspace.
 
 [Live site](https://yashardcore.devs.surf/) · [Repository overview](../README.md) · [Product principles](../PRODUCT.md)

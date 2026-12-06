@@ -1,5 +1,11 @@
 # Music & Podcasts discovery
 
+<!-- docs-visual:start -->
+![Music & Podcasts discovery — media systems](images/covers/docs-music-discovery.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 The app now opens to a catalogue-backed Discover screen instead of an empty lyric stage. Apple Music most-played / Apple Podcasts top-show feeds use the selected market (India by default; US/UK/Australia/Canada available). If charts fail, an explicitly labelled Apple catalogue search is attempted. Topic chips fetch music or podcast episode searches. Refresh and visible error/retry states are included; failures never become fabricated tracks. Results are cached for the session per market/view/topic. Overlapping refreshes cannot overwrite a newer response.
 
 Artwork cards show title, artist/show and source capability. Artwork also appears in search results, Now Playing and recent listening. Only HTTPS media URLs without credentials are allowed; missing/failed images retain a styled initial tile. No stock image is represented as a real album cover.

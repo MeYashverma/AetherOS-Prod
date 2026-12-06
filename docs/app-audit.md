@@ -1,5 +1,11 @@
 # App audit and implementation boundaries
 
+<!-- docs-visual:start -->
+![App audit and implementation boundaries — evidence & delivery](images/covers/docs-app-audit.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 All **48 registered apps** received a static source review. This is not a claim that
 all external APIs, embeds, devices or permission paths were exercised live.
 The same inventory powers About → App guide and each window’s information button.

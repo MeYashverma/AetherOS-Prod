@@ -1,5 +1,11 @@
 # App reference
 
+<!-- docs-visual:start -->
+![App reference — product & experience](images/covers/docs-apps.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 [Documentation](README.md) / Catalog
 
 All 48 registered apps, with their source-reviewed capabilities and limits.

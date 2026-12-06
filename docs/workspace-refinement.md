@@ -1,5 +1,11 @@
 # Deeper workspace refinement
 
+<!-- docs-visual:start -->
+![Deeper workspace refinement — engineering](images/covers/docs-workspace-refinement.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 This continues the shared foundation documented in `design-intelligence.md`.
 It is implementation evidence, not a claim that every external integration or
 all 48 app workflows have been certified.

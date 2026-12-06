@@ -1,5 +1,11 @@
 # Design intelligence and transformation evidence
 
+<!-- docs-visual:start -->
+![Design intelligence and transformation evidence — design & craft](images/covers/docs-design-intelligence.svg)
+
+[Documentation](README.md) · [Project overview](../README.md)
+<!-- docs-visual:end -->
+
 Date: 2026-11-22. Baseline: 9576f9f7025c75433949b2b03f66eb7a2c8db349.
 
 ## What was researched, rather than assumed
