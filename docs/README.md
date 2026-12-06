@@ -40,6 +40,11 @@ A practical guide to using, understanding and contributing to the browser worksp
 
 Test counts in older batch reports describe those runs. Use [testing.md](testing.md) for commands and keep new results tied to their exact scope. Screenshots in this documentation show the local working tree, not proof of the deployed revision.
 
+## README presentation
+
+[Reference review and design decisions](readme-design.md): direct project README
+research, visual hierarchy and GitHub-compatible presentation.
+
 ## Images and diagrams
 
 [Asset provenance](images/README.md) describes the captures, demonstration content and graph sources. Regenerate diagrams with `python3 scripts/generate-docs-diagrams.py`. Do not replace real interface screenshots with generated mockups or add charts without a measurable source.

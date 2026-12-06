@@ -22,6 +22,12 @@ They do not certify remote playback, physical-device behavior or all-app
 accessibility. Screenshots are JPEGs for a small GitHub-friendly documentation
 footprint; use descriptive alt text and adjacent captions in Markdown.
 
+## Editorial cover
+
+`readme-cover.svg` is original, authored vector artwork for the README. It uses
+no borrowed project branding, external fonts or generated product mockups.
+It is maintained directly rather than overwritten by the diagram generator.
+
 ## Diagrams
 
 - `architecture.svg`: conceptual subsystem ownership, based on the repository.

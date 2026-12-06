@@ -1,59 +1,92 @@
 <div align="center">
 
-<img src="assets/aether-mark.svg" alt="AetherOS mark" width="56" height="56">
+<img src="assets/aether-mark.svg" alt="" width="48" height="48">
 
 # AetherOS
 
-### A personal workspace, inside your browser.
+**A personal desktop. One browser tab.**
 
-Local tools. Open information. Music and creative space.<br>
-A multi-window desktop with a Liquid Glass identity.
+Write, plan, focus and explore in a multi-window workspace with a Liquid Glass identity.
 
-[Open the live site](https://yashardcore.devs.surf/) · [Take the tour](docs/demo.md) · [Run locally](docs/getting-started.md) · [Explore the docs](docs/README.md)
+[**Open AetherOS ↗**](https://yashardcore.devs.surf/) &nbsp; · &nbsp; [Take the tour](docs/demo.md) &nbsp; · &nbsp; [Documentation](docs/README.md)
 
 </div>
 
-![AetherOS desktop with translucent top bar, companion, wallpaper and application dock](docs/images/desktop.jpg)
+![A little space for everything you do. Work, explore, create.](docs/images/readme-cover.svg)
 
-*A real capture of the local working tree. The deployed site may be on a different revision.*
+<p align="center">
+  <a href="#the-workspace">The workspace</a> ·
+  <a href="#a-closer-look">A closer look</a> ·
+  <a href="#start-in-under-a-minute">Quick start</a> ·
+  <a href="#quality-and-current-status">Project status</a> ·
+  <a href="#documentation">Docs</a>
+</p>
 
----
+## The workspace
 
-## A desktop for doing things
+AetherOS brings **48 registered apps** into one browser desktop. Draft a note,
+move a task forward, start a focus session or browse an open archive—without
+switching away from your workspace.
 
-AetherOS brings **48 registered apps** into a browser-native workspace: write a document, plan a board, set a focus session, browse a public archive, or open a creative tool without leaving the desktop.
+[![Actual AetherOS desktop with wallpaper, glass chrome and application dock](docs/images/desktop.jpg)](docs/demo.md)
 
-It is built with **vanilla JavaScript, HTML and CSS**. The core can be served as static files; it does not require an account, database server or mandatory backend. Individual integrations still depend on their providers, browser permissions and configuration.
+<p align="center"><sub>Real local interface · Night appearance · Balanced glass<br>Local captures may differ from the deployed site. Demo tasks are illustrative, not shipped data.</sub></p>
 
-| Work | Explore | Create & listen |
+| Make room for work | Follow your curiosity | Find your rhythm |
 | :--- | :--- | :--- |
-| Documents and developer utilities | Books, art and country references | Music, podcasts and world radio |
-| Session timer and sound mixer | News, public APIs and source code | Camera effects and synthesis |
-| Kanban, Files and research canvas | Maps, space and observation tools | Shaders, code and embedded editors |
+| Documents, developer utilities, Kanban and Files | Books, news, art, countries and source code | Focus sessions, local soundscapes, music and creative tools |
+| [Write & plan →](docs/demo.md#2-draft-a-note-in-dev-studio) | [Explore the catalog →](docs/apps.md) | [Try a focus session →](docs/demo.md#4-start-a-focused-session) |
 
-**This is a browser workspace, not an operating system.** Its console cannot execute host commands; its activity tools do not measure whole-device processes; its lock screen is not device security.
+**Built for the web, not pretending to be your computer.** The shell is static
+HTML, CSS and vanilla JavaScript. Its console cannot run host commands, its
+activity tools do not inspect whole-device processes and its privacy curtain
+is not device security.
 
-## See it in use
+## A closer look
 
-### Focus on the next step
+### From a first thought to a finished next step
 
-A session timer, local checklist and independently controlled sound mixer. The window frame stays glass; controls and text keep a clear hierarchy.
+<table>
+<tr>
+<td width="50%" valign="top">
+<h4>01 / Make time</h4>
+<p>A session timer, a local checklist and independently controlled sound channels.</p>
+<a href="docs/demo.md#4-start-a-focused-session"><img src="docs/images/focus.jpg" alt="Focus timer and sound mixer, with one demonstration objective" width="100%"></a>
+</td>
+<td width="50%" valign="top">
+<h4>02 / Get it down</h4>
+<p>Local documents, Markdown preview and developer utilities. Export a separate copy.</p>
+<a href="docs/demo.md#2-draft-a-note-in-dev-studio"><img src="docs/images/devpad.jpg" alt="Dev Studio showing Markdown source and a rendered demonstration document" width="100%"></a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h4>03 / Keep it moving</h4>
+<p>Editable Kanban cards, keyboard-friendly move actions and deletion undo.</p>
+<a href="docs/demo.md#3-put-the-next-actions-on-a-board"><img src="docs/images/kanban.jpg" alt="Kanban board with three demonstration documentation tasks" width="100%"></a>
+</td>
+<td width="50%" valign="top">
+<h4>04 / Make it yours</h4>
+<p>Day, Night or Auto. Clear, Balanced or Solid. Glass is a choice, not an obstacle.</p>
+<a href="docs/demo.md#1-make-the-desktop-yours"><img src="docs/images/settings.jpg" alt="Settings window with grouped preferences and material controls" width="100%"></a>
+</td>
+</tr>
+</table>
 
-![Focus app showing a 25-minute session, sound controls and an example task](docs/images/focus.jpg)
+[**Walk through the complete demonstration →**](docs/demo.md)
 
-### Turn notes into a working document
+### Glass on the outside. Clarity where it matters.
 
-Dev Studio combines local documents, Markdown preview and developer utilities. Export important work: browser storage is useful, but it is not a backup.
+Windows and floating chrome carry the backdrop; reading and editing surfaces
+keep a stable background. Readers, maps, instruments and catalogs get layouts
+suited to their tasks—not 48 copies of a dashboard.
 
-![Dev Studio with a demonstration Markdown document and its rendered preview](docs/images/devpad.jpg)
+- **Your input:** named controls, visible focus, move alternatives and responsive panes.
+- **Your preferences:** appearance modes, motion and transparency fallbacks.
+- **Honest state:** loading, empty, unavailable and session-only are different states.
+- **Your data:** browser-local storage where supported, with exports for independent copies.
 
-### Keep work moving
-
-Kanban supports editable cards, move buttons as an alternative to dragging, deletion undo and Markdown handoff.
-
-![Kanban board with three explicitly created documentation demonstration tasks](docs/images/kanban.jpg)
-
-[Follow the complete walkthrough →](docs/demo.md)
+[Design system](DESIGN.md) · [Material refinement](docs/ui-skills-refinement.md) · [Small-screen tour](docs/demo.md#on-a-narrow-screen)
 
 ## Start in under a minute
 
@@ -79,17 +112,13 @@ The production core remains static. `build:ui` refreshes the pinned local runtim
 
 [Setup, deployment and troubleshooting →](docs/getting-started.md)
 
-## A coherent system, not 48 identical cards
+## Under the surface
 
-- **Liquid Glass where it belongs:** windows and floating chrome own the backdrop; actual reading/editing content gets stable backgrounds.
-- **Task-specific layouts:** readers, maps, editors, instruments and catalogs need different compositions.
-- **Input beyond the mouse:** named controls, visible keyboard focus, move alternatives and responsive pane navigation.
-- **User-controlled appearance:** Day / Night / Auto, Clear / Balanced / Solid, reduced-motion and reduced-transparency handling.
-- **Truthful state:** loading, empty, unavailable and session-only states are distinct. Provider failures do not become fabricated live data.
+A static web core, modular vanilla JavaScript and browser-native storage. No
+mandatory backend for the desktop; individual apps can require remote providers.
 
-![Settings showing the window material, grouped preferences and compact navigation](docs/images/settings.jpg)
-
-Design decisions and research: [DESIGN.md](DESIGN.md) · [Unslop application](docs/unslop-refinement.md) · [UI Skills follow-up](docs/ui-skills-refinement.md)
+<details>
+<summary><strong>Architecture, app dependency graph and data boundaries</strong></summary>
 
 ## How it fits together
 
@@ -127,6 +156,9 @@ Preferences use browser storage, and Files uses IndexedDB where available. Stora
 Remote features contact external services when used. Browser-stored integration keys are not a secret vault. Camera, microphone, speech, clipboard, audio playback, WebRTC and graphics support vary by browser and permission. Embedded sites may refuse to load. Initial service-worker caching does not make remote content available offline.
 
 [Practical limits and troubleshooting →](docs/getting-started.md#troubleshooting)
+
+
+</details>
 
 ## Quality and current status
 

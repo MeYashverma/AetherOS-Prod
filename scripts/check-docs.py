@@ -8,13 +8,14 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ['README.md', 'docs/README.md', 'docs/demo.md', 'docs/getting-started.md',
-         'docs/architecture.md', 'docs/testing.md', 'docs/apps.md', 'docs/images/README.md']
+         'docs/architecture.md', 'docs/testing.md', 'docs/apps.md', 'docs/images/README.md',
+         'docs/readme-design.md']
 errors = []
 links = 0
 for name in PAGES:
     path = ROOT / name
     text = path.read_text()
-    targets = re.findall(r'\]\(([^)]+)\)', text) + re.findall(r'<img[^>]+src="([^"]+)"', text)
+    targets = re.findall(r'\]\(([^)]+)\)', text) + re.findall(r'<(?:img|a)[^>]+(?:src|href)="([^"]+)"', text)
     for target in targets:
         target = target.split('#', 1)[0]
         if not target or re.match(r'^[a-z]+:', target):
@@ -45,5 +46,6 @@ for app in apps:
         errors.append(f"App reference missing {app['id']}")
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'PASS {len(PAGES)} documentation pages, {links} local references, 3 accessible SVGs, '
+svg_count = len(list((ROOT / 'docs/images').glob('*.svg')))
+print(f'PASS {len(PAGES)} documentation pages, {links} local references, {svg_count} accessible SVGs, '
       f'JPEG signatures/budgets and {len(apps)} app records. External URLs and Markdown anchors not checked.')
