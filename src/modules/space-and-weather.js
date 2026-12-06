@@ -451,6 +451,7 @@ window.extendOS({
                 manual = manual || false;
                 var el = document.getElementById('iss-content');
                 if (!el) return;
+                const session = os._issSession = (os._issSession || 0) + 1;
 
                 // Cleanup previous
                 if (os._issTimer) { clearInterval(os._issTimer); os._issTimer = null; }
@@ -505,7 +506,7 @@ window.extendOS({
                 var pollISS = async function() {
                     try {
                         var pos = await os._fetchJson('https://api.wheretheiss.at/v1/satellites/25544', 8000);
-                        if (!pos) return;
+                        if (!pos || session !== os._issSession || !el.isConnected) return;
                         const status = document.getElementById('iss-position-status');
                         if (status) status.textContent = 'Position observed ' + (Number.isFinite(Number(pos.timestamp)) ? new Date(Number(pos.timestamp)*1000).toLocaleString() : '(provider time unavailable)');
                         var lat = Number(pos.latitude), lon = Number(pos.longitude),
@@ -539,6 +540,7 @@ window.extendOS({
                         else if (lon>20&&lon<130) loc='Indian Ocean';
                         set('t-loc', 'Approx. ' + loc);
                     } catch(e) {
+                        if (session !== os._issSession || !el.isConnected) return;
                         const status = document.getElementById('iss-position-status');
                         if (status) status.textContent = 'Position feed unavailable · displayed coordinates, if any, are stale';
                         var locEl = document.getElementById('t-loc');
@@ -547,6 +549,7 @@ window.extendOS({
                 };
 
                 await pollISS();
+                if (session !== os._issSession || !el.isConnected) return;
                 os._issTimer = setInterval(pollISS, 5000);
                 if (manual && typeof Notifications !== 'undefined') Notifications.push('ISS', 'Orbital tracking active');
             },
@@ -566,7 +569,24 @@ window.extendOS({
                 canvas.style.cssText = 'position:absolute;inset:0;display:block;width:100%;height:100%;';
                 container.appendChild(canvas);
 
-                var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+                var renderer;
+                try {
+                    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+                } catch (_) {
+                    canvas.remove();
+                    const message = document.createElement('div');
+                    message.className = 'iss-render-unavailable';
+                    message.setAttribute('role', 'status');
+                    const heading = document.createElement('h3');
+                    heading.textContent = '3D view unavailable';
+                    const detail = document.createElement('p');
+                    detail.textContent = 'This browser could not start WebGL. Enable hardware acceleration or try another browser. Position telemetry below can still update when the feed is reachable.';
+                    const retry = document.createElement('button');
+                    retry.type = 'button'; retry.className = 'os-btn'; retry.textContent = 'Retry 3D view';
+                    retry.addEventListener('click', () => os._issInitThree());
+                    message.append(heading, detail, retry); container.appendChild(message);
+                    return;
+                }
                 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
                 renderer.setClearColor(0x000000, 1);
 

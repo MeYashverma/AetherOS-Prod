@@ -24,13 +24,13 @@
 
     window.WindowContents.kanban = `
         <div class="h-full flex flex-col bg-[#07080d]/95 text-xs overflow-hidden select-none" id="kanban-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">PLAN / DO / FINISH</span><h2>A clearer view of your work.</h2><p>Local boards with editable cards. Drag or use the move buttons.</p></div><span id="kanban-save-status" role="status">Stored in this browser</span></header>
+            <header class="studio-app-heading"><div><h2>Kanban board</h2><p>Local boards with editable cards. Drag or use the move buttons.</p></div><span id="kanban-save-status" role="status">Stored in this browser</span></header>
             <div class="px-4 py-2.5 border-b border-white/[0.07] bg-black/40 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 overflow-x-auto" id="kanban-boards-bar"></div>
                 <div class="flex items-center gap-2">
                     <div class="relative">
                         <i data-lucide="search" class="w-3 h-3 text-gray-500 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                        <input id="kanban-filter-input" aria-label="Filter board cards" type="text" placeholder="Filter cards..." oninput="os.kanbanSetFilter(this.value)"
+                        <input id="kanban-filter-input" aria-label="Filter board cards" type="text" placeholder="Filter cards" oninput="os.kanbanSetFilter(this.value)"
                             class="w-36 sm:w-44 pl-7 pr-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-[11px] text-white outline-none focus:border-white/25">
                     </div>
                     <button type="button" onclick="os.kanbanExportToDevPad()" class="px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 text-[11px] text-indigo-200 hover-target cursor-none flex items-center gap-1.5" title="Open board as Markdown in Dev Studio">
@@ -40,7 +40,7 @@
             </div>
 
             <form onsubmit="event.preventDefault();os.kanbanAddCard()" class="px-4 py-2.5 border-b border-white/[0.05] bg-white/[0.015] flex flex-wrap items-center gap-2">
-                <input id="kanban-new-title" aria-label="New card title" maxlength="240" type="text" placeholder="Add a task, feature, or milestone..."
+                <input id="kanban-new-title" aria-label="New card title" maxlength="240" type="text" placeholder="New card title"
                     class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-black/45 border border-white/10 text-xs text-white outline-none focus:border-white/30">
                 <select id="kanban-new-tag" aria-label="New card category" class="px-2.5 py-1.5 rounded-lg bg-black/55 border border-white/10 text-[11px] text-gray-200 outline-none">
                     <option value="Feature">Feature</option>
@@ -62,11 +62,16 @@
         </div>
     `;
 
+    let restoreWarning = '';
     function loadKanbanState() {
         try {
             const parsed = JSON.parse(localStorage.getItem('AetherOS_Kanban_v1') || 'null');
-            if (parsed && Array.isArray(parsed.boards) && parsed.boards.length) return parsed;
-        } catch (_) {}
+            if (parsed) {
+                const safeID = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
+                if (!Array.isArray(parsed.boards) || !parsed.boards.length || !parsed.boards.every(b => b && safeID(b.id) && typeof b.name === 'string' && Array.isArray(b.cards) && b.cards.every(c => c && safeID(c.id) && typeof c.title === 'string' && KANBAN_COLS.some(col=>col.id===c.col) && Object.hasOwn(TAG_STYLES,c.tag)) && new Set(b.cards.map(c=>c.id)).size===b.cards.length) || new Set(parsed.boards.map(b=>b.id)).size!==parsed.boards.length) throw Error('Invalid board');
+                return {boards:parsed.boards,activeBoardId:parsed.boards.some(b=>b.id===parsed.activeBoardId)?parsed.activeBoardId:parsed.boards[0].id,filter:''};
+            }
+        } catch (_) { restoreWarning = 'Saved boards could not be restored. The original is unchanged until you save new changes.'; }
         return {
             activeBoardId: 'kb-main',
             filter: '',
@@ -85,7 +90,7 @@
 
         saveKanban: () => {
             const status=document.getElementById('kanban-save-status');
-            try{localStorage.setItem('AetherOS_Kanban_v1',JSON.stringify({activeBoardId:os.kanbanState.activeBoardId,boards:os.kanbanState.boards}));if(status)status.textContent='Saved on this browser';return true;}
+            try{localStorage.setItem('AetherOS_Kanban_v1',JSON.stringify({activeBoardId:os.kanbanState.activeBoardId,boards:os.kanbanState.boards}));if(status)status.textContent='Saved on this browser';restoreWarning='';return true;}
             catch(_){if(status)status.textContent='Session only — storage unavailable. Export before closing.';return false;}
         },
         kanbanEditCard: (id,title) => {
@@ -101,6 +106,7 @@
 
         initKanban: () => {
             os.kanbanRender();
+            if (restoreWarning) document.getElementById('kanban-save-status')?.replaceChildren(restoreWarning);
         },
 
         kanbanActiveBoard: () => {
@@ -157,9 +163,11 @@
             if (!board) return;
             const card = board.cards.find((c) => c.id === cardId);
             if (!card || !KANBAN_COLS.some(c=>c.id===nextCol)) return;
+            const restoreFocus = document.activeElement?.closest('[data-card-id]')?.dataset.cardId === cardId;
             card.col = nextCol;
             os.saveKanban();
             os.kanbanRenderColumns();
+            if (restoreFocus) [...document.querySelectorAll('[data-card-id]')].find(el=>el.dataset.cardId===cardId)?.focus();
         },
 
         kanbanDeleteCard: (cardId) => {
@@ -222,7 +230,7 @@
                 const nextCol = KANBAN_COLS[colIdx + 1]?.id;
 
                 const cardsHtml = cards.length ? cards.map((c) => `
-                    <article draggable="true" ondragend="os._kbDragId=null" ondragstart="os._kbDragId='${c.id}'"
+                    <article tabindex="-1" data-card-id="${c.id}" aria-label="${esc(c.title)}" draggable="true" ondragend="os._kbDragId=null" ondragstart="os._kbDragId='${c.id}'"
                         class="kanban-task-card p-3 rounded-xl bg-white/[0.045] hover:bg-white/[0.075] border border-white/[0.08] space-y-2 transition group">
                         <div class="flex items-center justify-between gap-2">
                             <span class="px-2 py-0.5 rounded-md border text-[9.5px] font-medium ${TAG_STYLES[c.tag] || TAG_STYLES.Feature}">${esc(c.tag)}</span>
@@ -238,7 +246,7 @@
                             </div>
                         </div>
                     </article>
-                `).join('') : `<div class="py-8 text-center text-[11px] text-gray-600 border border-dashed border-white/[0.06] rounded-xl">${q?'No matching cards. Try another filter.':'No cards yet. Add a task above or move a card here.'}</div>`;
+                `).join('') : `<div class="kanban-column-empty">${q?'No matching cards. Try another filter.':'No cards yet. Add a task above or move a card here.'}</div>`;
 
                 return `
                     <div class="rounded-2xl bg-black/35 border border-white/[0.07] p-3 flex flex-col gap-2.5 min-h-[220px]"

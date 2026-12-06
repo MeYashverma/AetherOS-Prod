@@ -161,8 +161,8 @@
     //  3. OPEN-SOURCE RADAR & GITHUB REPO EXPLORER (ossradar)
     // ═══════════════════════════════════════════════════════════════════════
     window.WindowContents.ossradar = `
-        <div class="h-full flex flex-col  text-white text-xs select-none overflow-hidden" id="oss-root" data-design-version="glass-workspace-2">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">DISCOVER / READ / EXPLORE</span><h2>Explore the source.</h2><p>Live repositories. Real source. Your own reading space.</p></div><span class="oss-build-label">GLASS WORKSPACE / 02</span><span id="oss-status" role="status">Unauthenticated API limits apply</span></header>
+        <div class="h-full flex flex-col  text-white text-xs select-none overflow-hidden" id="oss-root" data-pane="repos" data-design-version="glass-workspace-2">
+            <header class="studio-app-heading"><div><h2>GitHub Explorer</h2><p>Browse public repositories and read source without running it.</p></div><span id="oss-status" role="status">Unauthenticated API limits apply</span></header>
             <div class="p-3  border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
                     <select id="oss-lang" aria-label="Repository language" onchange="os.ossFetchTrending()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.07] border border-white/15 text-xs text-emerald-300 outline-none">
@@ -189,9 +189,9 @@
             </div>
 
             <div class="oss-reading-tools"><label>Branch / tag / commit <input id="oss-ref" aria-label="Git ref" placeholder="Default branch" maxlength="200"></label><button type="button" class="os-btn" onclick="os.ossChangeRef()">Load ref</button><button type="button" class="os-btn" onclick="os.ossRefresh()">Refresh</button><button type="button" class="os-btn" onclick="os.ossCopySource()">Copy source</button><span id="oss-file-label" role="status">No file selected</span></div>
-            <div class="oss-workspace flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
+            <nav class="workspace-pane-nav" aria-label="GitHub Explorer views"><button type="button" data-pane-target="repos" aria-controls="oss-repo-list" aria-pressed="true" onclick="os.ossSetView('repos')">Repositories</button><button type="button" data-pane-target="files" aria-controls="oss-file-tree" aria-pressed="false" onclick="os.ossSetView('files')">Files</button><button type="button" data-pane-target="source" aria-controls="oss-code-viewer" aria-pressed="false" onclick="os.ossSetView('source')">Source</button></nav><div class="oss-workspace flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
                 <!-- Left: Trending / Search Repo List -->
-                <div id="oss-repo-list" class="md:col-span-5 overflow-y-auto divide-y divide-white/[0.06] border-b md:border-b-0 md:border-r border-white/[0.08] "></div>
+                <div id="oss-repo-list" tabindex="0" aria-label="Repository search results" class="md:col-span-5 overflow-y-auto divide-y divide-white/[0.06] border-b md:border-b-0 md:border-r border-white/[0.08] "></div>
 
                 <!-- Right: Live Repo File-Tree & Source / README Viewer -->
                 <div class="md:col-span-7 flex flex-col min-h-0 ">
@@ -199,8 +199,8 @@
                         <span class="text-gray-400 font-mono text-[11px]">Select any open-source project to browse its live code tree &amp; README</span>
                     </div>
                     <div class="oss-source-workspace flex-1 grid grid-cols-1 sm:grid-cols-12 min-h-0">
-                        <div id="oss-file-tree" class="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-white/[0.07] overflow-y-auto p-2 space-y-0.5 font-mono text-[11px]"></div>
-                        <section class="oss-source-pane"><div class="oss-source-toolbar"><input id="oss-source-find" aria-label="Find in source" placeholder="Find in source…" oninput="os.ossFindSource(this.value)"><span id="oss-find-count" role="status"></span><button type="button" class="os-btn" aria-pressed="false" onclick="os.ossToggleWrap(this)">Wrap</button><button type="button" class="os-btn" aria-pressed="false" onclick="os.ossFocusSource(this)">Focus</button><button type="button" class="os-btn" onclick="os.ossDownloadSource()">Download</button></div><pre id="oss-code-viewer" tabindex="0" role="region" aria-label="Selected file source, scrollable" class="sm:col-span-8 p-3.5 overflow-auto font-mono text-[11px] text-gray-200 whitespace-pre-wrap select-text leading-relaxed"></pre></section>
+                        <div id="oss-file-tree" tabindex="0" aria-label="Repository files" class="sm:col-span-4 border-b sm:border-b-0 sm:border-r border-white/[0.07] overflow-y-auto p-2 space-y-0.5 font-mono text-[11px]"></div>
+                        <section class="oss-source-pane"><div class="oss-source-toolbar"><input id="oss-source-find" aria-label="Find in source" placeholder="Find in source…" oninput="os.ossFindSource(this.value)"><span id="oss-find-count" role="status"></span><button type="button" class="os-btn" aria-pressed="false" onclick="os.ossToggleWrap(this)">Wrap</button><button type="button" class="os-btn" aria-pressed="false" data-oss-focus onclick="os.ossFocusSource(this)">Focus</button><button type="button" class="os-btn" onclick="os.ossDownloadSource()">Download</button></div><pre id="oss-code-viewer" tabindex="0" role="region" aria-label="Selected file source, scrollable" class="sm:col-span-8 p-3.5 overflow-auto font-mono text-[11px] text-gray-200 whitespace-pre-wrap select-text leading-relaxed"></pre></section>
                     </div>
                 </div>
             </div>
@@ -667,7 +667,11 @@
             }catch(error){if(error.name==='AbortError')throw Error('Request cancelled or timed out');throw error;}
             finally{clearTimeout(timer);if(os.ossState.controllers[channel]===controller)delete os.ossState.controllers[channel];}
         },
-        initOssRadar: () => {os.ossFetchTrending();os.ossInspectRepo(os.ossState.activeRepo);},
+        ossSetView: view => {
+            if (view !== 'source') { const root=document.getElementById('oss-root');root?.classList.remove('oss-source-focus');const focus=root?.querySelector('[data-oss-focus]');if(focus){focus.setAttribute('aria-pressed','false');focus.textContent='Focus';} }
+            return window.AetherSplitView?.show('oss-root',view,({repos:'oss-repo-list',files:'oss-file-tree',source:'oss-code-viewer'})[view]);
+        },
+        initOssRadar: () => {os.ossFetchTrending();os.ossInspectRepo(os.ossState.activeRepo,false);},
         ossFetchTrending: () => {
             const lang=document.getElementById('oss-lang')?.value||'',period=document.getElementById('oss-window')?.value||'month';
             const date=new Date();date.setUTCDate(date.getUTCDate()-(period==='month'?30:365));
@@ -680,6 +684,7 @@
             return os.ossValidRepo(query)?os.ossInspectRepo(query):os.ossSearch(query);
         },
         ossSearch: async (query) => {
+            window.AetherSplitView?.show('oss-root','repos');
             const id=++os.ossState.searchID,list=document.getElementById('oss-repo-list');
             if(list)list.textContent='Searching public GitHub repositories…';
             try{
@@ -702,7 +707,7 @@
                 button.append(title,description,meta);button.addEventListener('click',()=>os.ossInspectRepo(repo.full_name));host.append(button);
             }
         },
-        ossInspectRepo: async (name) => {
+        ossInspectRepo: async (name,navigate=true) => {
             if(!os.ossValidRepo(name)){os.ossStatus('Enter a valid owner/repository');return;}
             os.ossState.activeRepo=name;os.ossState.ref='';os.ossState.source='';
             const ref=document.getElementById('oss-ref');if(ref)ref.value='';
@@ -713,7 +718,7 @@
                 const copy=document.createElement('button');copy.className='os-btn';copy.type='button';copy.textContent='Copy git clone';copy.addEventListener('click',()=>os.ossCopy('git clone https://github.com/'+name+'.git','Clone command'));header.append(copy);
                 const link=document.createElement('a');link.href='https://github.com/'+name;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open on GitHub ↗';header.append(link);
             }
-            return os.ossOpenPath(name,'','dir');
+            return os.ossOpenPath(name,'','dir',navigate);
         },
         ossChangeRef: () => {
             os.ossState.ref=(document.getElementById('oss-ref')?.value||'').trim();
@@ -753,8 +758,9 @@
             link.href=url;link.download=os.ossState.fileName||'source.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
             os.ossStatus('Source download requested');
         },
-        ossOpenPath: async (repo,path,type) => {
+        ossOpenPath: async (repo,path,type,navigate=true) => {
             if(!os.ossValidRepo(repo)||repo!==os.ossState.activeRepo||typeof path!=='string'||path.split('/').some(part=>part==='.'||part==='..'))return;
+            if(navigate)os.ossSetView(type==='dir'?'files':'source');
             const id=++os.ossState.readID,ref=os.ossState.ref,tree=document.getElementById('oss-file-tree'),code=document.getElementById('oss-code-viewer'),label=document.getElementById('oss-file-label');
             os.ossState.source='';if(label)label.textContent=path||'/';
             if(code)code.textContent=type==='dir'?'Loading directory…':'Loading source…';

@@ -546,6 +546,7 @@ window.extendOS({
             },
 
     killISS: () => {
+                os._issSession = (os._issSession || 0) + 1;
                 if (os._issTimer) { clearInterval(os._issTimer); os._issTimer = null; }
                 if (os._issPosTimer) { clearInterval(os._issPosTimer); os._issPosTimer = null; }
                 if (os._issAnimFrame) {

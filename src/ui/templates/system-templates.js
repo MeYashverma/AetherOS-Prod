@@ -18,7 +18,7 @@ Object.assign(WindowContents, {
             <aside class="settings-sidebar" id="settings-tab-list">
                 <div class="settings-search-box">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input type="text" id="settings-search-input" placeholder="Search settings..." autocomplete="off" oninput="os.filterSettingsSearch(this.value)" class="hover-target cursor-none">
+                    <input type="text" id="settings-search-input" aria-label="Search settings" placeholder="Search settings..." autocomplete="off" oninput="os.filterSettingsSearch(this.value)" class="hover-target cursor-none">
                     <button type="button" id="settings-search-clear" onclick="const i=document.getElementById('settings-search-input');if(i){i.value='';os.filterSettingsSearch('');}" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
                         <i data-lucide="x" class="w-3 h-3"></i>
                     </button>
@@ -59,7 +59,7 @@ Object.assign(WindowContents, {
     terminal: `
         <div class="h-full bg-[#06080e] text-xs overflow-hidden relative flex flex-col" id="terminal-out">
             <canvas id="terminal-matrix-canvas" class="hidden absolute inset-0 w-full h-full opacity-20 pointer-events-none"></canvas>
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">LOCAL COMMAND WORKSPACE</span><h2>Browser Console</h2><p>Work with the archive and app windows. Not a system shell; no host command execution.</p></div></header>
+            <header class="studio-app-heading"><div><h2>Browser Console</h2><p>Work with the archive and app windows. Not a system shell; no host command execution.</p></div></header>
 
             <div class="os-toolbar relative z-10">
                 <div class="flex items-center gap-2 flex-wrap">
@@ -104,7 +104,7 @@ Object.assign(WindowContents, {
 
     taskmanager: `
         <div class="tm-studio" id="taskmanager-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">WORKSPACE / RUNTIME</span><h2>See what’s open.</h2><p>Your AetherOS windows and measured browser-page activity. Not an operating-system process manager.</p></div></header>
+            <header class="studio-app-heading"><div><h2>Task Manager</h2><p>Your AetherOS windows and measured browser-page activity. Not an operating-system process manager.</p></div></header>
             <div id="tm-summary" class="tm-summary"></div>
             <div class="tm-toolbar"><div class="os-segmented"><button type="button" onclick="os.tmSwitchTab('processes')" id="tm-tab-proc" class="os-seg-btn active" aria-pressed="true">Windows</button><button type="button" onclick="os.tmSwitchTab('performance')" id="tm-tab-perf" class="os-seg-btn" aria-pressed="false">Runtime history</button></div><input id="tm-filter-input" aria-label="Filter windows and apps" placeholder="Filter windows…" oninput="os._tmFilter=this.value;os.tmRefreshData()"><button type="button" id="tm-pause" class="os-btn" aria-pressed="false" onclick="os.tmTogglePause()">Pause sampling</button><button type="button" class="os-btn" onclick="os.tmRefresh()">Refresh</button><button type="button" class="os-btn" onclick="os.tmExport()">Export JSON</button><button type="button" class="os-btn tm-close-all" onclick="os.tmCloseAllWindows()">Close others</button></div>
             <p class="tm-status" id="tm-status" role="status">Samples every two seconds while visible · history stays in this tab</p>

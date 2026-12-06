@@ -77,6 +77,7 @@
     const body=el.children[1];if(!body)return;
     el.dataset.workspace=id;el.dataset.workspaceKind=profiles[id][0];
     body.classList.add('fleet-workspace');
+    if(body.querySelector('[data-workspace-owned-tools]'))return;
     const bar=document.createElement('nav');bar.className='fleet-tools';bar.setAttribute('aria-label','Workspace tools');
     const note=document.createElement('span');note.className='fleet-note';note.textContent=profiles[id][1];note.title=profiles[id][1];bar.append(note);
     const announce=document.createElement('span');announce.className='fleet-announcement';announce.setAttribute('role','status');
@@ -92,5 +93,5 @@
     bar.append(announce);body.prepend(bar);
     bar.addEventListener('click',()=>{clearTimeout(bar._noticeTimer);bar._noticeTimer=setTimeout(()=>{announce.textContent='';},6000);});
   }
-  window.AetherFleetWorkspaces={mount,profiles,snapshot,sourceURL};
+  window.AetherFleetWorkspaces={mount,profiles,snapshot,sourceURL,download};
 })();

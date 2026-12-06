@@ -18,7 +18,7 @@
 
     window.WindowContents.focus = `
         <div class="h-full flex flex-col md:flex-row bg-[#07080c]/90 text-xs overflow-hidden" id="focus-studio-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">TIME &amp; ATTENTION</span><h2>Make room for one thing.</h2><p>Timed sessions and locally synthesized sound. No productivity scores.</p></div><span id="focus-save-status" role="status">Stored in this browser</span></header>
+            <header class="studio-app-heading"><div><h2>Focus session</h2><p>Timed sessions and locally synthesized sound. No productivity scores.</p></div><span id="focus-save-status" role="status">Stored in this browser</span></header>
             <!-- Left: Pomodoro Timer & Session Checklist -->
             <div class="flex-1 p-5 flex flex-col gap-4 overflow-y-auto border-b md:border-b-0 md:border-r border-white/[0.07]">
                 <div class="flex items-center justify-between gap-2">
@@ -32,19 +32,19 @@
                 </div>
 
                 <!-- Circular Timer Display -->
-                <div class="flex flex-col items-center justify-center py-3">
-                    <div class="relative w-44 h-44 flex items-center justify-center">
+                <div class="focus-timer-block flex items-center justify-center">
+                    <div class="focus-timer-dial relative flex items-center justify-center">
                         <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
                             <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="6"></circle>
-                            <circle id="focus-ring-progress" cx="80" cy="80" r="70" fill="none" stroke="#34d399" stroke-width="6"
+                            <circle id="focus-ring-progress" cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="6"
                                 stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="0" style="transition:stroke-dashoffset 0.4s ease"></circle>
                         </svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center">
                             <div id="focus-time-display" role="timer" aria-label="Time remaining" class="text-4xl font-semibold tracking-tight text-white font-mono">25:00</div>
-                            <div id="focus-status-label" class="text-[10.5px] text-gray-400 uppercase tracking-widest mt-1">Ready</div>
+                            <div id="focus-status-label" class="text-xs text-gray-400 mt-1">Ready</div>
                         </div>
                     </div>
-                    <div class="flex items-center gap-2.5 mt-3">
+                    <div class="focus-timer-actions flex items-center gap-2">
                         <button type="button" id="focus-toggle-btn" onclick="os.focusToggleTimer()"
                             class="px-5 py-2 rounded-xl bg-white text-black font-semibold text-xs hover:bg-gray-200 transition hover-target cursor-none">Start Focus</button>
                         <button type="button" onclick="os.focusResetTimer()"
@@ -54,12 +54,12 @@
 
                 <!-- Focus Checklist -->
                 <div class="space-y-2 mt-auto">
-                    <div class="flex items-center justify-between text-[10.5px] uppercase tracking-wider text-gray-400 font-semibold">
-                        <span>Session Tasks</span>
-                        <button type="button" onclick="os.focusClearDoneTasks()" class="text-[10px] text-gray-500 hover:text-white hover-target cursor-none">Clear Done</button>
+                    <div class="flex items-center justify-between text-xs text-gray-400">
+                        <span>Session tasks</span>
+                        <button type="button" onclick="os.focusClearDoneTasks()" class="text-[10px] text-gray-500 hover:text-white hover-target cursor-none">Clear done</button>
                     </div>
                     <form onsubmit="event.preventDefault();os.focusAddTask()" class="flex gap-2">
-                        <input type="text" id="focus-task-input" aria-label="New session task" maxlength="240" placeholder="Add a focus objective..."
+                        <input type="text" id="focus-task-input" aria-label="New session task" maxlength="240" placeholder="New session task"
                             class="flex-1 px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-white outline-none focus:border-white/25">
                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/10 text-white text-xs hover-target cursor-none">Add</button>
                     </form>
@@ -71,10 +71,10 @@
             <div class="w-full md:w-72 p-5 flex flex-col gap-3 bg-black/30 overflow-y-auto">
                 <div class="flex items-center justify-between">
                     <div>
-                        <div class="text-xs font-semibold text-white">Ambient Soundscapes</div>
-                        <div class="text-[10.5px] text-gray-400">Synthesized locally via WebAudio</div>
+                        <div class="text-xs font-semibold text-white">Sound mixer</div>
+                        <div class="text-[10.5px] text-gray-400">Generated in this browser</div>
                     </div>
-                    <button type="button" onclick="os.focusStopAllSounds()" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/10 text-[10px] text-gray-300 hover-target cursor-none">Mute All</button>
+                    <button type="button" onclick="os.focusStopAllSounds()" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/10 text-[10px] text-gray-300 hover-target cursor-none">Mute all</button>
                 </div>
                 <div id="focus-sound-channels" class="space-y-2.5 mt-1"></div>
             </div>
@@ -83,7 +83,7 @@
 
     window.WindowContents.devpad = `
         <div class="h-full flex flex-col bg-[#07080c]/95 text-xs overflow-hidden" id="devpad-root">
-            <header class="studio-app-heading"><div><span class="studio-eyebrow">WRITE / FORMAT / INSPECT</span><h2>Dev Studio</h2><p>Local documents and developer utilities. Your input stays in this browser.</p></div><span id="devpad-save-status" role="status">Stored in this browser</span></header>
+            <header class="studio-app-heading"><div><h2>Dev Studio</h2><p>Local documents and developer utilities. Your input stays in this browser.</p></div><span id="devpad-save-status" role="status">Stored in this browser</span></header>
             <!-- Top Mode & Tab Bar -->
             <div class="px-3 py-2 border-b border-white/[0.07] bg-black/40 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0 overflow-x-auto" id="devpad-tabs-bar"></div>
@@ -98,7 +98,7 @@
             <!-- Markdown Workspace -->
             <div id="devpad-markdown-pane" class="flex-1 flex flex-col min-h-0">
                 <div class="px-3.5 py-2 border-b border-white/[0.05] flex flex-wrap items-center justify-between gap-2 bg-white/[0.015]">
-                    <input type="text" id="devpad-doc-title" oninput="os.devpadRenameActive(this.value)"
+                    <input type="text" id="devpad-doc-title" aria-label="Document title" oninput="os.devpadRenameActive(this.value)"
                         class="bg-transparent text-xs font-semibold text-white outline-none border-b border-transparent focus:border-white/25 px-1 py-0.5 w-52" placeholder="Document.md">
                     <div class="flex items-center gap-1.5">
                         <div class="os-segmented">
@@ -111,7 +111,7 @@
                     </div>
                 </div>
                 <div class="flex-1 grid grid-cols-1 md:grid-cols-2 min-h-0" id="devpad-editor-grid">
-                    <textarea id="devpad-editor" oninput="os.devpadOnInput(this.value)" spellcheck="false"
+                    <textarea id="devpad-editor" aria-label="Markdown document editor" oninput="os.devpadOnInput(this.value)" spellcheck="false"
                         class="w-full h-full p-4 bg-transparent text-gray-100 font-mono text-xs leading-relaxed outline-none resize-none border-b md:border-b-0 md:border-r border-white/[0.06]"
                         placeholder="# Write Markdown here..."></textarea>
                     <div id="devpad-preview" class="w-full h-full p-5 overflow-y-auto prose-invert space-y-2.5 text-gray-200 leading-relaxed select-text"></div>
@@ -299,11 +299,21 @@
         return html;
     }
 
+    const restoreWarnings = {};
+    const safeID = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
     function loadFocusState() {
         try {
             const parsed = JSON.parse(localStorage.getItem('AetherOS_Focus_v1') || 'null');
-            if (parsed && typeof parsed === 'object') return parsed;
-        } catch (_) {}
+            if (parsed) {
+                if (!Array.isArray(parsed.tasks) || !parsed.tasks.every(t => t && safeID(t.id) && typeof t.text === 'string' && typeof t.done === 'boolean') || new Set(parsed.tasks.map(t=>t.id)).size !== parsed.tasks.length) throw Error('Invalid tasks');
+                const volumes = {};
+                for (const id of ['rain','brown','vinyl','drone']) {
+                    const value = parsed.volumes?.[id];
+                    volumes[id] = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : .4;
+                }
+                return { tasks: parsed.tasks, sessionsCompleted: Number.isSafeInteger(parsed.sessionsCompleted) && parsed.sessionsCompleted >= 0 ? parsed.sessionsCompleted : 0, volumes };
+            }
+        } catch (_) { restoreWarnings.focus = 'Saved focus data could not be restored. The original is unchanged until you save new changes.'; }
         return {
             sessionsCompleted: 0,
             tasks: [],
@@ -314,8 +324,14 @@
     function loadDevPadState() {
         try {
             const parsed = JSON.parse(localStorage.getItem('AetherOS_DevPad_v1') || 'null');
-            if (parsed && Array.isArray(parsed.tabs) && parsed.tabs.length) return parsed;
-        } catch (_) {}
+            if (parsed) {
+                if (!Array.isArray(parsed.tabs) || !parsed.tabs.length || !parsed.tabs.every(t => t && safeID(t.id) && typeof t.title === 'string' && typeof t.content === 'string') || new Set(parsed.tabs.map(t=>t.id)).size !== parsed.tabs.length) throw Error('Invalid documents');
+                return { tabs: parsed.tabs, activeTabId: parsed.tabs.some(t=>t.id===parsed.activeTabId) ? parsed.activeTabId : parsed.tabs[0].id,
+                    layout: ['split','edit','preview'].includes(parsed.layout) ? parsed.layout : 'split',
+                    suite: ['markdown','devtools'].includes(parsed.suite) ? parsed.suite : 'markdown',
+                    activeTool: ['json','codec','jwt','regex','hash'].includes(parsed.activeTool) ? parsed.activeTool : 'json' };
+            }
+        } catch (_) { restoreWarnings.devpad = 'Saved documents could not be restored. The original is unchanged until you save new changes.'; }
         return {
             activeTabId: 'doc-welcome',
             layout: 'split',
@@ -348,15 +364,18 @@
         devpadState: loadDevPadState(),
 
         saveFocusState: () => {
-            return persist('AetherOS_Focus_v1', {
+            const saved = persist('AetherOS_Focus_v1', {
                 sessionsCompleted: os.focusState.sessionsCompleted || 0,
                 tasks: os.focusState.tasks || [],
                 volumes: os.focusState.volumes || {}
             },'focus-save-status');
+            if (saved) delete restoreWarnings.focus;
+            return saved;
         },
 
         initFocusStudio: () => {
             os.focusRenderUI();
+            if (restoreWarnings.focus) document.getElementById('focus-save-status')?.replaceChildren(restoreWarnings.focus);
         },
 
         focusFormatTime: (sec) => {
@@ -428,7 +447,7 @@
             const streak = document.getElementById('focus-streak-badge');
 
             if (disp) disp.textContent = os.focusFormatTime(os.focusState.remainingSec);
-            if (status) status.textContent = os.focusState.running ? (os.focusState.mode.startsWith('break')?'On a break':'Focusing') : os.focusState.remainingSec===0?'Session complete':'Ready when you are';
+            if (status) status.textContent = os.focusState.running ? (os.focusState.mode.startsWith('break')?'On a break':'Focusing') : os.focusState.remainingSec===0?'Session complete':'Ready';
             if (btn) btn.textContent = os.focusState.running ? 'Pause' : 'Start Focus';
             if (streak) streak.textContent = `${os.focusState.sessionsCompleted || 0} session${os.focusState.sessionsCompleted === 1 ? '' : 's'}`;
             if (ring) {
@@ -491,10 +510,10 @@
                                 </div>
                             </div>
                             <button type="button" onclick="os.focusToggleSound('${ch.id}')"
-                                class="os-switch hover-target cursor-none" data-on="${on}" aria-label="Toggle ${esc(ch.label)}"></button>
+                                class="os-switch hover-target cursor-none" data-on="${on}" aria-pressed="${on}" aria-label="Toggle ${esc(ch.label)}"></button>
                         </div>
                         <div class="mt-2 flex items-center gap-2">
-                            <input type="range" min="0" max="100" value="${vol}"
+                            <input type="range" aria-label="${esc(ch.label)} volume" min="0" max="100" value="${vol}"
                                 oninput="os.focusSetSoundVolume('${ch.id}', this.value/100)"
                                 class="w-full accent-emerald-400 cursor-none hover-target">
                         </div>
@@ -514,10 +533,12 @@
         },
 
         focusToggleTask: (id) => {
+            const restoreFocus = document.activeElement?.getAttribute('data-focus-task') === id;
             const t = (os.focusState.tasks || []).find((item) => item.id === id);
             if (t) t.done = !t.done;
             os.saveFocusState();
             os.focusRenderTasks();
+            if (restoreFocus) [...document.querySelectorAll('[data-focus-task]')].find(el=>el.dataset.focusTask===id)?.focus();
         },
 
         focusClearDoneTasks: () => {
@@ -535,7 +556,7 @@
                 return;
             }
             list.innerHTML = tasks.map((t) => `
-                <button type="button" onclick="os.focusToggleTask('${t.id}')"
+                <button type="button" data-focus-task="${t.id}" aria-pressed="${t.done}" onclick="os.focusToggleTask('${t.id}')"
                     class="w-full px-3 py-2 rounded-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] flex items-center gap-2.5 text-left hover-target cursor-none">
                     <span class="w-4 h-4 rounded border flex items-center justify-center text-[10px] shrink-0 ${t.done ? 'bg-emerald-500/30 border-emerald-400 text-emerald-200' : 'border-white/20'}">${t.done ? '✓' : ''}</span>
                     <span class="truncate ${t.done ? 'line-through text-gray-500' : 'text-gray-200'}">${esc(t.text)}</span>
@@ -553,11 +574,14 @@
         //  MARKDOWN & DEVELOPER STUDIO (devpad)
         // ═══════════════════════════════════════════════════════
         saveDevPadState: () => {
-            return persist('AetherOS_DevPad_v1',os.devpadState,'devpad-save-status');
+            const saved = persist('AetherOS_DevPad_v1',os.devpadState,'devpad-save-status');
+            if (saved) delete restoreWarnings.devpad;
+            return saved;
         },
 
         initDevPad: () => {
             os.devpadRenderAll();
+            if (restoreWarnings.devpad) document.getElementById('devpad-save-status')?.replaceChildren(restoreWarnings.devpad);
         },
 
         devpadActiveDoc: () => {
@@ -695,7 +719,7 @@
                 return `
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] transition ${active ? 'bg-white/14 border-white/25 text-white' : 'bg-white/[0.03] border-white/[0.07] text-gray-400 hover:text-white'}">
                         <button type="button" onclick="os.devpadSelectTab('${t.id}')" class="truncate max-w-[130px] hover-target cursor-none">${esc(t.title)}</button>
-                        ${os.devpadState.tabs.length > 1 ? `<button type="button" onclick="os.devpadCloseTab('${t.id}')" class="text-gray-500 hover:text-red-300 hover-target cursor-none">×</button>` : ''}
+                        ${os.devpadState.tabs.length > 1 ? `<button type="button" aria-label="Close ${esc(t.title)}" onclick="os.devpadCloseTab('${t.id}')" class="text-gray-500 hover:text-red-300 hover-target cursor-none">×</button>` : ''}
                     </div>
                 `;
             }).join('');
@@ -720,7 +744,7 @@
 
             if (tool === 'json') {
                 stage.innerHTML = `
-                    <textarea id="dt-json-in" rows="7" placeholder='{"hello":"aether","items":[1,2,3]}'
+                    <textarea id="dt-json-in" aria-label="JSON input" rows="7" placeholder='{"hello":"aether","items":[1,2,3]}'
                         class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none"></textarea>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="os.dtRunJson('pretty')" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover-target cursor-none">Format (2 spaces)</button>
@@ -731,7 +755,7 @@
                 `;
             } else if (tool === 'codec') {
                 stage.innerHTML = `
-                    <textarea id="dt-codec-in" rows="5" placeholder="Enter plain text, Base64, or URL-encoded text..."
+                    <textarea id="dt-codec-in" aria-label="Text to encode or decode" rows="5" placeholder="Enter plain text, Base64, or URL-encoded text..."
                         class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none"></textarea>
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="os.dtRunCodec('b64enc')" class="px-3 py-1.5 rounded-lg bg-white/12 text-white text-xs hover-target cursor-none">Base64 Encode</button>
@@ -744,7 +768,7 @@
             } else if (tool === 'jwt') {
                 stage.innerHTML = `
                     <p class="studio-tool-note">Decode only. This does not verify signatures or establish that a token is valid. Do not paste production secrets.</p>
-                    <input id="dt-jwt-in" type="text" placeholder="Paste eyJ... JWT token (decoded 100% locally)"
+                    <input id="dt-jwt-in" aria-label="JWT to inspect without signature verification" type="text" placeholder="Paste eyJ... JWT token (decoded 100% locally)"
                         oninput="os.dtRunJwt(this.value)"
                         class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none">
                     <pre id="dt-jwt-out" class="flex-1 p-3 rounded-xl bg-black/60 border border-white/[0.07] font-mono text-xs text-amber-200 overflow-auto select-text">Waiting for JWT token...</pre>
@@ -752,12 +776,12 @@
             } else if (tool === 'regex') {
                 stage.innerHTML = `
                     <div class="flex gap-2">
-                        <input id="dt-rx-pat" type="text" placeholder="Pattern e.g. (\\w+)@(\\w+\\.\\w+)" oninput="os.dtRunRegex()"
+                        <input id="dt-rx-pat" aria-label="Regular expression pattern" type="text" placeholder="Pattern e.g. (\\w+)@(\\w+\\.\\w+)" oninput="os.dtRunRegex()"
                             class="flex-1 p-2.5 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none">
-                        <input id="dt-rx-flags" type="text" value="gi" oninput="os.dtRunRegex()"
+                        <input id="dt-rx-flags" aria-label="Regular expression flags" type="text" value="gi" oninput="os.dtRunRegex()"
                             class="w-20 p-2.5 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none text-center">
                     </div>
-                    <textarea id="dt-rx-text" rows="5" placeholder="Test string..." oninput="os.dtRunRegex()"
+                    <textarea id="dt-rx-text" aria-label="Regular expression test text" rows="5" placeholder="Test string..." oninput="os.dtRunRegex()"
                         class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none"></textarea>
                     <pre id="dt-rx-out" class="flex-1 p-3 rounded-xl bg-black/60 border border-white/[0.07] font-mono text-xs text-emerald-300 overflow-auto select-text"></pre>
                 `;
@@ -772,7 +796,7 @@
                         <button type="button" onclick="document.getElementById('dt-uuid-val').textContent=os.dtGenerateUuid()"
                             class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-white hover-target cursor-none">Regenerate</button>
                     </div>
-                    <textarea id="dt-hash-in" rows="4" placeholder="Type text to compute SHA-256 hex digest..." oninput="os.dtRunSha256(this.value)"
+                    <textarea id="dt-hash-in" aria-label="Text to hash with SHA-256" rows="4" placeholder="Type text to compute SHA-256 hex digest..." oninput="os.dtRunSha256(this.value)"
                         class="w-full p-3 rounded-xl bg-black/50 border border-white/10 font-mono text-xs text-white outline-none"></textarea>
                     <div class="p-3 rounded-xl bg-black/60 border border-white/[0.07] font-mono text-xs text-cyan-300 break-all select-text" id="dt-hash-out">SHA-256 digest will appear here...</div>
                 `;

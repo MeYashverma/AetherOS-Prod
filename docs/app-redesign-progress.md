@@ -1,4 +1,10 @@
-# App-by-app redesign tracker
+# Historical coordinated workspace pass
+
+> This is an earlier implementation record. For the current dedicated
+> from-scratch rebuild and completion count, use
+> [app-redesign-tracker.md](app-redesign-tracker.md). Shared fleet coverage is
+> not equivalent to a bespoke rebuild of every app.
+
 
 This tracks the **new functional redesign pass**, not the earlier static audit.
 **48 of 48 apps now have coverage in this coordinated pass:** 19 have the dedicated

@@ -180,7 +180,8 @@ class WindowManager {
                 this.DOMWindows[winData.id] = el;
                 if (winData.pinned) el.style.zIndex = 5000 + (winData.zIndex || 1);
 
-                el.addEventListener('mousedown', () => this.bringToFront(winData.id), {passive: true});
+                el.addEventListener('pointerdown', () => this.bringToFront(winData.id), {passive: true});
+                el.addEventListener('focusin', () => this.bringToFront(winData.id));
                 el.querySelector('.win-btn-close').addEventListener('click', (e) => {
                     e.stopPropagation();
                     this.closeWindow(winData.id);

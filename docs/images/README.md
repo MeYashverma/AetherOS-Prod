@@ -1,0 +1,63 @@
+# Documentation image provenance
+
+## Interface captures
+
+`desktop.jpg`, `focus.jpg`, `focus-mobile.jpg`, `kanban.jpg`, `devpad.jpg` and
+`settings.jpg` are real Chromium captures of the local working tree, not
+AI-generated product mockups. Desktop viewport: 1440×960; narrow Focus viewport:
+390×844. Individual desktop apps are cropped to their actual window bounds.
+
+Conditions: remote traffic blocked, WebGL unavailable, reduced motion requested,
+Night appearance, Balanced glass. The shell remains functional without WebGL.
+The wallpaper uses the app’s bundled selection. A separate ephemeral browser
+context was used; no real credentials or user documents were imported.
+
+The task titles and Markdown document were entered through actual app fields
+for illustration. They are demonstration content, not default seeded tasks,
+customer data, performance evidence or completed user work. Transient status
+messages in the desktop capture are genuine UI state.
+
+The images show this working tree, not necessarily the production deployment.
+They do not certify remote playback, physical-device behavior or all-app
+accessibility. Screenshots are JPEGs for a small GitHub-friendly documentation
+footprint; use descriptive alt text and adjacent captions in Markdown.
+
+## Diagrams
+
+- `architecture.svg`: conceptual subsystem ownership, based on the repository.
+- `data-lifecycle.svg`: browser storage/export and provider boundaries.
+- `app-landscape.svg`: exact app-mode counts from `assets/app-audit.json`:
+  18 network, 11 local, 10 hybrid and 9 embedded apps (48 total).
+
+The diagrams use selectable SVG text, accessible titles/descriptions, explicit
+labels and a restrained neutral/blue palette. They do not encode meaning only
+through color. There are no invented revenue, performance, reliability or
+completion figures.
+
+Regenerate deterministically:
+
+```sh
+python3 scripts/generate-docs-diagrams.py
+python3 scripts/check-docs.py
+```
+
+## Refreshing captures
+
+Serve the current tree, use a fresh browser context, set a documented appearance
+and viewport, and operate real controls. Capture a stable state after transitions.
+Do not replace failed provider content with unlabeled sample results. Never
+include keys, webhook URLs, private messages or personal data. Keep source app
+artwork/library attribution and the repository’s license boundaries intact.
+
+A reusable capture runner is available at `scripts/capture-docs-browser.mjs`:
+
+```sh
+AETHER_URL=http://localhost:4174 \
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs \
+node scripts/capture-docs-browser.mjs
+```
+
+Install a Playwright-supported Chromium first, or set `CHROMIUM_EXECUTABLE` and
+`CHROMIUM_ARGS` as described in the testing guide. The runner overwrites only
+the six documentation JPEGs and uses an isolated browser context. It never
+changes the app’s shipped default data.

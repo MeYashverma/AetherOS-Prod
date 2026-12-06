@@ -9,24 +9,21 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AetherOS">
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='114' fill='%23050508'/%3E%3Cg transform='translate(112,68) scale(0.74)'%3E%3Cpath fill='%23ffffff' d='M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z'/%3E%3C/g%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='114' fill='%23050508'/%3E%3Cg transform='translate(112,68) scale(0.74)'%3E%3Cpath fill='%23ffffff' d='M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="assets/aether-mark.svg">
+    <link rel="apple-touch-icon" href="assets/aether-mark.svg">
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS & Theme Config -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="src/config/tailwind.config.js"></script>
-
-    <!-- External Runtime Libraries (Three.js, GSAP, Lucide) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Pinned, same-origin runtime: no CDN required to boot the desktop. -->
+    <link rel="stylesheet" href="styles/utilities.css">
+    <script src="assets/vendor/three-0.128.0.min.js"></script>
+    <script src="assets/vendor/GLTFLoader-0.128.0.js"></script>
+    <script src="assets/vendor/gsap-3.12.2.min.js"></script>
+    <script src="assets/vendor/Draggable-3.12.2.min.js"></script>
+    <script src="assets/vendor/lucide-0.468.0.min.js"></script>
 
     <!-- AetherOS Modular Stylesheets -->
     <link rel="stylesheet" href="styles/core.css">
@@ -51,13 +48,15 @@
     <link rel="stylesheet" href="styles/shader-studio.css?v=shader-1">
     <link rel="stylesheet" href="styles/dynamic-island.css?v=island-8">
     <link rel="stylesheet" href="styles/music-glass.css?v=music-glass-1">
+    <link rel="stylesheet" href="styles/design-system.css?v=refinement-1">
+    <link rel="stylesheet" href="styles/catalog-studios.css?v=redesign-1">
 </head>
 <body class="bg-[#0a0e1a]">
 
-<!-- Authentic Apple Boot Screen (auto-fades in 0.72s or click to skip) -->
+<!-- AetherOS Boot Screen (auto-fades in 0.72s or click to skip) -->
 <div id="apple-boot-splash" onclick="this.remove()" aria-hidden="true">
-    <svg class="w-16 h-16 text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.35)]" viewBox="0 0 384 512" fill="currentColor">
-        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+    <svg class="w-16 h-16 text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.35)]" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 6 58 54H46L32 27 18 54H6L32 6Zm-8 38h16v10H24Z"/>
     </svg>
     <div class="apple-boot-bar-track"><div class="apple-boot-bar-fill"></div></div>
 </div>
@@ -208,7 +207,7 @@
         <header class="w-full z-50 flex items-center justify-between px-2 select-none" style="height:36px" role="banner">
             <div class="flex items-center h-full gap-0.5 min-w-0">
                 <button type="button" class="topbar-item" onclick="os.toggleAetherMenu(event)" aria-label="Apple System Menu" title="Apple Menu">
-                    <svg class="w-3.5 h-3.5 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <svg class="w-3.5 h-3.5 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 6 58 54H46L32 27 18 54H6L32 6Zm-8 38h16v10H24Z"/></svg>
                 </button>
                 <button type="button" class="topbar-item font-semibold text-white text-[12px] truncate max-w-[140px] sm:max-w-none" id="active-app-name" style="letter-spacing:-0.02em" onclick="os.toggleFinder()" title="Open Module Launcher">AetherOS</button>
                 <div class="topbar-sep hidden sm:block"></div>
@@ -353,11 +352,11 @@
         </div>
 
 
-        <!-- macOS Finder Overlay -->
-        <div id="finder-overlay">
+        <!-- App launcher -->
+        <div id="finder-overlay" role="dialog" aria-label="App launcher">
             <div style="position:relative;">
                 <i data-lucide="search" class="w-4 h-4" id="finder-search-icon"></i>
-                <input type="text" id="finder-search-bar" placeholder="Search modules..." oninput="os.filterFinderApps(this.value)" autocomplete="off" spellcheck="false">
+                <input type="text" id="finder-search-bar" aria-label="Search apps" placeholder="Search apps…" oninput="os.filterFinderApps(this.value)" autocomplete="off" spellcheck="false">
             </div>
             <div id="finder-grid">
                 <!-- Populated by JS -->
@@ -404,7 +403,7 @@
         <div class="p-2 space-y-0.5 text-xs">
             <button type="button" class="dock-ctx-item w-full text-left flex items-center justify-between" onclick="os.closeTopBarMenus();os.openWindow('about')">
                 <span class="flex items-center gap-2">
-                    <svg data-app-icon="about" class="w-3.5 h-3.5 text-white" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+                    <svg data-app-icon="about" class="w-3.5 h-3.5 text-white" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 6 58 54H46L32 27 18 54H6L32 6Zm-8 38h16v10H24Z"/></svg>
                     <span>About AetherOS</span>
                 </span>
             </button>
@@ -599,6 +598,7 @@
     <script src="src/engines/ambient-engines.js"></script>
     <script src="src/engines/cursor-engine.js"></script>
     <script src="src/ui/web-wallpapers.js?v=desktop-9"></script>
+    <script src="src/ui/split-view-navigation.js?v=refinement-2"></script>
     <script src="src/ui/remaining-app-workspaces.js?v=fleet-1"></script>
     <script src="src/ui/window-surfaces.js?v=glass-interiors-1"></script>
     <script src="src/ui/desktop-design.js?v=appearance-1"></script>

@@ -1490,10 +1490,12 @@
     border: 1px solid rgba(255, 255, 255, 0.10);
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
+@media (hover: hover) {
 .os-btn:hover {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.20);
     color: #ffffff;
+}
 }
 .os-btn:active {
     transform: scale(0.98);
@@ -1514,8 +1516,10 @@
     border: 1px solid rgba(255, 255, 255, 0.9);
     transition: background 0.15s ease, transform 0.12s ease;
 }
+@media (hover: hover) {
 .os-btn-primary:hover {
     background: #e2e8f0;
+}
 }
 
 .os-input {

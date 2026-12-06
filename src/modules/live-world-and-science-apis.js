@@ -39,38 +39,23 @@
     //  3. WORLD FACTBOOK, GDP & LIVE FX ATLAS (worldfactbook)
     // ═══════════════════════════════════════════════════════════════════════
     window.WindowContents.worldfactbook = `
-        <div class="h-full flex flex-col bg-[#060910] text-white text-xs select-none overflow-hidden" id="wfb-root">
-            <div class="p-3 bg-black/55 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                    <select id="wfb-region" onchange="os.wfbFilter()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.07] border border-white/15 text-xs text-sky-300 outline-none">
-                        <option value="">All Continents (250)</option>
-                        <option value="Asia">Asia</option>
-                        <option value="Europe">Europe</option>
-                        <option value="Americas">Americas</option>
-                        <option value="Africa">Africa</option>
-                        <option value="Oceania">Oceania</option>
-                    </select>
-                    <input id="wfb-search" type="text" oninput="os.wfbFilter()" placeholder="Filter country, capital, or ISO code..."
-                        class="w-56 px-3 py-1.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white outline-none">
-                </div>
-                <span id="wfb-fx-status" class="text-[10.5px] font-mono text-emerald-300">REST Countries v3.1 · World Bank · ECB FX</span>
-            </div>
-
-            <div class="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
-                <div id="wfb-list" class="md:col-span-4 overflow-y-auto divide-y divide-white/[0.05] border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#080c15]"></div>
-                <div id="wfb-detail" class="md:col-span-8 p-5 overflow-y-auto bg-[#05070e]"></div>
-            </div>
-        </div>
+      <div id="wfb-root" class="catalog-studio country-studio" data-app-design="2" data-pane="list" data-workspace-owned-tools>
+        <header class="catalog-heading"><div><h2>World Factbook</h2><p>A reference desk for countries, economies and currencies</p></div><button type="button" class="os-btn" onclick="os.initWorldFactbook(true)">Reload directory</button></header>
+        <div class="catalog-search"><label class="sr-only" for="wfb-search">Filter country, capital or ISO code</label><input id="wfb-search" type="search" class="os-input" maxlength="200" placeholder="Country, capital or code" oninput="os.wfbFilter();window.AetherSplitView?.show('wfb-root','list')"><label class="sr-only" for="wfb-region">Region</label><select id="wfb-region" class="os-input" onchange="os.wfbFilter();window.AetherSplitView?.show('wfb-root','list')"><option value="">All regions</option><option>Asia</option><option>Europe</option><option>Americas</option><option>Africa</option><option>Oceania</option></select></div>
+        <div class="catalog-filterbar"><span id="wfb-count">Loading directory</span><span id="wfb-fx-status" role="status">REST Countries · World Bank · ECB</span></div>
+        <nav class="catalog-views" aria-label="Factbook views"><button type="button" data-pane-target="list" aria-controls="wfb-list" aria-pressed="true" onclick="os.wfbSetView('list')">Countries</button><button type="button" data-pane-target="detail" aria-controls="wfb-detail" aria-pressed="false" onclick="os.wfbSetView('detail')">Profile</button></nav>
+        <div class="catalog-workspace"><section id="wfb-list" class="catalog-results" tabindex="0" aria-label="Countries"></section><section id="wfb-detail" class="catalog-detail" tabindex="0" aria-label="Country profile"><div class="catalog-empty"><i data-lucide="globe-2" aria-hidden="true"></i><h3>Explore a country</h3><p>Choose a country to compare its geography, economic history and currency reference. Reporting dates vary by provider.</p></div></section></div>
+        <footer class="catalog-footer"><span>Reference data · not financial or travel advice</span><button type="button" id="wfb-export" class="os-btn" disabled onclick="AetherFleetWorkspaces.download('worldfactbook')">Export selected country</button></footer>
+      </div>
     `;
-
     // ═══════════════════════════════════════════════════════════════════════
     //  4. OPEN BOOKSHELF & GUTENBERG E-READER (gutendex)
     // ═══════════════════════════════════════════════════════════════════════
     window.WindowContents.gutendex = `
-      <div class="books-studio" id="gd-root">
-        <header class="studio-app-heading"><div><span class="studio-eyebrow">THE OPEN LIBRARY</span><h2>A world between the lines.</h2><p>Discover Project Gutenberg books · availability and copyright vary by country.</p></div><span id="gd-status" role="status">Your next chapter starts here</span></header>
+      <div class="books-studio" id="gd-root" data-pane="list">
+        <header class="studio-app-heading"><div><h2>Bookshelf</h2><p>Discover Project Gutenberg books · availability and copyright vary by country.</p></div><span id="gd-status" role="status">Search the catalog or open a local text file</span></header>
         <form class="books-toolbar" onsubmit="event.preventDefault();os.gdSearch(document.getElementById('gd-query').value)"><input id="gd-query" aria-label="Search book title or author" placeholder="Title, author, or subject…" maxlength="200"><button type="submit" class="os-btn">Search library</button><button type="button" class="os-btn" id="gd-prev" onclick="os.gdPage(-1)">Previous</button><span id="gd-page-label">Page 1</span><button type="button" class="os-btn" id="gd-next" onclick="os.gdPage(1)">Next</button></form>
-        <div class="books-workspace"><section class="books-shelf" id="gd-list" tabindex="0" aria-label="Book search results"></section><section id="gd-reader-wrap" class="books-reader"><div class="books-reader-tools"><select id="gd-theme" aria-label="Reading color theme" onchange="os.gdSetTheme(this.value)"><option value="system">System glass</option><option value="sepia">Warm sepia</option><option value="oled">Night ink</option></select><button type="button" class="os-btn" aria-label="Decrease reader font size" onclick="os.gdAdjustFont(-1)">A−</button><button type="button" class="os-btn" aria-label="Increase reader font size" onclick="os.gdAdjustFont(1)">A+</button><label class="books-import os-btn">Open .txt<input type="file" accept=".txt,text/plain" aria-label="Open local text file" onchange="os.gdImportText(this.files[0]);this.value=''"></label><button type="button" class="os-btn" onclick="os.gdDownloadText()">Download text</button></div><div id="gd-book-bar" class="books-book-bar">Select a book to begin</div><div id="gd-reader-body" class="books-reader-body" tabindex="0" role="region" aria-label="Book text, scroll to read" onscroll="os.gdReadingProgress()"><div class="books-empty"><span class="books-empty-art" aria-hidden="true">❧</span><h3>Find your next chapter.</h3><p>Choose a book from the shelf. Online text is fetched directly from Gutenberg, never through a public relay. If the provider blocks access, open its edition or import a .txt file.</p></div></div><footer class="books-progress"><span id="gd-progress-label">No book open</span><progress id="gd-progress" max="100" value="0" aria-label="Book reading progress"></progress></footer></section></div>
+        <nav class="workspace-pane-nav" aria-label="Bookshelf views"><button type="button" data-pane-target="list" aria-controls="gd-list" aria-pressed="true" onclick="os.gdSetView('list')">Catalog</button><button type="button" data-pane-target="reader" aria-controls="gd-reader-wrap" aria-pressed="false" onclick="os.gdSetView('reader')">Reader &amp; local files</button></nav><div class="books-workspace"><section class="books-shelf" id="gd-list" tabindex="0" aria-label="Book search results"></section><section id="gd-reader-wrap" class="books-reader"><div class="books-reader-tools"><select id="gd-theme" aria-label="Reading color theme" onchange="os.gdSetTheme(this.value)"><option value="system">Follow system</option><option value="sepia">Warm sepia</option><option value="oled">Night ink</option></select><button type="button" class="os-btn" aria-label="Decrease reader font size" onclick="os.gdAdjustFont(-1)">A−</button><button type="button" class="os-btn" aria-label="Increase reader font size" onclick="os.gdAdjustFont(1)">A+</button><label class="books-import os-btn">Open .txt<input type="file" accept=".txt,text/plain" aria-label="Open local text file" onchange="os.gdImportText(this.files[0]);this.value=''"></label><button type="button" class="os-btn" onclick="os.gdDownloadText()">Download text</button></div><div id="gd-book-bar" class="books-book-bar">Select a book to begin</div><div id="gd-reader-body" class="books-reader-body" tabindex="0" role="region" aria-label="Book text, scroll to read" onscroll="os.gdReadingProgress()"><div class="books-empty"><h3>Open a book or text file</h3><p>Choose a book from the shelf. Online text is fetched directly from Gutenberg, never through a public relay. If the provider blocks access, open its edition or import a .txt file.</p></div></div><footer class="books-progress"><span id="gd-progress-label">No book open</span><progress id="gd-progress" max="100" value="0" aria-label="Book reading progress"></progress></footer></section></div>
       </div>
     `;
 
@@ -205,165 +190,51 @@
         sxhRenderAstronauts: ()=>{const s=os.sxhState,pane=document.getElementById('sxh-pane-astronauts');if(!pane)return;pane.innerHTML=(s.astronautsError?'<div class="launch-stale">'+(s.astronauts.length?'STALE crew records':'Crew unavailable')+' · '+esc(s.astronautsError)+'</div>':'')+(s.astronauts.length?s.astronauts.map(a=>`<article class="launch-crew-card">${a.photo?`<img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy" referrerpolicy="no-referrer">`:'<div class="launch-crew-monogram" aria-hidden="true">'+esc(a.name.slice(0,1))+'</div>'}<div><h3>${esc(a.name)}</h3><small>${esc([a.agency,a.nationality].filter(Boolean).join(' · '))}</small><p>${esc(a.bio)}</p></div></article>`).join(''):'<div class="discovery-empty">No in-space crew records returned. This does not mean nobody is in space.</div>');pane.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>img.hidden=true,{once:true}));},
 
         // ── 3. World Factbook, GDP & Live FX Atlas ──
-        wfbState: { all: [], filtered: [], fx: {}, selectedCca3: 'IND' },
-
-        initWorldFactbook: async () => {
-            if (!os.wfbState.all.length) {
-                try {
-                    const [cRes, fxRes] = await Promise.all([
-                        fetch('https://restcountries.com/v3.1/all?fields=name,cca2,cca3,flags,capital,region,subregion,population,area,currencies,languages,latlng,timezones,borders'),
-                        fetch('https://api.frankfurter.app/latest?from=USD').catch(() => null)
-                    ]);
-                    if (!cRes.ok) throw new Error('Countries HTTP ' + cRes.status);
-                    const countries = await cRes.json();
-                    if (!Array.isArray(countries)) throw new Error('Invalid country data');
-                    if (Array.isArray(countries)) {
-                        countries.sort((a, b) => (b.population || 0) - (a.population || 0));
-                        os.wfbState.all = countries;
-                    }
-                    if (fxRes && fxRes.ok) {
-                        const fxData = await fxRes.json();
-                        os.wfbState.fx = fxData?.rates || {};
-                        os.wfbState.fxDate = fxData.date || 'date not supplied';
-                    }
-                } catch (_) {
-                    os.wfbState.all = [];
-                    const detail = document.getElementById('wfb-detail');
-                    if (detail) detail.textContent = 'Country service unavailable. Retry to load real country records; no sample statistics are substituted.';
-                }
+        wfbState: {all:[],filtered:[],fx:{},selectedCca3:null},
+        wfbSetView: view=>window.AetherSplitView?.show('wfb-root',view,view==='list'?'wfb-list':'wfb-detail'),
+        initWorldFactbook: async (refresh=false)=>{
+            const root=document.getElementById('wfb-root');if(!root)return;const request=root._request=(root._request||0)+1;
+            if(refresh||!os.wfbState.all.length){
+                const status=document.getElementById('wfb-fx-status');if(status)status.textContent='Loading country records…';
+                try{const [countries,fx]=await Promise.all([fetch('https://restcountries.com/v3.1/all?fields=name,cca2,cca3,flags,capital,region,subregion,population,area,currencies,languages,latlng,timezones,borders'),fetch('https://api.frankfurter.app/latest?from=USD').catch(()=>null)]);
+                    if(!countries.ok)throw Error('Country service HTTP '+countries.status);const data=await countries.json();if(request!==root._request||!root.isConnected)return;if(!Array.isArray(data))throw Error('Invalid country response');
+                    os.wfbState.all=data.filter(c=>c&&/^[A-Z]{3}$/.test(c.cca3)&&typeof c.name?.common==='string').sort((a,b)=>a.name.common.localeCompare(b.name.common));
+                    if(fx?.ok){try{const rates=await fx.json();if(request!==root._request||!root.isConnected)return;os.wfbState.fx=Object.fromEntries(Object.entries(rates.rates||{}).filter(([code,value])=>/^[A-Z]{3}$/.test(code)&&Number.isFinite(value)&&value>0));os.wfbState.fxDate=typeof rates.date==='string'?rates.date:null;}catch{os.wfbState.fx={};}}
+                }catch(error){if(request!==root._request||!root.isConnected)return;const detail=document.getElementById('wfb-detail');if(detail)detail.textContent='Country service unavailable. Use Reload directory; no sample statistics are substituted.';if(status)status.textContent='Country directory unavailable';os.wfbFilter();return;}
             }
-            os.wfbFilter();
-            os.wfbSelect(os.wfbState.selectedCca3 || 'IND');
+            os.wfbFilter();const status=document.getElementById('wfb-fx-status');if(status)status.textContent='REST Countries · FX '+(os.wfbState.fxDate||'unavailable');
+            if(os.wfbState.selectedCca3)await os.wfbSelect(os.wfbState.selectedCca3,false);
         },
-
-        wfbFilter: () => {
-            const reg = document.getElementById('wfb-region')?.value || '';
-            const q = (document.getElementById('wfb-search')?.value || '').trim().toLowerCase();
-            os.wfbState.filtered = os.wfbState.all.filter((c) => {
-                if (reg && c.region !== reg) return false;
-                if (!q) return true;
-                const name = (c.name?.common || '').toLowerCase();
-                const cap = (c.capital?.[0] || '').toLowerCase();
-                return name.includes(q) || cap.includes(q) || (c.cca3 || '').toLowerCase().includes(q);
-            });
-            const list = document.getElementById('wfb-list');
-            if (!list) return;
-            list.innerHTML = os.wfbState.filtered.map((c) => `
-                <button type="button" onclick="os.wfbSelect('${esc(c.cca3)}')"
-                    class="w-full text-left px-3.5 py-2.5 flex items-center gap-2.5 transition hover-target cursor-none ${os.wfbState.selectedCca3 === c.cca3 ? 'bg-white/10' : 'hover:bg-white/[0.04]'}">
-                    ${c.flags?.svg ? `<img src="${esc(c.flags.svg)}" class="w-6 h-4 object-cover rounded-sm shrink-0" alt="">` : '<span class="text-sm">🌐</span>'}
-                    <div class="min-w-0 flex-1">
-                        <div class="font-medium text-white truncate">${esc(c.name?.common)}</div>
-                        <div class="text-[10px] font-mono text-gray-400 truncate">${esc(c.capital?.[0] || '—')} · ${(Number(c.population || 0) / 1e6).toFixed(1)}M</div>
-                    </div>
-                </button>
-            `).join('') || 'No countries match. Clear the filter or retry the country service.';
+        wfbFilter: ()=>{
+            const region=document.getElementById('wfb-region')?.value||'',query=(document.getElementById('wfb-search')?.value||'').trim().toLowerCase(),host=document.getElementById('wfb-list');if(!host)return;
+            const scroll=host.scrollTop;os.wfbState.filtered=os.wfbState.all.filter(c=>(!region||c.region===region)&&(!query||[c.name?.common,c.capital?.[0],c.cca3].some(value=>String(value||'').toLowerCase().includes(query))));host.replaceChildren();
+            for(const country of os.wfbState.filtered){const button=document.createElement('button');button.type='button';button.className='country-list-item';button.dataset.country=country.cca3;button.setAttribute('aria-current',String(country.cca3===os.wfbState.selectedCca3));
+                const code=document.createElement('span');code.className='country-code';code.textContent=country.cca3;const copy=document.createElement('span'),name=document.createElement('strong'),capital=document.createElement('small');name.textContent=country.name?.common;capital.textContent=country.capital?.[0]||'Capital not listed';copy.append(name,capital);button.append(code,copy);button.addEventListener('click',()=>os.wfbSelect(country.cca3));host.append(button);}
+            if(!host.children.length){const note=document.createElement('p');note.className='catalog-note';note.textContent='No countries match. Clear the filter or retry the country service.';host.append(note);}host.scrollTop=scroll;
+            const count=document.getElementById('wfb-count');if(count)count.textContent=os.wfbState.filtered.length+' countries';
         },
-
-        wfbSelect: async (cca3) => {
-            const request = os.wfbState.request = (os.wfbState.request || 0) + 1;
-            const c = os.wfbState.all.find((x) => x.cca3 === cca3) || os.wfbState.all[0];
-            if (!c) return;
-            os.wfbState.selectedCca3 = c.cca3;
-            os.wfbFilter();
-            const det = document.getElementById('wfb-detail');
-            if (!det) return;
-
-            const currCode = Object.keys(c.currencies || {})[0] || 'USD';
-            const currObj = (c.currencies || {})[currCode] || {};
-            const fxRate = currCode === 'USD' ? 1 : os.wfbState.fx[currCode];
-            const langs = Object.values(c.languages || {}).join(', ') || '—';
-            const [lat, lon] = c.latlng || [20, 77];
-
-            det.innerHTML = `
-                <div class="space-y-4">
-                    <div class="flex flex-wrap items-center gap-4">
-                        ${c.flags?.svg ? `<img src="${esc(c.flags.svg)}" class="w-20 h-14 object-cover rounded-xl border border-white/15 shadow-lg" alt="">` : ''}
-                        <div>
-                            <h2 class="text-xl font-bold text-white">${esc(c.name?.common)}</h2>
-                            <div class="text-xs text-gray-400">${esc(c.name?.official)} · <span class="font-mono text-sky-300">${esc(c.cca2)} / ${esc(c.cca3)}</span></div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                            <div class="text-[10px] font-mono text-gray-400">CAPITAL</div>
-                            <div class="font-semibold text-white mt-0.5">${esc(c.capital?.[0] || '—')}</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                            <div class="text-[10px] font-mono text-gray-400">POPULATION</div>
-                            <div class="font-semibold text-white mt-0.5">${Number(c.population || 0).toLocaleString()}</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                            <div class="text-[10px] font-mono text-gray-400">AREA</div>
-                            <div class="font-semibold text-white mt-0.5">${Number(c.area || 0).toLocaleString()} km²</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/25">
-                            <div class="text-[10px] font-mono text-emerald-300">FX · ${esc(os.wfbState.fxDate || 'date unavailable')} (${esc(currCode)})</div>
-                            <div class="font-semibold text-white mt-0.5">${fxRate ? `1 USD = ${fxRate.toFixed(2)} ${esc(currCode)}` : `${esc(currObj.symbol || '')} ${esc(currCode)}`}</div>
-                        </div>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07] space-y-1.5 text-xs">
-                        <div><span class="text-gray-400">Region:</span> <span class="text-white">${esc(c.region)} — ${esc(c.subregion || '')}</span></div>
-                        <div><span class="text-gray-400">Languages:</span> <span class="text-white">${esc(langs)}</span></div>
-                        <div><span class="text-gray-400">Timezones:</span> <span class="font-mono text-gray-300">${esc((c.timezones || []).slice(0, 4).join(', '))}</span></div>
-                    </div>
-
-                    <div id="wfb-gdp-box" class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
-                        <div class="text-[10px] font-mono text-sky-300 uppercase">World Bank Historical GDP (USD)</div>
-                        <div id="wfb-gdp-bars" class="mt-2 text-[11px] font-mono text-gray-400">Loading World Bank indicator...</div>
-                    </div>
-
-                    ${(c.borders && c.borders.length) ? `
-                        <div>
-                            <div class="text-[10px] font-mono text-gray-400 uppercase mb-1.5">Land Borders (Click to Hop)</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${c.borders.map((b) => `<button type="button" onclick="os.wfbSelect('${esc(b)}')" class="px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/15 font-mono text-[11px] text-amber-200 hover-target cursor-none">${esc(b)} →</button>`).join('')}
-                            </div>
-                        </div>
-                    ` : ''}
-
-                    <div>
-                        <button type="button" onclick="os.geoJump && os.geoJump(${lat}, ${lon}, '${esc(c.capital?.[0] || c.name?.common)}')"
-                            class="px-3.5 py-2 rounded-xl bg-sky-400 text-black font-semibold text-xs hover-target cursor-none">Explore ${esc(c.capital?.[0] || c.name?.common)} on GeoRadar →</button>
-                    </div>
-                </div>
-            `;
-
-            // Fetch World Bank GDP series
-            try {
-                const gRes = await fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(c.cca2)}/indicator/NY.GDP.MKTP.CD?format=json&per_page=6`);
-                if (!gRes.ok) throw new Error('GDP service unavailable');
-                const gJson = await gRes.json();
-                if (request !== os.wfbState.request || !det.isConnected) return;
-                const rows = (Array.isArray(gJson?.[1]) ? gJson[1] : []).filter((r) => r.value != null).reverse();
-                const barsEl = document.getElementById('wfb-gdp-bars');
-                if (barsEl && rows.length) {
-                    const maxV = Math.max(...rows.map((r) => r.value), 1);
-                    barsEl.innerHTML = `<div class="grid gap-2 items-end h-24 pt-2" style="grid-template-columns:repeat(${rows.length},minmax(0,1fr))">` + rows.map((r) => {
-                        const pct = Math.max(12, Math.round((r.value / maxV) * 100));
-                        const trillions = r.value >= 1e12 ? `$${(r.value / 1e12).toFixed(2)}T` : `$${(r.value / 1e9).toFixed(0)}B`;
-                        return `<div class="flex flex-col items-center gap-1 h-full justify-end">
-                            <span class="text-[9.5px] text-emerald-300">${trillions}</span>
-                            <div class="w-full rounded-t bg-sky-400/70" style="height:${pct}%"></div>
-                            <span class="text-[9.5px] text-gray-500">${esc(r.date)}</span>
-                        </div>`;
-                    }).join('') + `</div>`;
-                } else if (barsEl) {
-                    barsEl.textContent = 'World Bank series unavailable for this territory.';
-                }
-            } catch (_) {
-                if (request === os.wfbState.request && det.isConnected) {
-                    const bars = document.getElementById('wfb-gdp-bars');
-                    if (bars) bars.textContent = 'World Bank unavailable. Retry by selecting this country again.';
-                }
-            }
+        wfbSelect: async (cca3,navigate=true)=>{
+            const country=os.wfbState.all.find(c=>c.cca3===cca3);if(!country)return;const host=document.getElementById('wfb-detail');if(!host)return;
+            const request=os.wfbState.request=(os.wfbState.request||0)+1;os.wfbState.selectedCca3=cca3;os.wfbFilter();
+            const number=value=>Number.isFinite(value)?value.toLocaleString():'Not listed',code=Object.keys(country.currencies||{})[0],rate=code==='USD'?1:os.wfbState.fx[code];
+            const facts=[['Capital',country.capital?.join(', ')||'Not listed'],['Population',number(country.population)],['Area',Number.isFinite(country.area)?number(country.area)+' km²':'Not listed'],['Region',[country.region,country.subregion].filter(Boolean).join(' / ')||'Not listed'],['Languages',Object.values(country.languages||{}).join(', ')||'Not listed'],['Time zones',(country.timezones||[]).join(', ')||'Not listed']];
+            host.innerHTML=`<article class="country-profile catalog-paper" data-preserve-surface><header class="country-heading"><span class="country-code">${esc(cca3)}</span><div><p class="catalog-note">${esc(country.name?.official||'Country profile')}</p><h2>${esc(country.name?.common)}</h2></div></header><dl class="country-facts">${facts.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl><section class="catalog-section"><h3>Currency reference</h3><p>${Number.isFinite(rate)?'1 USD = '+rate.toFixed(2)+' '+esc(code):esc(code||'Currency not listed')+' · exchange rate unavailable'}</p><p class="catalog-note">ECB reference via Frankfurter · ${esc(os.wfbState.fxDate||'date unavailable')} · not a live trading quote</p></section><section id="wfb-gdp-box" class="catalog-section"><h3>GDP over time</h3><p class="catalog-note">World Bank · current US dollars · reporting years vary</p><div id="wfb-gdp-bars" role="status" class="country-gdp">Loading World Bank indicator…</div></section><section class="catalog-section"><h3>Explore nearby</h3><div class="catalog-actions" id="wfb-neighbors"></div></section></article>`;
+            const flagURL=safeHTTPS(country.flags?.svg||country.flags?.png);if(flagURL){const flag=document.createElement('img');flag.className='country-flag';flag.src=flagURL;flag.alt='Flag of '+country.name.common;flag.addEventListener('error',()=>flag.hidden=true,{once:true});host.querySelector('.country-heading').prepend(flag);}
+            const links=document.getElementById('wfb-neighbors');for(const border of country.borders||[]){const neighbor=os.wfbState.all.find(c=>c.cca3===border);if(!neighbor)continue;const button=document.createElement('button');button.type='button';button.className='os-btn';button.textContent=neighbor.name?.common||border;button.addEventListener('click',()=>os.wfbSelect(border));links.append(button);}
+            const [lat,lon]=country.latlng||[];if(Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){const button=document.createElement('button');button.type='button';button.className='os-btn';button.textContent='Open in Atlas';button.addEventListener('click',()=>os.geoJump?.(lat,lon,country.name.common));links.append(button);}if(!links.children.length)links.textContent='No neighboring-country or map coordinates listed.';
+            const exportButton=document.getElementById('wfb-export');if(exportButton)exportButton.disabled=false;
+            if(navigate)os.wfbSetView('detail');host.scrollTop=0;
+            try{if(!/^[A-Z]{2}$/.test(country.cca2))throw Error('Country code unavailable');const response=await fetch(`https://api.worldbank.org/v2/country/${encodeURIComponent(country.cca2)}/indicator/NY.GDP.MKTP.CD?format=json&per_page=6`);if(!response.ok)throw Error('GDP service unavailable');const data=await response.json();if(request!==os.wfbState.request||!host.isConnected)return;
+                const rows=(Array.isArray(data?.[1])?data[1]:[]).filter(row=>Number.isFinite(row.value)&&row.value>=0&&/^\d{4}$/.test(String(row.date))).slice(0,6).sort((a,b)=>String(a.date).localeCompare(String(b.date))),bars=document.getElementById('wfb-gdp-bars');if(!bars)return;bars.replaceChildren();
+                if(!rows.length){bars.textContent='World Bank series unavailable for this territory.';return;}const max=Math.max(...rows.map(row=>row.value),1);
+                for(const row of rows){const group=document.createElement('div');group.className='country-gdp-row';const year=document.createElement('span');year.textContent=row.date;const track=document.createElement('span');track.className='country-gdp-track';const bar=document.createElement('i');bar.style.width=(row.value/max*100)+'%';track.append(bar);const amount=document.createElement('span');amount.textContent=row.value>=1e12?'$'+(row.value/1e12).toFixed(2)+'T':'$'+(row.value/1e9).toFixed(0)+'B';amount.title='$'+row.value.toLocaleString();group.append(year,track,amount);bars.append(group);}
+            }catch{if(request===os.wfbState.request&&host.isConnected){const bars=document.getElementById('wfb-gdp-bars');if(bars)bars.textContent='World Bank unavailable. Select this country again to retry.';}}
         },
 
         // ── Open Bookshelf: public catalog, direct bounded text, local reading ──
         gdState: {books:[],fontSize:17,theme:'system',page:1,query:'',hasNext:false,searchID:0,readID:0,controllers:{},positions:{},text:'',activeID:null},
         gdStatus: message => {const el=document.getElementById('gd-status');if(el)el.textContent=message;},
+        gdSetView: view => window.AetherSplitView?.show('gd-root',view,view==='list'?'gd-list':'gd-reader-body'),
         gdSafeURL: value => {try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&(url.hostname==='gutenberg.org'||url.hostname.endsWith('.gutenberg.org'))?url.href:null;}catch(_){return null;}},
         gdRequest: async (url,channel,asText=false) => {
             os.gdState.controllers[channel]?.abort();const controller=new AbortController();os.gdState.controllers[channel]=controller;const timer=setTimeout(()=>controller.abort(),12000);
@@ -391,7 +262,7 @@
             os.gdState.fontSize=Math.max(14,Math.min(28,os.gdState.fontSize+delta));if(body){body.style.fontSize=os.gdState.fontSize+'px';body.scrollTop=fraction*Math.max(0,body.scrollHeight-body.clientHeight);os.gdReadingProgress(false);}
         },
         gdSearch: async (query='',page=1) => {
-            os.gdState.query=String(query||'').trim();os.gdState.page=page;const id=++os.gdState.searchID,host=document.getElementById('gd-list');if(host)host.textContent='Finding books in the Gutenberg catalog…';os.gdStatus('Searching catalog…');
+            window.AetherSplitView?.show('gd-root','list');os.gdState.query=String(query||'').trim();os.gdState.page=page;const id=++os.gdState.searchID,host=document.getElementById('gd-list');if(host)host.textContent='Finding books in the Gutenberg catalog…';os.gdStatus('Searching catalog…');
             for(const key of ['gd-prev','gd-next']){const button=document.getElementById(key);if(button)button.disabled=true;}
             try{
                 const data=await os.gdRequest('https://gutendex.com/books/?search='+encodeURIComponent(os.gdState.query)+'&page='+page,'search');if(id!==os.gdState.searchID)return;
@@ -406,7 +277,7 @@
             const host=document.getElementById('gd-list');if(!host)return;host.replaceChildren();os.gdUpdatePagination();
             if(!os.gdState.books.length){host.textContent='No books match. Try a title, an author, or an empty search for popular downloads.';return;}
             for(const [index,book]of os.gdState.books.entries()){
-                const button=document.createElement('button');button.type='button';button.className='books-shelf-card';button.setAttribute('aria-pressed',String(book.id===os.gdState.activeID));
+                const button=document.createElement('button');button.type='button';button.className='books-shelf-card';button.dataset.bookId=String(book.id);button.setAttribute('aria-pressed',String(book.id===os.gdState.activeID));
                 const jacket=document.createElement('span');jacket.className='books-jacket';jacket.dataset.preserveSurface='';
                 const cover=os.gdSafeURL(book.formats?.['image/jpeg']);
                 const initials=document.createElement('span');initials.textContent=book.title.slice(0,1);jacket.append(initials);
@@ -417,7 +288,7 @@
         gdOpenBook: async index => {
             const book=os.gdState.books[index];if(!book)return;os.gdSavePosition();clearTimeout(os.gdState.restoreTimer);clearTimeout(os.gdState.saveTimer);os.gdState.restoring=false;const token=++os.gdState.readID;os.gdState.text='';os.gdState.activeID=book.id;os.gdState.title=book.title;os.gdRenderShelf();
             const bar=document.getElementById('gd-book-bar'),body=document.getElementById('gd-reader-body');if(!body)return;
-            os.gdSetBookBar(book.title,book.id);body.textContent='Opening the text of “'+book.title+'”…';os.gdStatus('Loading text directly from Project Gutenberg…');
+            os.gdSetBookBar(book.title,book.id);os.gdSetView('reader');body.textContent='Opening the text of “'+book.title+'”…';os.gdStatus('Loading text directly from Project Gutenberg…');
             const formats=book.formats||{},url=os.gdSafeURL(formats['text/plain; charset=utf-8']||formats['text/plain; charset=us-ascii']||formats['text/plain'])||'https://www.gutenberg.org/cache/epub/'+book.id+'/pg'+book.id+'.txt';
             try{const text=await os.gdRequest(url,'book',true);if(token!==os.gdState.readID)return;if(!text.trim())throw Error('Provider returned empty text');if(/^\s*<(?:!doctype|html)/i.test(text))throw Error('Provider returned an HTML page, not book text');os.gdShowText(text,book.title,book.id);os.gdStatus('Text loaded · reading position saved in this browser when available');}
             catch(error){if(token!==os.gdState.readID)return;body.textContent='Online text unavailable: '+(error.name==='AbortError'?'request cancelled or timed out':error.message)+'\n\nUse “Gutenberg edition” above, or download a text edition and open it with “Open .txt”. No public relay is contacted and no text is silently truncated.';os.gdStatus('Unable to load book text · catalog metadata is not a full book');}
@@ -444,7 +315,7 @@
         },
         gdImportText: async file => {
             if(!file)return;os.gdState.controllers.book?.abort();const token=++os.gdState.readID;
-            try{if(file.size>2097152)throw Error('File exceeds 2 MiB');const text=await file.text();if(token!==os.gdState.readID)return;if(new TextEncoder().encode(text).length>2097152||text.includes('\0'))throw Error('Not a supported UTF-8 text file (maximum 2 MiB)');os.gdSavePosition();os.gdState.positions.local=0;os.gdShowText(text,file.name,'local');os.gdStatus('Local text opened in this tab · file is not uploaded or saved as a backup');}
+            try{if(file.size>2097152)throw Error('File exceeds 2 MiB');const text=await file.text();if(token!==os.gdState.readID)return;if(new TextEncoder().encode(text).length>2097152||text.includes('\0'))throw Error('Not a supported UTF-8 text file (maximum 2 MiB)');os.gdSavePosition();os.gdState.positions.local=0;os.gdShowText(text,file.name,'local');os.gdSetView('reader');os.gdStatus('Local text opened in this tab · file is not uploaded or saved as a backup');}
             catch(error){if(token===os.gdState.readID)os.gdStatus('Could not open text: '+error.message);}
         },
         gdDownloadText: () => {

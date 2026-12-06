@@ -356,13 +356,17 @@
             font-weight: 400;
             letter-spacing: -0.01em;
         }
+        @media (hover: hover){
         .dock-ctx-item:hover {
             background: rgba(255,255,255,0.09);
             color: rgba(255,255,255,0.96);
         }
+}
         .dock-ctx-item:active { background: rgba(255,255,255,0.14); }
         .dock-ctx-item.ctx-danger { color: rgba(248,113,113,0.85); }
+        @media (hover: hover){
         .dock-ctx-item.ctx-danger:hover { background: rgba(239,68,68,0.14); color: #fca5a5; }
+}
         .dock-ctx-sep {
             height: 1px;
             background: rgba(255,255,255,0.07);
@@ -478,11 +482,13 @@
             min-height: 84px;
             justify-content: flex-start;
         }
+        @media (hover: hover){
         .finder-app-item:hover {
             background: rgba(255,255,255,0.08);
             border-color: rgba(255,255,255,0.11);
             transform: scale(1.06) translateY(-1px);
         }
+}
         .finder-app-item:active {
             transform: scale(0.94);
             background: rgba(255,255,255,0.12);
@@ -604,10 +610,12 @@
             color: rgba(255,255,255,0.70);
             letter-spacing: -0.01em;
         }
+        @media (hover: hover){
         .topbar-item:hover {
             background: rgba(255,255,255,0.07);
             color: rgba(255,255,255,0.95);
         }
+}
         .topbar-item:active { background: rgba(255,255,255,0.11); }
         .topbar-sep {
             width: 1px;
@@ -755,10 +763,12 @@
             text-align: left;
             transition: all 0.14s ease;
         }
+        @media (hover: hover){
         .settings-nav-btn:hover {
             color: rgba(255, 255, 255, 0.92);
             background: rgba(255, 255, 255, 0.05);
         }
+}
         .settings-nav-btn.active {
             color: #ffffff;
             background: rgba(255, 255, 255, 0.11);
@@ -922,9 +932,11 @@
             transition: all 0.14s ease;
             white-space: nowrap;
         }
+        @media (hover: hover){
         .os-seg-btn:hover {
             color: rgba(255, 255, 255, 0.88);
         }
+}
         .os-seg-btn.active {
             background: rgba(255, 255, 255, 0.16);
             color: #ffffff;

@@ -105,7 +105,7 @@
                             </div>
                             <div class="flex items-center gap-2.5 shrink-0">
                                 ${isOn && m.id !== 'settings' ? `<button type="button" onclick="os.openWindow('${m.id}')" class="px-2 py-1 rounded-md bg-white/[0.05] hover:bg-white/10 border border-white/10 text-[10.5px] text-gray-300 hover:text-white transition hover-target cursor-none">Open</button>` : ''}
-                                <button type="button" role="switch" aria-checked="${isOn}" ${m.required ? 'disabled title="Required system module"' : `onclick="os.toggleModuleEnabled('${m.id}')"`}
+                                <button type="button" role="switch" aria-label="${esc(m.label)}" aria-checked="${isOn}" ${m.required ? 'disabled title="Required system module"' : `onclick="os.toggleModuleEnabled('${m.id}')"`}
                                     class="os-switch hover-target cursor-none" data-module-switch="${m.id}" data-on="${isOn}"></button>
                             </div>
                         </div>
@@ -188,7 +188,7 @@
 
                     <div class="settings-row" data-search-item="motion animation speed gsap reduced">
                         <div class="settings-row-main">
-                            <div class="settings-row-icon"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400"></i></div>
+                            <div class="settings-row-icon"><i data-lucide="move-horizontal" class="w-3.5 h-3.5"></i></div>
                             <div>
                                 <div class="settings-row-title">Window Animations</div>
                                 <div class="settings-row-desc">Control spring transitions and genie minimize animations.</div>
@@ -211,7 +211,7 @@
                                 <div class="settings-row-desc">Pin media summaries and workspace shortcuts on wide screens. The assistant lives in the top island.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${sidebarOn}" onclick="os.setOption('desktop_sidebar', SystemState.settings.desktop_sidebar === 'on' ? 'off' : 'on')"
+                        <button type="button" role="switch" aria-label="Desktop control shelf" aria-checked="${sidebarOn}" onclick="os.setOption('desktop_sidebar', SystemState.settings.desktop_sidebar === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="desktop_sidebar" data-on="${sidebarOn}"></button>
                     </div>
 
@@ -223,7 +223,7 @@
                                 <div class="settings-row-desc">Prevent your display from dimming while AetherOS is active.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${awakeOn}" onclick="os.toggleWakeLock()"
+                        <button type="button" role="switch" aria-label="Keep screen awake" aria-checked="${awakeOn}" onclick="os.toggleWakeLock()"
                             class="os-switch hover-target cursor-none" data-setting-switch="screen_awake_enabled" data-on="${awakeOn}"></button>
                     </div>
 
@@ -268,7 +268,7 @@
                     </div>
                     <div class="settings-row">
                         <div class="settings-row-main">
-                            <div class="settings-row-icon"><i data-lucide="wand-2" class="w-3.5 h-3.5 text-pink-400"></i></div>
+                            <div class="settings-row-icon"><i data-lucide="shapes" class="w-3.5 h-3.5"></i></div>
                             <div>
                                 <div class="settings-row-title">Desktop Extras &amp; Ambient Toys</div>
                                 <div class="settings-row-desc">Optional Oneko pet, Sakura petals, anime quotes, and companion banter (off by default).</div>
@@ -468,7 +468,7 @@
                             ${cur === 'nyan' ? `
                                 <div class="flex items-center justify-between pt-1 text-[11px] text-gray-400">
                                     <span>Show native OS arrow alongside Nyan Cat</span>
-                                    <button type="button" role="switch" aria-checked="${nyanStd}" onclick="os.setOption('cursor_nyan_standard', SystemState.settings.cursor_nyan_standard === 'on' ? 'off' : 'on')"
+                                    <button type="button" role="switch" aria-label="Show native pointer with Nyan cursor" aria-checked="${nyanStd}" onclick="os.setOption('cursor_nyan_standard', SystemState.settings.cursor_nyan_standard === 'on' ? 'off' : 'on')"
                                         class="os-switch hover-target cursor-none" data-on="${nyanStd}"></button>
                                 </div>
                             ` : ''}
@@ -521,7 +521,7 @@
                                 <div class="settings-row-desc">Classic retro pixel companion that chases your pointer across the desktop.</div>
                             </div>
                         </div>
-                        <button type="button" id="opt-oneko-toggle" role="switch" aria-checked="${onekoOn}"
+                        <button type="button" id="opt-oneko-toggle" role="switch" aria-label="Desktop pet" aria-checked="${onekoOn}"
                             onclick="os.setOption('cursor_oneko', SystemState.settings.cursor_oneko === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="cursor_oneko" data-on="${onekoOn}"></button>
                     </div>
@@ -543,7 +543,7 @@
                                     <div class="text-[11.5px] text-gray-200">Interactive Physics Ball</div>
                                     <div class="text-[10.5px] text-gray-500">Throwable toy ball on the desktop that Oneko chases and fetches.</div>
                                 </div>
-                                <button type="button" role="switch" aria-checked="${ballOn}"
+                                <button type="button" role="switch" aria-label="Pet ball interaction" aria-checked="${ballOn}"
                                     onclick="os.setOption('cursor_oneko_ball', SystemState.settings.cursor_oneko_ball === 'on' ? 'off' : 'on')"
                                     class="os-switch hover-target cursor-none" data-setting-switch="cursor_oneko_ball" data-on="${ballOn}"></button>
                             </div>
@@ -559,7 +559,7 @@
                                 <div class="settings-row-desc">Gentle falling cherry blossom petals floating behind open windows.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${sakuraOn}"
+                        <button type="button" role="switch" aria-label="Sakura petals" aria-checked="${sakuraOn}"
                             onclick="os.setOption('sakura_petals', SystemState.settings.sakura_petals === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="sakura_petals" data-on="${sakuraOn}"></button>
                     </div>
@@ -583,7 +583,7 @@
                                 <div class="settings-row-desc">Floating anime quote card pinned to a corner of the desktop canvas.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${quotesOn}"
+                        <button type="button" role="switch" aria-label="Desktop quotes" aria-checked="${quotesOn}"
                             onclick="os.setOption('anime_quotes', SystemState.settings.anime_quotes === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="anime_quotes" data-on="${quotesOn}"></button>
                     </div>
@@ -630,7 +630,7 @@
                                 <div class="settings-row-desc">Allow Aether AI to make occasional witty remarks on app launches and idle states.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${companionOn}"
+                        <button type="button" role="switch" aria-label="Companion banter" aria-checked="${companionOn}"
                             onclick="os.setOption('speech_companion', SystemState.settings.speech_companion === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="speech_companion" data-on="${companionOn}"></button>
                     </div>
@@ -653,7 +653,7 @@
                                 <div class="settings-row-desc">Show animated anime visuals behind the Global Radio vinyl deck.</div>
                             </div>
                         </div>
-                        <button type="button" role="switch" aria-checked="${radioGifOn}"
+                        <button type="button" role="switch" aria-label="Radio GIF artwork" aria-checked="${radioGifOn}"
                             onclick="os.setOption('radio_gif_enabled', SystemState.settings.radio_gif_enabled === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="radio_gif_enabled" data-on="${radioGifOn}"></button>
                     </div>
@@ -703,7 +703,7 @@
                                 <div class="settings-row-desc">Read AI companion replies and system notifications aloud using local voices.</div>
                             </div>
                         </div>
-                        <button type="button" id="opt-speech-toggle" role="switch" aria-checked="${ttsOn}"
+                        <button type="button" id="opt-speech-toggle" role="switch" aria-label="Spoken responses" aria-checked="${ttsOn}"
                             onclick="os.setOption('speech_synthesis', SystemState.settings.speech_synthesis === 'on' ? 'off' : 'on')"
                             class="os-switch hover-target cursor-none" data-setting-switch="speech_synthesis" data-on="${ttsOn}"></button>
                     </div>
