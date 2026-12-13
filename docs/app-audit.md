@@ -276,7 +276,7 @@ source-level capability, not successful live-provider or device checks.
 
 **Boundary:** History and quotes may be delayed or unavailable. Switching symbols clears previous candles. Not executable quotes or investment advice; different provider quote currencies can differ.
 
-### Arcade (`games`) · embed
+### Games (`games`) · embed
 
 [Implementation](../src/modules/anime-and-tv.js). External web-game embeds.
 
@@ -377,6 +377,60 @@ source-level capability, not successful live-provider or device checks.
 [Implementation](../src/modules/portfolio-apps.js). IndexedDB/localStorage notes with autosave, export and per-note status.
 
 **Boundary:** Stored in this browser profile only; clearing site data removes notes.
+
+### Messages (`messages`) · local
+
+[Implementation](../src/modules/macos-apps.js). Local conversation surface with honest empty state; no fabricated threads or contacts.
+
+**Boundary:** No messaging transport is bundled, so threads only appear if a local store provides them.
+
+### Mail (`mail`) · local
+
+[Implementation](../src/modules/macos-apps.js). Local mailbox surface with honest empty state and compose-to-mailto links.
+
+**Boundary:** No mail transport is bundled; nothing is sent or received in the browser.
+
+### Maps (`maps`) · local
+
+[Implementation](../src/modules/macos-apps.js). Schematic SVG world drawn from the places list plus recorded coordinates.
+
+**Boundary:** No tile server, routing or geocoding: the map is a diagram, not a live atlas.
+
+### Calendar (`calendar`) · local
+
+[Implementation](../src/modules/macos-apps.js). Month grid, day agenda and events stored under AetherOS_Cal_v1 in localStorage.
+
+**Boundary:** Agenda lives in this browser only; there is no sync, invite or server calendar.
+
+### Phone (`phone`) · local
+
+[Implementation](../src/modules/macos-apps.js). Dial pad and contact shortcuts that hand off to the native dialer or a tel: link.
+
+**Boundary:** The desktop cannot place a call itself and deliberately refuses to fake one.
+
+### WhatsApp (`whatsapp`) · embed
+
+[Implementation](../src/modules/macos-apps.js). Sandboxed web.whatsapp.com frame with an explicit open-in-new-tab escape hatch.
+
+**Boundary:** WhatsApp may refuse embedding and requires device pairing; the desktop never sees messages.
+
+### Instagram (`instagram`) · embed
+
+[Implementation](../src/modules/macos-apps.js). Sandboxed instagram.com frame with an explicit open-in-new-tab escape hatch.
+
+**Boundary:** Instagram may refuse embedding and requires sign-in inside its own origin.
+
+### Google Chrome (`chrome`) · embed
+
+[Implementation](../src/modules/macos-apps.js). Sandboxed browser frame with an explicit open-in-new-tab escape hatch.
+
+**Boundary:** Embedded sites keep their own origin limits; frames cannot bypass X-Frame-Options.
+
+### Bin (`bin`) · local
+
+[Implementation](../src/modules/macos-apps.js). Lists and clears real AetherOS_* localStorage keys; never claims to restore data.
+
+**Boundary:** Only browser keys can be listed; filesystem deletes are outside this page's reach.
 
 ## Follow-up: Mac-style lock, author voice & app-wide polish
 

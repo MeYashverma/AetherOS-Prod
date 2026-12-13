@@ -57,7 +57,7 @@ for path in (ROOT / 'docs/images').glob('*.jpg'):
         errors.append(f'{path.name}: screenshot exceeds 700 KB budget')
 apps = json.loads((ROOT / 'assets/app-audit.json').read_text())['apps']
 counts = Counter(a['mode'] for a in apps)
-assert len(apps) == 57 and len({a['id'] for a in apps}) == 57
+assert len(apps) == 66 and len({a['id'] for a in apps}) == 66
 chart = (ROOT / 'docs/images/app-landscape.svg').read_text()
 for mode, count in counts.items():
     label={'embed':'Embedded','api':'API'}.get(mode,mode.capitalize())

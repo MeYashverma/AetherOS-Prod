@@ -50,7 +50,7 @@ do not certify every visual detail.
 | Core served as static files | [Entry point](../index.html), [manifest](../manifest.json) | No mandatory backend for the desktop, not all integrations |
 | Five pinned same-origin boot scripts | [UI build](../scripts/build-ui.mjs), [lockfile](../package-lock.json) | GSAP, Draggable, Three.js, GLTFLoader and Lucide |
 | Development server: `0.0.0.0:4174` | [npm scripts](../package.json), [server](../scripts/serve.py) | Adds restricted wallpaper adapters; static hosts do not run Python |
-| Current shell cache identifier: `aetheros-shell-v113` | [Service worker](../sw.js) | Identifier in this branch, not the deployed browser’s active cache |
+| Current shell cache identifier: `aetheros-shell-v114` | [Service worker](../sw.js) | Identifier in this branch, not the deployed browser’s active cache |
 | Custom domain: `yashardcore.devs.surf` | [CNAME](../CNAME) | Configuration preserved; no deployment-parity claim |
 | Regex runs off the UI thread, with a 750 ms caller timeout | [Dev Studio](../src/modules/focus-and-devpad.js), [worker](../src/workers/regex-runner.js) | Scheduler-dependent termination, not a precision deadline |
 | Preferences: Day / Night / Auto and Clear / Balanced / Solid | [Appearance controller](../src/ui/system-appearance.js) | Browser preferences can override transparency |

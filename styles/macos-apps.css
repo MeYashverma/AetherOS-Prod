@@ -1,0 +1,525 @@
+/* AetherOS — macOS app interiors.
+   One layout convention for every reference app: a translucent sidebar on the
+   left, an opaque content pane on the right, a hairline between them, and 13px
+   system type. Nothing here uses glass cards or neon accents. */
+
+.mac-app {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  background: var(--aether-canvas);
+  color: var(--aether-ink);
+  font-family: -apple-system, BlinkMacSystemFont, Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── sidebar ─────────────────────────────────────────────────────────────── */
+.mac-sidebar {
+  width: 196px;
+  flex: 0 0 196px;
+  min-height: 0;
+  padding: 10px 8px;
+  background: color-mix(in srgb, var(--aether-canvas) 88%, var(--aether-ink) 12%);
+  border-right: 0.5px solid var(--aether-hairline);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html[data-system-mode="day"] .mac-sidebar { background: #f0f1f4; }
+
+.mac-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 10px;
+}
+.mac-sidebar-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mac-sidebar-note {
+  margin: 6px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--aether-muted);
+}
+
+.mac-sidebar-nav { display: flex; flex-direction: column; gap: 1px; }
+.mac-sidebar-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--aether-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-sidebar-nav button:hover { background: var(--aether-well-hover); }
+.mac-sidebar-nav button.is-active {
+  background: color-mix(in srgb, var(--aether-accent) 22%, transparent);
+}
+
+.mac-sidebar-list { display: flex; flex-direction: column; gap: 1px; }
+
+/* ── content pane ────────────────────────────────────────────────────────── */
+.mac-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px;
+  background: var(--aether-canvas);
+}
+
+/* ── controls ────────────────────────────────────────────────────────────── */
+.mac-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 0.5px solid var(--aether-hairline-strong);
+  background: var(--aether-surface);
+  color: var(--aether-ink);
+  font: 500 12.5px/1.2 -apple-system, Manrope, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mac-btn:hover { background: var(--aether-well-hover); }
+.mac-btn-primary { background: var(--aether-accent); border-color: transparent; color: #fff; }
+.mac-btn-primary:hover { filter: brightness(1.06); background: var(--aether-accent); }
+.mac-btn-danger { color: #ff453a; border-color: color-mix(in srgb, #ff453a 40%, transparent); }
+.mac-btn-danger:disabled { opacity: 0.4; cursor: default; }
+
+.mac-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--aether-muted);
+  cursor: pointer;
+}
+.mac-icon-btn:hover { background: var(--aether-well-hover); color: var(--aether-ink); }
+
+/* ── empty state ─────────────────────────────────────────────────────────── */
+.mac-empty {
+  max-width: 46ch;
+  margin: clamp(24px, 8vh, 72px) auto;
+  text-align: center;
+}
+.mac-empty-glyph {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--aether-surface);
+  color: var(--aether-muted);
+}
+.mac-empty h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.mac-empty p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--aether-muted); }
+
+.mac-footnote {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--aether-muted);
+}
+
+/* ── Maps ────────────────────────────────────────────────────────────────── */
+.mac-maps .mac-content { padding: 0; display: flex; flex-direction: column; }
+.mac-map-surface { flex: 1 1 auto; min-height: 0; position: relative; }
+.mac-map-svg { width: 100%; height: 100%; display: block; }
+.mac-map-readout {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1c2b3a;
+  font-size: 11.5px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.mac-maps .mac-footnote { padding: 0 14px 12px; }
+.mac-place {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--aether-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-place:hover { background: var(--aether-well-hover); }
+.mac-place.is-active { background: color-mix(in srgb, var(--aether-accent) 22%, transparent); }
+.mac-place strong { font-size: 12.5px; font-weight: 550; }
+.mac-place span { font-size: 11px; color: var(--aether-muted); font-variant-numeric: tabular-nums; }
+
+/* ── Calendar ────────────────────────────────────────────────────────────── */
+.mac-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.mac-cal-head h2 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.02em; }
+.mac-cal-nav { display: flex; align-items: center; gap: 4px; }
+
+.mac-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--aether-hairline);
+  border: 0.5px solid var(--aether-hairline);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mac-cal-dow {
+  display: contents;
+}
+.mac-cal-dow span {
+  padding: 6px 4px;
+  background: var(--aether-surface);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--aether-muted);
+  text-align: center;
+  grid-column: span 1;
+}
+.mac-cal-cell {
+  position: relative;
+  min-height: 46px;
+  padding: 5px 6px;
+  border: 0;
+  background: var(--aether-canvas);
+  color: var(--aether-ink);
+  font: 500 12px/1 -apple-system, Manrope, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-cal-cell.is-empty { background: var(--aether-surface); cursor: default; }
+.mac-cal-cell:not(.is-empty):hover { background: var(--aether-well-hover); }
+.mac-cal-cell.is-today span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ff453a;
+  color: #fff;
+  font-weight: 600;
+}
+.mac-cal-cell.is-selected { box-shadow: inset 0 0 0 2px var(--aether-accent); }
+.mac-cal-dot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--aether-accent);
+}
+
+.mac-cal-day { margin-top: 14px; }
+.mac-cal-day h3 { margin: 0 0 8px; font-size: 12.5px; font-weight: 600; }
+.mac-cal-add { display: flex; gap: 6px; margin-bottom: 8px; }
+.mac-cal-add input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 0.5px solid var(--aether-hairline-strong);
+  background: var(--aether-surface);
+  color: var(--aether-ink);
+  font: inherit;
+}
+.mac-cal-add input:focus-visible { outline: 2px solid var(--aether-accent); outline-offset: 1px; }
+.mac-cal-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.mac-cal-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--aether-surface);
+  font-size: 12.5px;
+}
+.mac-cal-items li.mac-cal-none { background: transparent; color: var(--aether-muted); font-size: 12px; }
+
+/* ── Phone ───────────────────────────────────────────────────────────────── */
+.mac-phone { justify-content: center; }
+.mac-phone-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  /* A dialer is one screen. It tightens rather than growing a scrollbar that
+     hides the top digits under the titlebar. */
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  justify-content: flex-start;
+}
+.mac-dialer-display {
+  min-height: 30px;
+  padding: 4px;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--aether-ink);
+  overflow-wrap: anywhere;
+}
+.mac-dial-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  max-width: 234px;
+  margin: 0 auto;
+  flex: 0 1 auto;
+}
+.mac-dial-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  /* Sized by the grid, never by its own aspect ratio: a fixed square keypad
+     grew taller than the window and pushed the digits under the titlebar. */
+  /* Let the grid size the key; height follows the width so the circle stays
+     round instead of stretching into an ellipse. */
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 0.5px solid var(--aether-hairline-strong);
+  background: var(--aether-surface);
+  color: var(--aether-ink);
+  cursor: pointer;
+}
+.mac-dial-key:hover { background: var(--aether-well-hover); }
+.mac-dial-key:active { transform: scale(0.96); }
+.mac-dial-key strong { font-size: 19px; font-weight: 400; line-height: 1; }
+.mac-dial-key span { font-size: 8px; letter-spacing: 0.1em; color: var(--aether-muted); }
+.mac-dial-actions { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.mac-dial-call {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: #30d158;
+  color: #fff;
+  cursor: pointer;
+}
+.mac-dial-call:hover { filter: brightness(1.06); }
+.mac-phone-contacts { text-align: left; margin-top: 4px; }
+.mac-phone-contacts h3 { margin: 0 0 6px; font-size: 11px; font-weight: 600; color: var(--aether-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.mac-phone-contacts a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  color: var(--aether-ink);
+  font-size: 12.5px;
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--aether-hairline);
+}
+.mac-phone-contacts a:hover { color: var(--aether-accent); }
+
+/* ── embedded web apps ───────────────────────────────────────────────────── */
+.mac-webapp { flex-direction: column; }
+.mac-webapp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 0.5px solid var(--aether-hairline);
+  background: var(--aether-surface);
+}
+.mac-webapp-url {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--aether-well);
+  color: var(--aether-muted);
+  font-size: 11.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mac-webapp-frame { flex: 1 1 auto; min-height: 0; background: #fff; }
+.mac-webapp-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.mac-webapp .mac-footnote { padding: 8px 12px 10px; margin: 0; }
+
+/* ── Bin ─────────────────────────────────────────────────────────────────── */
+.mac-bin-list { display: flex; flex-direction: column; gap: 1px; }
+.mac-bin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: var(--aether-surface);
+  font-size: 12.5px;
+}
+.mac-bin-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mac-bin-size { color: var(--aether-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.mac-bin-actions { margin-top: 14px; }
+
+/* ── small windows / phones ──────────────────────────────────────────────── */
+@container (max-width: 560px) {
+  .mac-app { flex-direction: column; }
+  .mac-sidebar {
+    width: 100%;
+    flex: 0 0 auto;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--aether-hairline);
+    max-height: 132px;
+  }
+  .mac-map-readout { font-size: 10.5px; }
+}
+
+/* A provider that refuses embedding (or an offline browser) must not leave a
+   blank white rectangle pretending to be an app. */
+.mac-webapp-frame { position: relative; }
+.mac-webapp-blocked {
+  position: absolute;
+  inset: 0;
+  display: none;
+  z-index: 2;
+  opacity: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: #0b0d11;
+  color: #f2f5f8;
+}
+html[data-system-mode="day"] .mac-webapp-blocked { background: #fff; color: #1b1f24; }
+.mac-webapp-blocked.is-shown { display: flex; }
+.mac-webapp-blocked-glyph {
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  color: inherit;
+  opacity: .7;
+}
+html[data-system-mode="day"] .mac-webapp-blocked-glyph { background: rgba(0,0,0,.06); }
+.mac-webapp-blocked h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+.mac-webapp-blocked p { margin: 0; max-width: 44ch; font-size: 12.5px; line-height: 1.6; color: inherit; opacity: 0.68; }
+
+/* Phone: contacts stay compact so the whole dialer fits above the fold. */
+.mac-phone-contacts a { padding: 4px 0; }
+
+/* Maps: the surface owns the whole pane. */
+.mac-maps .mac-content { display: flex; flex-direction: column; }
+.mac-map-surface { flex: 1 1 auto; min-height: 240px; }
+.mac-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The launcher is a macOS window, not a dashboard: no pin badges floating over
+   the tiles, and the panel must stay inside the viewport instead of clipping
+   the System row under the dock. */
+/* Pin glyphs were reading as floating debris over every tile. Keep the control
+   in the DOM and keyboard-reachable, but let it appear only on hover or focus. */
+#finder-overlay .finder-pin-btn {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms var(--aether-ease);
+}
+#finder-overlay .finder-app-item:hover .finder-pin-btn,
+#finder-overlay .finder-app-item:focus-within .finder-pin-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (pointer: coarse) {
+  #finder-overlay .finder-pin-btn { opacity: 1; pointer-events: auto; }
+}
+#finder-overlay .finder-grid,
+#finder-overlay #finder-grid {
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* Launcher sizing: a macOS panel sits above the dock and never runs off the
+   bottom of the screen. modules-and-overlays pins it to bottom:90px with a
+   580px cap; on shorter viewports that cap still reached past the dock. */
+@media (min-width: 681px) {
+  #finder-overlay {
+    max-height: min(580px, calc(100vh - 200px)) !important;
+  }
+  #finder-overlay #finder-grid {
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
+
+/* The contact list is the only part allowed to scroll. */
+.mac-phone-contacts {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The title block is absolutely centered, so the tools must simply sit hard
+   against the right edge. A hardcoded 90px width pulled them into the middle
+   of narrow windows and let them overlap the title. */
+#window-canvas .os-window > .window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#window-canvas .os-window > .window-header > .win-header-tools {
+  width: auto !important;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+#window-canvas .os-window > .window-header > div:nth-child(2) span {
+  max-width: 100%;
+}

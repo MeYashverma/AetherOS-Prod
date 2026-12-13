@@ -50,9 +50,38 @@
     <link rel="stylesheet" href="styles/music-glass.css?v=music-glass-1">
     <link rel="stylesheet" href="styles/design-system.css?v=refinement-1">
     <link rel="stylesheet" href="styles/catalog-studios.css?v=redesign-1">
+    <link rel="stylesheet" href="styles/macos-apps.css?v=macos-1">
     <link rel="stylesheet" href="styles/aether-icons.css?v=shell-1">
     <link rel="stylesheet" href="styles/portfolio.css?v=shell-1">
     <link rel="stylesheet" href="styles/aether-shell.css?v=shell-1">
+<style id="mac-menubar-cleanup">
+  /* macOS menu bar: app menus on the left, Control Center + date + time on the
+     right. Everything else (telemetry, weather, wifi, battery, bell) is kept in
+     the DOM for its handlers but no longer painted. */
+  #top-performance,
+  #top-weather-wrap,
+  #top-wifi,
+  #top-battery,
+  #topbar-awake-widget,
+  #ab-topbar-indicator,
+  #al-topbar-indicator,
+  #topbar-notif-btn,
+  #topbar-p2p-sep,
+  #island-satellites,
+  #island-trailing,
+  #top-performance.summary,
+  .menubar-perf { display: none !important; }
+  /* The companion island is not part of the macOS reference. */
+  #menubar-island-slot { display: none !important; }
+  /* Virtual-space pills, window counter and focus chip: not in the reference. */
+  .menubar header [aria-label="Virtual Spaces"],
+  #os-layer > header [aria-label="Virtual Spaces"],
+  #window-count,
+  #topbar-focus-pill,
+  #dock-tooltip { display: none !important; }
+  /* macOS menu bar type: 13px, tight, no pill backgrounds. */
+  #os-layer > header .menubar-brand svg { width: 15px; height: 15px; }
+</style>
 </head>
 <body class="bg-[#0a0e1a]">
 
@@ -548,9 +577,11 @@
     <script src="src/ui/window-surfaces.js?v=glass-interiors-1"></script>
     <script src="src/ui/desktop-design.js?v=appearance-1"></script>
     <script src="src/ui/aether-icons.js?v=shell-1"></script>
+    <script src="src/ui/mac-icons.js?v=macos-1"></script>
     <script src="src/ui/menubar.js?v=shell-1"></script>
     <script src="src/data/profile.js?v=shell-1"></script>
     <script src="src/modules/portfolio-apps.js?v=shell-1"></script>
+    <script src="src/modules/macos-apps.js?v=macos-1"></script>
     <script src="src/engines/window-manager.js?v=island-2"></script>
     <script src="src/engines/command-palette.js?v=audit-2"></script>
     <script src="src/engines/wikiboard-engine.js?v=fleet-1"></script>

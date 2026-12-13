@@ -425,6 +425,8 @@ class WindowManager {
                     os.initGitHubApp && os.initGitHubApp();
                 } else if (winData.id === 'pulse') {
                     os.initPulseApp && os.initPulseApp();
+                } else if (['maps','calendar','phone','bin','messages','mail','whatsapp','instagram','chrome'].includes(winData.id)) {
+                    os.initMacApp && os.initMacApp(winData.id, document.querySelector(`#win-${winData.id} .window-body`));
                 }
                 this._syncFocusedState();
             }
@@ -1030,13 +1032,16 @@ class WindowManager {
                 if (['projects','gallery','notes','contact','journey','skills','about'].includes(id)) os.initPortfolio && os.initPortfolio();
                 if (id === 'github') os.initGitHubApp && os.initGitHubApp();
                 if (id === 'pulse') os.initPulseApp && os.initPulseApp();
+                if (['maps','calendar','phone','bin','messages','mail','whatsapp','instagram','chrome'].includes(id)) {
+                    os.initMacApp && os.initMacApp(id, document.querySelector(`#win-${id} .window-body`));
+                }
             }
 
             renderDock() {
                 this.dock.innerHTML = '';
                 this.dock.style.display = 'inline-flex';
                 this.dock.style.width = 'auto';
-                const iconMarkup = (id) => window.AetherIcons?.markup(id) || window.AetherDesign?.iconMarkup(id) || '';
+                const iconMarkup = (id) => window.AetherMacIcons?.markup(id) || window.AetherIcons?.markup(id) || window.AetherDesign?.iconMarkup(id) || '';
 
                 const makeItem = (id, label, { pinned = false, running = false, minimized = false } = {}) => {
                     const item = document.createElement('div');
@@ -1063,8 +1068,11 @@ class WindowManager {
                 const openIds = new Set(Object.values(SystemState.windows).filter(w => w && w.isOpen).map(w => w.id));
                 const pinned = os.getPinnedDock();
 
-                // Portfolio apps first: they define this product.
-                const portfolioPins = ['about', 'projects', 'github', 'gallery', 'notes', 'contact'];
+                // The macOS reference dock: Finder | apps | running | Bin.
+                // Everything else still exists in the launcher and the registry.
+                const portfolioPins = ['browser', 'chrome', 'messages', 'mail', 'maps', 'gallery',
+                                       'whatsapp', 'phone', 'instagram', 'calendar', 'notes',
+                                       'media', 'about', 'terminal', 'settings', 'devpad', 'games'];
                 const seen = new Set();
                 const addPin = (id) => {
                     if (seen.has(id) || openIds.has(id)) return;
@@ -1091,10 +1099,19 @@ class WindowManager {
                 portfolioPins.forEach(addPin);
                 const sepPortfolio = document.createElement('div'); sepPortfolio.className = 'dock-separator'; this.dock.appendChild(sepPortfolio);
 
-                pinned.forEach(addPin);
-                // Keep user pins that already exist but drop retired utility defaults.
+                // The reference dock is fixed. Saved pins from earlier builds must
+                // not sneak Weather, Dev Studio or duplicates back onto the bar, so
+                // only apps in the surfaced set may be pinned. Apps outside it are
+                // reachable by search in the launcher and appear here while open.
+                const SURFACED = new Set(['about', 'maps', 'gallery', 'notes', 'media', 'terminal',
+                    'settings', 'devpad', 'games', 'messages', 'mail', 'calendar', 'phone',
+                    'whatsapp', 'instagram', 'chrome', 'browser']);
+                pinned.forEach((id) => {
+                    if (!SURFACED.has(id)) return;
+                    addPin(id);
+                });
                 const runningList = Object.values(SystemState.windows).filter(w => w && w.isOpen);
-                if (pinned.length || runningList.length) {
+                if (runningList.length) {
                     const sep2 = document.createElement('div'); sep2.className = 'dock-separator'; this.dock.appendChild(sep2);
                 }
                 runningList.forEach(win => {
@@ -1124,8 +1141,13 @@ class WindowManager {
                     }
                 });
 
-                // Apps launcher at the far right.
+                // Bin and the app launcher sit at the far right, macOS order.
                 const sep3 = document.createElement('div'); sep3.className = 'dock-separator'; this.dock.appendChild(sep3);
+                const binItem = makeItem('bin', 'Bin', { pinned: true });
+                binItem.classList.add('dock-bin');
+                binItem.onclick = (e) => { this._captureDockAnchor('bin', e.currentTarget); os.launchFromFinder('bin'); };
+                this.dock.appendChild(binItem);
+                const sep4 = document.createElement('div'); sep4.className = 'dock-separator'; this.dock.appendChild(sep4);
                 const launcher = makeItem('launchpad', 'Apps Library');
                 launcher.onclick = () => os.toggleFinder();
                 this.dock.appendChild(launcher);

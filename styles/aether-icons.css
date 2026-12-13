@@ -95,3 +95,17 @@ html[data-system-mode="day"] .aether-icon-tile {
   .aether-icon::before { display: none; }
   .aether-icon-glyph { color: CanvasText; filter: none; }
 }
+
+/* ───────────── Aether Squircle v2: generated macOS-style SVG ───────────── */
+/* No wrapper tile: the SVG *is* the icon and carries its own gloss, rim and
+   shadow. The drop shadow lives here so one filter is shared by every copy. */
+svg.mac-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.34)) drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.4));
+}
+#dock .dock-item svg.mac-icon { width: 100%; height: 100%; }
+#dock .dock-item:hover svg.mac-icon { filter: drop-shadow(0 5px 9px rgba(0, 0, 0, 0.4)) drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.45)); }
+/* Day mode keeps the same shadow; the artwork already has its own contrast. */

@@ -69,7 +69,10 @@ test('all registered apps use verified, licensed Fluent Color source assets', as
   for (const [, id] of registry.matchAll(/^\s*(\w+):\s*\{/gm)) {
     // Every registered app has real artwork: either a sourced Fluent color icon
     // or a procedural Aether Squircle tile with a validated Lucide glyph.
-    assert.ok(api.iconMarkup(id) || aetherIdentity.includes(`${id}:`) || aetherIdentity.includes(`'${id}'`), `registered app ${id} has detailed artwork`);
+    // Third source: the Aether Squircle v2 set that now draws the dock art.
+    const macIcons = fs.readFileSync(new URL('../../src/ui/mac-icons.js', import.meta.url), 'utf8');
+    assert.ok(api.iconMarkup(id) || aetherIdentity.includes(`${id}:`) || aetherIdentity.includes(`'${id}'`)
+      || new RegExp(`^\\s*${id}:`, 'm').test(macIcons), `registered app ${id} has detailed artwork`);
   }
   assert.equal(manifest.license, 'MIT'); assert.equal(Object.keys(manifest.icons).length, 50);
   for (const [app, info] of Object.entries(manifest.icons)) {

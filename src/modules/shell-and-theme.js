@@ -733,6 +733,15 @@ window.extendOS({
                 { id: 'gallery',        label: 'Gallery',                 icon: 'images',       category: 'Portfolio' },
                 { id: 'contact',        label: 'Contact',                 icon: 'mail',         category: 'Portfolio' },
                 { id: 'notes',          label: 'Notes',                   icon: 'notebook-pen', category: 'Portfolio' },
+                { id: 'messages',       label: 'Messages',                icon: 'message-circle', category: 'Social' },
+                { id: 'mail',           label: 'Mail',                    icon: 'mail',         category: 'Social' },
+                { id: 'whatsapp',       label: 'WhatsApp',                icon: 'phone-call',   category: 'Social' },
+                { id: 'instagram',      label: 'Instagram',               icon: 'camera',       category: 'Social' },
+                { id: 'phone',          label: 'Phone',                   icon: 'phone',        category: 'Social' },
+                { id: 'calendar',       label: 'Calendar',                icon: 'calendar-days', category: 'Workspace' },
+                { id: 'maps',           label: 'Maps',                    icon: 'map',          category: 'Workspace' },
+                { id: 'chrome',         label: 'Google Chrome',           icon: 'globe',        category: 'Network' },
+                { id: 'bin',            label: 'Bin',                     icon: 'trash-2',      category: 'System' },
                 { id: 'settings',       label: 'System Settings',         icon: 'sliders',      category: 'System' },
                 { id: 'terminal',       label: 'Terminal',                icon: 'terminal',     category: 'System' },
                 { id: 'sysmon',         label: 'Activity & Speed',        icon: 'cpu',          category: 'System' },
@@ -745,7 +754,7 @@ window.extendOS({
                 { id: 'photobooth',     label: 'Photo Booth',             icon: 'aperture',     category: 'Media' },
                 { id: 'synthstudio',    label: 'SynthPad Studio',         icon: 'music',        category: 'Media' },
                 { id: 'ytchtv',         label: 'Retro TV',                icon: 'tv',           category: 'Media' },
-                { id: 'games',          label: 'Arcade',                  icon: 'gamepad-2',    category: 'Media' },
+                { id: 'games',          label: 'Games',                   icon: 'gamepad-2',    category: 'Media' },
                 { id: 'filemanager',    label: 'Files',                   icon: 'folder-tree',  category: 'Workspace' },
                 { id: 'wikiboard',      label: 'WikiBoard',               icon: 'network',      category: 'Workspace' },
                 { id: 'devpad',         label: 'Dev Studio',              icon: 'code-2',       category: 'Workspace' },
@@ -841,6 +850,12 @@ window.extendOS({
                 if (!grid) return;
 
                 const q = filter.toLowerCase().trim();
+                // The macOS reference surfaces a fixed app set. Everything else
+                // stays registered and reachable by search, but is not advertised.
+                const SURFACED = new Set(['about', 'maps', 'gallery', 'notes', 'media', 'terminal',
+                    'settings', 'devpad', 'games', 'messages', 'mail', 'calendar', 'phone',
+                    'whatsapp', 'instagram', 'chrome', 'browser', 'finder', 'bin', 'projects',
+                    'github', 'contact']);
                 const categories = {};
                 let hiddenMatches = 0;
                 let totalHidden = 0;
@@ -851,10 +866,12 @@ window.extendOS({
                 os.finderModules.forEach(rawMod => {
                     const regEntry = reg[rawMod.id];
                     const mod = regEntry ? { ...rawMod, label: regEntry.label || rawMod.label, icon: regEntry.icon || rawMod.icon } : rawMod;
-                    const enabled = os.isModuleEnabled ? os.isModuleEnabled(mod.id) : true;
+                    const inScope = q ? true : SURFACED.has(mod.id);
+                    const enabled = (os.isModuleEnabled ? os.isModuleEnabled(mod.id) : true) && inScope;
                     const desc = (regEntry && regEntry.desc) ? regEntry.desc.toLowerCase() : '';
                     const matches = !q || mod.label.toLowerCase().includes(q) || mod.id.toLowerCase().includes(q) || mod.category.toLowerCase().includes(q) || desc.includes(q);
                     if (!enabled) {
+                        if (os.isModuleEnabled ? os.isModuleEnabled(mod.id) : true) return; // out of scope, not "disabled"
                         totalHidden++;
                         if (q && matches) hiddenMatches++;
                         return;
@@ -872,7 +889,7 @@ window.extendOS({
                 });
 
                 let html = '';
-                const baseOrder = ['Workspace', 'Media', 'Developer', 'Network', 'World & Space', 'Culture', 'System'];
+                const baseOrder = ['Workspace', 'Social', 'Media', 'Developer', 'Network', 'World & Space', 'Culture', 'System'];
                 const catOrder = [...baseOrder, ...Object.keys(categories).filter(c => !baseOrder.includes(c))];
                 catOrder.forEach(cat => {
                     const mods = categories[cat];

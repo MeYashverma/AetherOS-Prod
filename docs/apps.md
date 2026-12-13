@@ -66,7 +66,7 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 | **NASA Space** (`nasa`) | Network | NASA APOD, EPIC, Mars and solar-weather viewers with latest-tab-wins rendering and source imagery | DEMO_KEY limits, provider failures and image availability apply. Retrying a failed category keeps that category. Third-party media may restrict embedding. |
 | **Flight Radar** (`globe`) | Network | ADS-B provider flights drawn on a geographic viewport | Not navigation/safety equipment; provider coverage, latency and rate limits apply. Network errors must not synthesize aircraft. |
 | **Crypto Markets** (`market`) | Network | Binance Vision historical OHLC and WebSocket candles with Kraken historical fallback, symbol/interval race protection and JSON candle export | History and quotes may be delayed or unavailable. Switching symbols clears previous candles. Not executable quotes or investment advice; different provider quote currencies can differ. |
-| **Arcade** (`games`) | Embed | External web-game embeds | Browser framing, input and availability vary; not locally implemented games. |
+| **Games** (`games`) | Embed | External web-game embeds | Browser framing, input and availability vary; not locally implemented games. |
 | **Retro TV** (`ytchtv`) | Embed | Curated video channels and YouTube embeds | Curated playlists are not live television; no playback clock without a player adapter. |
 | **Reddit Gallery** (`memes`) | Network | Reddit image feeds and lightbox | Reddit can block anonymous browser requests; source content moderation/licensing varies. |
 | **Anime** (`anime`) | Network | Jikan/MyAnimeList discovery with latest-query-wins search/details and explicit result selection, trailers and source links | Metadata does not grant streaming rights. Provider limits, trailers and source links may be unavailable. No first-result auto-navigation on a new search. |
@@ -83,6 +83,15 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 | **Gallery** (`gallery`) | Local | Local artwork, photo and build-capture viewer with keyboard-accessible lightbox | Images ship with the repository; no uploads and no remote gallery. |
 | **Contact** (`contact`) | Local | Verified profile links and copy-to-clipboard handles | No mail server: email opens your own mail client. Clipboard can be blocked by the browser. |
 | **Notes** (`notes`) | Local | IndexedDB/localStorage notes with autosave, export and per-note status | Stored in this browser profile only; clearing site data removes notes. |
+| **Messages** (`messages`) | Local | Local conversation surface with honest empty state; no fabricated threads or contacts | No messaging transport is bundled, so threads only appear if a local store provides them. |
+| **Mail** (`mail`) | Local | Local mailbox surface with honest empty state and compose-to-mailto links | No mail transport is bundled; nothing is sent or received in the browser. |
+| **Maps** (`maps`) | Local | Schematic SVG world drawn from the places list plus recorded coordinates | No tile server, routing or geocoding: the map is a diagram, not a live atlas. |
+| **Calendar** (`calendar`) | Local | Month grid, day agenda and events stored under AetherOS_Cal_v1 in localStorage | Agenda lives in this browser only; there is no sync, invite or server calendar. |
+| **Phone** (`phone`) | Local | Dial pad and contact shortcuts that hand off to the native dialer or a tel: link | The desktop cannot place a call itself and deliberately refuses to fake one. |
+| **WhatsApp** (`whatsapp`) | Embed | Sandboxed web.whatsapp.com frame with an explicit open-in-new-tab escape hatch | WhatsApp may refuse embedding and requires device pairing; the desktop never sees messages. |
+| **Instagram** (`instagram`) | Embed | Sandboxed instagram.com frame with an explicit open-in-new-tab escape hatch | Instagram may refuse embedding and requires sign-in inside its own origin. |
+| **Google Chrome** (`chrome`) | Embed | Sandboxed browser frame with an explicit open-in-new-tab escape hatch | Embedded sites keep their own origin limits; frames cannot bypass X-Frame-Options. |
+| **Bin** (`bin`) | Local | Lists and clears real AetherOS_* localStorage keys; never claims to restore data | Only browser keys can be listed; filesystem deletes are outside this page's reach. |
 
 ## Find the implementation
 

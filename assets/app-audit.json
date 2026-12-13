@@ -1,462 +1,534 @@
 {
-  "schemaVersion": 1,
-  "scope": "Static source review of all registered apps; not a live-provider certification",
-  "apps": [
-    {
-      "id": "settings",
-      "label": "System Settings",
-      "mode": "local",
-      "file": "src/modules/shell-and-theme.js",
-      "mechanism": "Local preferences, feature gates, themes and optional wallpaper adapters",
-      "limitations": "Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend."
-    },
-    {
-      "id": "about",
-      "label": "About Me",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Source-backed personal profile: identity, current work, interests and verified profile links from assets/data/profile.js",
-      "limitations": "Profile copy is maintained in this repository; live counters only appear where a public API actually answers."
-    },
-    {
-      "id": "terminal",
-      "label": "Terminal",
-      "mode": "local",
-      "file": "src/modules/diagnostics-and-tasks.js",
-      "mechanism": "JavaScript command dispatcher operating on the browser VFS",
-      "limitations": "JavaScript command console, not a Unix shell. The ping command is an HTTP timing probe, not ICMP or a reachability guarantee. Cannot execute host commands or inspect OS processes."
-    },
-    {
-      "id": "filemanager",
-      "label": "Files",
-      "mode": "hybrid",
-      "file": "src/modules/workspace-apps.js",
-      "mechanism": "IndexedDB files, uploads, previews and Wikipedia imports",
-      "limitations": "Browser storage may be denied or evicted; saves await transaction results and disclose session-only fallback. Nested file paths and custom empty folders are mounted from stored data. No host filesystem access, trash, undo deletion, or recursive folder deletion."
-    },
-    {
-      "id": "wikiboard",
-      "label": "WikiBoard",
-      "mode": "hybrid",
-      "file": "src/modules/workspace-apps.js",
-      "mechanism": "WikiBoardEngine DOM/SVG research canvas, validated HTTP(S)/YouTube additions and editable v2 JSON board export",
-      "limitations": "Browser storage is not a backup; failed saves are reported. Remote card content may be blocked and imported board content should be trusted."
-    },
-    {
-      "id": "browser",
-      "label": "Web Browser",
-      "mode": "embed",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "Iframe navigation plus a reader/clipper",
-      "limitations": "Reader/embed workspace, not a complete browser. HTTP(S) URLs only; per-tab navigation works within the reader. Public relays require per-URL consent and can see the full URL. Third-party embeds may be blocked. External favicon services may receive domains."
-    },
-    {
-      "id": "media",
-      "label": "Music & Podcasts",
-      "mode": "hybrid",
-      "file": "src/modules/media-and-lyrics.js",
-      "mechanism": "Music-theater player adapters, podcast/audio playback, LRCLIB and Last.fm metadata",
-      "limitations": "External presence is not a playback clock. Missing lyrics do not imply an instrumental track. Legacy visual meter is not an FFT."
-    },
-    {
-      "id": "stickers",
-      "label": "Stickers & Profiles",
-      "mode": "network",
-      "file": "src/modules/media-library.js",
-      "mechanism": "Manual StickersAPI media search with source links and fallbacks",
-      "limitations": "CDN failures and content moderation depend on providers; automatic reaction matching is heuristic."
-    },
-    {
-      "id": "radiobrowser",
-      "label": "World Radio",
-      "mode": "network",
-      "file": "src/modules/radio-and-youtube.js",
-      "mechanism": "Radio Browser directory, latest-search-wins filtering, browser favorites/export and validated HTTP(S) audio streams",
-      "limitations": "Unknown bitrates remain unknown. Stream URLs may be blocked, unavailable or insecure. Browser storage failures are reported; a flat visualizer means audio analysis is unavailable, not simulated audio."
-    },
-    {
-      "id": "weather",
-      "label": "Weather",
-      "mode": "network",
-      "file": "src/modules/space-and-weather.js",
-      "mechanism": "Explicit city match selection or permission-based device coordinates; Open-Meteo forecast/AQI with local-time hourly/daily views, units, timeout/cancellation and labelled cached fallback",
-      "limitations": "Live provider access not verified in this sandbox. Forecast models are not local sensors or severe-weather alerts. Optional AQI may be unavailable; cached refresh failures are labelled. Selected coordinates are browser-stored and shared with Open-Meteo on requests. No silent IP lookup/default local city."
-    },
-    {
-      "id": "feed",
-      "label": "News & RSS",
-      "mode": "network",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "Curated HN/DEV/GitHub/Reddit API reading room with per-source cached/error states, safe plain-text reader, tab-session read filters, validated saved links/export and awaited visible-text clipping",
-      "limitations": "Not a general RSS subscription client. Source APIs may be blocked, rate-limited or unavailable; live access not verified here. DEV preview is bounded plain Markdown; HN is a partial discussion, other sources summaries. Saved links are not offline articles; browser storage can fail. Shared shell digest scheduling remains active when enabled."
-    },
-    {
-      "id": "sysmon",
-      "label": "Activity & Speed",
-      "mode": "local",
-      "file": "src/modules/diagnostics-and-tasks.js",
-      "mechanism": "requestAnimationFrame deltas, optional JS heap/storage/battery APIs and network speed requests",
-      "limitations": "Measures this page, not host CPU/RAM. Missing metrics must remain unavailable; speed tests transfer data."
-    },
-    {
-      "id": "taskmanager",
-      "label": "Task Manager",
-      "mode": "local",
-      "file": "src/modules/diagnostics-and-tasks.js",
-      "mechanism": "Native window inventory with confirmed close/focus actions, bounded measured browser-page heap/DOM/timer-delay history, pause/resume and JSON report export",
-      "limitations": "Not an OS process manager: no per-app CPU or RAM, and window close is not a device process kill. Heap is an optional browser estimate; callback delay includes timer scheduling/throttling effects. Session-only history, skipped while hidden or paused. Export includes open window titles."
-    },
-    {
-      "id": "focus",
-      "label": "Focus & Soundscapes",
-      "mode": "local",
-      "file": "src/modules/focus-and-devpad.js",
-      "mechanism": "Pomodoro/session state and generated WebAudio soundscapes",
-      "limitations": "Timer uses wall-clock deadlines while this page is running; closing/reloading ends the timer. Noise and two-tone pads are synthesized locally, not recordings or validated health interventions. Browser storage may be unavailable."
-    },
-    {
-      "id": "devpad",
-      "label": "Dev Studio",
-      "mode": "local",
-      "file": "src/modules/focus-and-devpad.js",
-      "mechanism": "Markdown editor and JSON/Base64/JWT/regex/SHA tools",
-      "limitations": "JWT decoding does not verify signatures. Regex runs in a worker with a 750 ms timeout and bounded input/output. Markdown is a limited renderer. Browser storage is not a backup; export important documents."
-    },
-    {
-      "id": "kanban",
-      "label": "Kanban Board",
-      "mode": "local",
-      "file": "src/modules/power-tools.js",
-      "mechanism": "Saved boards/cards, priorities, drag-and-drop and export",
-      "limitations": "Local single-browser board, not multi-user collaboration. Edits, moves and one-level deletion undo are supported; use Markdown export as a backup. Storage errors leave data session-only."
-    },
-    {
-      "id": "photobooth",
-      "label": "Photo Booth",
-      "mode": "local",
-      "file": "src/modules/native-media-studios.js",
-      "mechanism": "Opt-in video capture, local image import, nine canvas effects, cancellable countdown/strips, session gallery, PNG download and awaited Files saves",
-      "limitations": "Camera requires permission and a secure context; physical webcam not certified. Clearly labelled procedural demo is not camera input. Creative filters are not thermal or medical imaging. Last 12 captures are session-only until downloaded or durably saved; import is limited to 10 MiB/16 MP (pixel check after decoding). Close invalidates requests and stops camera tracks."
-    },
-    {
-      "id": "synthstudio",
-      "label": "SynthPad Studio",
-      "mode": "local",
-      "file": "src/modules/native-media-studios.js",
-      "mechanism": "Local Web Audio one-shot instruments, live output waveform, editable 16-step drum grid, look-ahead audio clock, master gain, validated pattern save/import/export",
-      "limitations": "Synthesised tones/noise, not sampled instruments or a DAW. Starts with an empty pattern; named grooves are examples. Patterns are session-only until saved in browser or exported as JSON, not audio. No recording, MIDI or held-note envelopes. Playback stops on close or hidden tab; browser audio and background policies apply. Headless output verified, not real-device listening/latency certification."
-    },
-    {
-      "id": "photopea",
-      "label": "Photopea Studio",
-      "mode": "embed",
-      "file": "src/modules/opensource-webapps-suite.js",
-      "mechanism": "Explicit Photopea connection, ready-message-gated canvas presets and bounded local-file bridge, requested PNG/WebP export, awaited Files save and retained download",
-      "limitations": "Third-party editor, not native; opened files are shared with its iframe. Live provider availability unverified. Exact source/origin checks and 25 MiB limits apply. Raster exports do not preserve layers; use provider PSD save. Timeout disables bridge until reload. External links do not transfer unsaved editor state."
-    },
-    {
-      "id": "whiteboard",
-      "label": "Whiteboard Studio",
-      "mode": "embed",
-      "file": "src/modules/opensource-webapps-suite.js",
-      "mechanism": "Explicit visual selection of Excalidraw, diagrams.net or tldraw; diagrams.net ready handshake, validated editable XML import/download and awaited Files saving",
-      "limitations": "Third-party embeds with their own privacy/storage/framing policies; no live provider certification. Excalidraw/tldraw use provider save/export controls. Only diagrams.net XML is bridged (2 MiB, no DTD/entities). Diagrams remain session-only unless saved/downloaded. Switching/reload may lose provider work. External links do not transfer unsaved state."
-    },
-    {
-      "id": "chiptune",
-      "label": "Retro & 3D Makers",
-      "mode": "embed",
-      "file": "src/modules/iconic-web-universes.js",
-      "mechanism": "BeepBox, Blockbench and JSPaint external studios",
-      "limitations": "Third-party tools; availability, storage and export formats are controlled by each service."
-    },
-    {
-      "id": "worldmuseums",
-      "label": "World Museum Gallery",
-      "mode": "network",
-      "file": "src/modules/live-world-and-science-apis.js",
-      "mechanism": "Three included real public-domain reproductions, optional Art Institute online search, pinned IIIF images/retries, zoom viewer, 50-reference collection, link export and awaited reference saving",
-      "limitations": "Online API may be unreachable (Failed to fetch); included local works remain usable and are never labelled live search results. Included reproductions are browsing-size, not archival downloads; attribution in assets/museum/SOURCES.md. Collection exports/Files saves contain references, not artwork binaries. Empty valid searches remain empty. Live metadata was checked; full remote image availability is unverified."
-    },
-    {
-      "id": "gutendex",
-      "label": "Open Bookshelf",
-      "mode": "network",
-      "file": "src/modules/live-world-and-science-apis.js",
-      "mechanism": "Gutendex catalog with real Gutenberg covers/pagination, direct bounded Gutenberg text, local TXT reading, typography/themes, progress positions and text export",
-      "limitations": "Live provider/CORS access not verified here. Direct text can be blocked; no public relays used. 2 MiB text limit is explicit, never silently truncated. Text remains in this tab; saved positions are browser storage, not book backups. Copyright and availability vary by jurisdiction; download counts are not reads."
-    },
-    {
-      "id": "earthpulse",
-      "label": "Earth Monitor",
-      "mode": "hybrid",
-      "file": "src/modules/api-earth-archive-oss.js",
-      "mechanism": "USGS earthquake and NASA EONET observations, responsive coordinate map, event selection, JSON observation export and optional Windy embed",
-      "limitations": "No invented fallback events or hazard magnitudes. Failed requests clear observations; provider tsunami flags are not official warnings. Not an emergency alert service."
-    },
-    {
-      "id": "spacexhub",
-      "label": "Space Launches",
-      "mode": "network",
-      "file": "src/modules/api-earth-archive-oss.js",
-      "mechanism": "Launch Library 2 upcoming schedule and in-space crew, selected-mission imagery and NET estimate, local/UTC times, static ICS calendar export, optional real-coordinate Atlas handoff",
-      "limitations": "First 20 provider records per feed, not a complete mission/crew inventory. No fabricated fallback launch or crew. NET is an estimate, not liftoff confirmation; past times say verify status. Refresh failures mark retained real records stale. Calendar files do not update automatically. Live provider availability not certified."
-    },
-    {
-      "id": "stellarium",
-      "label": "3D Solar System & Sky",
-      "mode": "embed",
-      "file": "src/modules/iconic-web-universes.js",
-      "mechanism": "NASA Eyes and Stellarium web embeds",
-      "limitations": "Remote simulations/visualizations, not measurements made by AetherOS."
-    },
-    {
-      "id": "georadar",
-      "label": "Atlas & Landmarks",
-      "mode": "hybrid",
-      "file": "src/modules/iconic-web-universes.js",
-      "mechanism": "OSM map embeds and geotagged Wikipedia articles",
-      "limitations": "Nearby article matches do not guarantee tourist access or precise physical location."
-    },
-    {
-      "id": "worldfactbook",
-      "label": "World Factbook & FX",
-      "mode": "network",
-      "file": "src/modules/live-world-and-science-apis.js",
-      "mechanism": "REST Countries reference browser, World Bank GDP chart with selection-race protection, dated Frankfurter FX and JSON country export",
-      "limitations": "Country and GDP indicators have different reporting dates. Country failures do not substitute sample statistics. FX dates are provider publication dates, not tick-level prices."
-    },
-    {
-      "id": "wayback",
-      "label": "Archive & DOS Vault",
-      "mode": "hybrid",
-      "file": "src/modules/api-earth-archive-oss.js",
-      "mechanism": "Archive.org search and DOS embeds plus confirmed closest-snapshot Wayback lookup with actual archive dates",
-      "limitations": "No navigation is invented when lookup fails or has no snapshot. Archive media is not automatically public domain. Provider framing, sign-in and availability remain outside this client."
-    },
-    {
-      "id": "winamp",
-      "label": "Winamp + SomaFM",
-      "mode": "hybrid",
-      "file": "src/modules/opensource-webapps-suite.js",
-      "mechanism": "Webamp/SomaFM deck with provider metadata, curated station fallback, stream mirrors and JSON directory export",
-      "limitations": "Curated station names are not proof that streams work. Unknown listener counts/tracks are labelled unknown; Radio Browser votes are not listeners. Webamp is a third-party player."
-    },
-    {
-      "id": "ossradar",
-      "label": "GitHub Explorer",
-      "mode": "network",
-      "file": "src/modules/api-earth-archive-oss.js",
-      "mechanism": "Live unauthenticated GitHub repository search and encoded Contents API directory/UTF-8 source browsing with ref selection, bounded previews and clipboard actions",
-      "limitations": "Public read-only repos only; unauthenticated GitHub rate limits and directory limits apply. No fake fallback statistics. Binary/non-UTF-8 or >256 KiB sources are not previewed. No Markdown execution/rendering or write operations."
-    },
-    {
-      "id": "shadertoy",
-      "label": "Shader Studio",
-      "mode": "hybrid",
-      "file": "src/modules/iconic-web-universes.js",
-      "mechanism": "Local WebGL GLSL ES 1.00 workbench, four built-in scenes, explicit compile with preserved last-good output, time/pointer uniforms, bounded preview buffers, draft/import/export, PNG capture and awaited Files save",
-      "limitations": "Single fragment pass only; no textures, buffers or sound compatibility. Trusted GLSL only: expensive shaders can freeze the GPU/tab; Pause is not isolation. Drafts/imports never auto-run. PNG is preview resolution, not source or guaranteed HD. Optional Shadertoy player needs network/framing permission; no live readiness guarantee. Headless WebGL verified, not physical-device GPU certification."
-    },
-    {
-      "id": "codeplay",
-      "label": "Code Sandbox",
-      "mode": "local",
-      "file": "src/modules/dev-workbench.js",
-      "mechanism": "Local HTML/CSS/JS editor with explicit-run opaque-origin sandbox, restrictive preview CSP, captured console, validated editable project import/export and browser draft storage",
-      "limitations": "Only run trusted code: synchronous loops can freeze the tab; Stop is not a CPU interrupt. Preview CSP restricts resource requests, not a network firewall; self-navigation can replace preview. Exported HTML runs without preview restrictions. Drafts are browser storage, not backups; Files may be session-only."
-    },
-    {
-      "id": "aetherbridge",
-      "label": "Device Sync",
-      "mode": "network",
-      "file": "src/modules/shell-and-theme.js",
-      "mechanism": "WebRTC device/folder sharing through AetherBridge service",
-      "limitations": "Requires signaling/peers; DTLS transport is not proof of peer identity or an authenticated filesystem."
-    },
-    {
-      "id": "aetherlink",
-      "label": "AetherLink P2P",
-      "mode": "network",
-      "file": "src/modules/shell-and-theme.js",
-      "mechanism": "WebRTC data channels for rooms, chat and transfers",
-      "limitations": "STUN/signaling may fail behind NAT without TURN; room codes are not a complete authentication system."
-    },
-    {
-      "id": "presence",
-      "label": "Discord Presence",
-      "mode": "network",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "Lanyard public Discord presence and optional webhook requests",
-      "limitations": "Presence requires Lanyard participation. Webhook URLs are credentials; do not expose them in shared backups."
-    },
-    {
-      "id": "iss",
-      "label": "ISS 3D Tracker",
-      "mode": "hybrid",
-      "file": "src/modules/space-and-weather.js",
-      "mechanism": "WhereTheISS observed position and provider trajectory on a procedural Three.js globe, visible feed timestamps/unavailable states",
-      "limitations": "Globe textures/stars and broad region labels are illustrative. Missing provider trajectories are cleared, never replaced by invented orbital predictions. Not a precision propagator."
-    },
-    {
-      "id": "nasa",
-      "label": "NASA Space",
-      "mode": "network",
-      "file": "src/modules/space-and-weather.js",
-      "mechanism": "NASA APOD, EPIC, Mars and solar-weather viewers with latest-tab-wins rendering and source imagery",
-      "limitations": "DEMO_KEY limits, provider failures and image availability apply. Retrying a failed category keeps that category. Third-party media may restrict embedding."
-    },
-    {
-      "id": "globe",
-      "label": "Flight Radar",
-      "mode": "network",
-      "file": "src/modules/radar-and-optics.js",
-      "mechanism": "ADS-B provider flights drawn on a geographic viewport",
-      "limitations": "Not navigation/safety equipment; provider coverage, latency and rate limits apply. Network errors must not synthesize aircraft."
-    },
-    {
-      "id": "market",
-      "label": "Crypto Markets",
-      "mode": "network",
-      "file": "src/modules/radar-and-optics.js",
-      "mechanism": "Binance Vision historical OHLC and WebSocket candles with Kraken historical fallback, symbol/interval race protection and JSON candle export",
-      "limitations": "History and quotes may be delayed or unavailable. Switching symbols clears previous candles. Not executable quotes or investment advice; different provider quote currencies can differ."
-    },
-    {
-      "id": "games",
-      "label": "Arcade",
-      "mode": "embed",
-      "file": "src/modules/anime-and-tv.js",
-      "mechanism": "External web-game embeds",
-      "limitations": "Browser framing, input and availability vary; not locally implemented games."
-    },
-    {
-      "id": "ytchtv",
-      "label": "Retro TV",
-      "mode": "embed",
-      "file": "src/modules/anime-and-tv.js",
-      "mechanism": "Curated video channels and YouTube embeds",
-      "limitations": "Curated playlists are not live television; no playback clock without a player adapter."
-    },
-    {
-      "id": "memes",
-      "label": "Reddit Gallery",
-      "mode": "network",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "Reddit image feeds and lightbox",
-      "limitations": "Reddit can block anonymous browser requests; source content moderation/licensing varies."
-    },
-    {
-      "id": "anime",
-      "label": "Anime",
-      "mode": "network",
-      "file": "src/modules/anime-and-tv.js",
-      "mechanism": "Jikan/MyAnimeList discovery with latest-query-wins search/details and explicit result selection, trailers and source links",
-      "limitations": "Metadata does not grant streaming rights. Provider limits, trailers and source links may be unavailable. No first-result auto-navigation on a new search."
-    },
-    {
-      "id": "manga",
-      "label": "Manga Reader",
-      "mode": "network",
-      "file": "src/modules/anime-and-tv.js",
-      "mechanism": "Jikan discovery with latest-query-wins search/details, browser reading-list export and MangaDex chapter data",
-      "limitations": "Chapters depend on language, region and provider availability. No promise of licensed access to every title. Reading list is stored in this browser."
-    },
-    {
-      "id": "entityscanner",
-      "label": "Character Dex",
-      "mode": "hybrid",
-      "file": "src/modules/workspace-apps.js",
-      "mechanism": "Character API metadata and a local randomized battle mini-game",
-      "limitations": "Battle damage and outcomes are game mechanics, not canon power rankings or live measurements."
-    },
-    {
-      "id": "floor796",
-      "label": "Floor796 Panorama",
-      "mode": "embed",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "Floor796 external panorama/mirror viewer",
-      "limitations": "Artwork and updates belong to Floor796; mirrors may lag or block framing."
-    },
-    {
-      "id": "wplace",
-      "label": "Wplace World Canvas",
-      "mode": "embed",
-      "file": "src/modules/web-and-feeds.js",
-      "mechanism": "External collaborative canvas viewer",
-      "limitations": "No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability."
-    },
-    {
-      "id": "finder",
-      "label": "Finder",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Desktop, portfolio folders and application library; window list, quick actions and file targets",
-      "limitations": "Local workspace inventory only. It does not read the host filesystem."
-    },
-    {
-      "id": "projects",
-      "label": "Projects",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Categorised project catalogue with per-project stack, live status and repository links from assets/data/profile.js",
-      "limitations": "Stars, releases and availability are not polled here; open the GitHub app for live repository data."
-    },
-    {
-      "id": "github",
-      "label": "GitHub",
-      "mode": "api",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "GitHub REST: public profile, repositories, languages and recent activity, cached per session",
-      "limitations": "Public unauthenticated API: rate limits and offline states are shown explicitly rather than filled in."
-    },
-    {
-      "id": "pulse",
-      "label": "Developer Pulse",
-      "mode": "api",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Contribution calendar, commit activity and language mix derived from public GitHub data",
-      "limitations": "A 12-month contribution window only; private work is not visible. Rate-limited requests fall back to cached data."
-    },
-    {
-      "id": "journey",
-      "label": "Journey",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Chronological education, work and build history with organisations and periods",
-      "limitations": "Hand-maintained timeline; it is not synchronised with any external r\u00e9sum\u00e9 service."
-    },
-    {
-      "id": "skills",
-      "label": "Skills",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Grouped skill inventory with evidence labels (shipped, working, learning)",
-      "limitations": "Self-assessed levels; no automated proficiency scoring."
-    },
-    {
-      "id": "gallery",
-      "label": "Gallery",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Local artwork, photo and build-capture viewer with keyboard-accessible lightbox",
-      "limitations": "Images ship with the repository; no uploads and no remote gallery."
-    },
-    {
-      "id": "contact",
-      "label": "Contact",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "Verified profile links and copy-to-clipboard handles",
-      "limitations": "No mail server: email opens your own mail client. Clipboard can be blocked by the browser."
-    },
-    {
-      "id": "notes",
-      "label": "Notes",
-      "mode": "local",
-      "file": "src/modules/portfolio-apps.js",
-      "mechanism": "IndexedDB/localStorage notes with autosave, export and per-note status",
-      "limitations": "Stored in this browser profile only; clearing site data removes notes."
-    }
-  ]
+ "schemaVersion": 1,
+ "scope": "Static source review of all registered apps; not a live-provider certification",
+ "apps": [
+  {
+   "id": "settings",
+   "label": "System Settings",
+   "mode": "local",
+   "file": "src/modules/shell-and-theme.js",
+   "mechanism": "Local preferences, feature gates, themes and optional wallpaper adapters",
+   "limitations": "Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend."
+  },
+  {
+   "id": "about",
+   "label": "About Me",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Source-backed personal profile: identity, current work, interests and verified profile links from assets/data/profile.js",
+   "limitations": "Profile copy is maintained in this repository; live counters only appear where a public API actually answers."
+  },
+  {
+   "id": "terminal",
+   "label": "Terminal",
+   "mode": "local",
+   "file": "src/modules/diagnostics-and-tasks.js",
+   "mechanism": "JavaScript command dispatcher operating on the browser VFS",
+   "limitations": "JavaScript command console, not a Unix shell. The ping command is an HTTP timing probe, not ICMP or a reachability guarantee. Cannot execute host commands or inspect OS processes."
+  },
+  {
+   "id": "filemanager",
+   "label": "Files",
+   "mode": "hybrid",
+   "file": "src/modules/workspace-apps.js",
+   "mechanism": "IndexedDB files, uploads, previews and Wikipedia imports",
+   "limitations": "Browser storage may be denied or evicted; saves await transaction results and disclose session-only fallback. Nested file paths and custom empty folders are mounted from stored data. No host filesystem access, trash, undo deletion, or recursive folder deletion."
+  },
+  {
+   "id": "wikiboard",
+   "label": "WikiBoard",
+   "mode": "hybrid",
+   "file": "src/modules/workspace-apps.js",
+   "mechanism": "WikiBoardEngine DOM/SVG research canvas, validated HTTP(S)/YouTube additions and editable v2 JSON board export",
+   "limitations": "Browser storage is not a backup; failed saves are reported. Remote card content may be blocked and imported board content should be trusted."
+  },
+  {
+   "id": "browser",
+   "label": "Web Browser",
+   "mode": "embed",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "Iframe navigation plus a reader/clipper",
+   "limitations": "Reader/embed workspace, not a complete browser. HTTP(S) URLs only; per-tab navigation works within the reader. Public relays require per-URL consent and can see the full URL. Third-party embeds may be blocked. External favicon services may receive domains."
+  },
+  {
+   "id": "media",
+   "label": "Music & Podcasts",
+   "mode": "hybrid",
+   "file": "src/modules/media-and-lyrics.js",
+   "mechanism": "Music-theater player adapters, podcast/audio playback, LRCLIB and Last.fm metadata",
+   "limitations": "External presence is not a playback clock. Missing lyrics do not imply an instrumental track. Legacy visual meter is not an FFT."
+  },
+  {
+   "id": "stickers",
+   "label": "Stickers & Profiles",
+   "mode": "network",
+   "file": "src/modules/media-library.js",
+   "mechanism": "Manual StickersAPI media search with source links and fallbacks",
+   "limitations": "CDN failures and content moderation depend on providers; automatic reaction matching is heuristic."
+  },
+  {
+   "id": "radiobrowser",
+   "label": "World Radio",
+   "mode": "network",
+   "file": "src/modules/radio-and-youtube.js",
+   "mechanism": "Radio Browser directory, latest-search-wins filtering, browser favorites/export and validated HTTP(S) audio streams",
+   "limitations": "Unknown bitrates remain unknown. Stream URLs may be blocked, unavailable or insecure. Browser storage failures are reported; a flat visualizer means audio analysis is unavailable, not simulated audio."
+  },
+  {
+   "id": "weather",
+   "label": "Weather",
+   "mode": "network",
+   "file": "src/modules/space-and-weather.js",
+   "mechanism": "Explicit city match selection or permission-based device coordinates; Open-Meteo forecast/AQI with local-time hourly/daily views, units, timeout/cancellation and labelled cached fallback",
+   "limitations": "Live provider access not verified in this sandbox. Forecast models are not local sensors or severe-weather alerts. Optional AQI may be unavailable; cached refresh failures are labelled. Selected coordinates are browser-stored and shared with Open-Meteo on requests. No silent IP lookup/default local city."
+  },
+  {
+   "id": "feed",
+   "label": "News & RSS",
+   "mode": "network",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "Curated HN/DEV/GitHub/Reddit API reading room with per-source cached/error states, safe plain-text reader, tab-session read filters, validated saved links/export and awaited visible-text clipping",
+   "limitations": "Not a general RSS subscription client. Source APIs may be blocked, rate-limited or unavailable; live access not verified here. DEV preview is bounded plain Markdown; HN is a partial discussion, other sources summaries. Saved links are not offline articles; browser storage can fail. Shared shell digest scheduling remains active when enabled."
+  },
+  {
+   "id": "sysmon",
+   "label": "Activity & Speed",
+   "mode": "local",
+   "file": "src/modules/diagnostics-and-tasks.js",
+   "mechanism": "requestAnimationFrame deltas, optional JS heap/storage/battery APIs and network speed requests",
+   "limitations": "Measures this page, not host CPU/RAM. Missing metrics must remain unavailable; speed tests transfer data."
+  },
+  {
+   "id": "taskmanager",
+   "label": "Task Manager",
+   "mode": "local",
+   "file": "src/modules/diagnostics-and-tasks.js",
+   "mechanism": "Native window inventory with confirmed close/focus actions, bounded measured browser-page heap/DOM/timer-delay history, pause/resume and JSON report export",
+   "limitations": "Not an OS process manager: no per-app CPU or RAM, and window close is not a device process kill. Heap is an optional browser estimate; callback delay includes timer scheduling/throttling effects. Session-only history, skipped while hidden or paused. Export includes open window titles."
+  },
+  {
+   "id": "focus",
+   "label": "Focus & Soundscapes",
+   "mode": "local",
+   "file": "src/modules/focus-and-devpad.js",
+   "mechanism": "Pomodoro/session state and generated WebAudio soundscapes",
+   "limitations": "Timer uses wall-clock deadlines while this page is running; closing/reloading ends the timer. Noise and two-tone pads are synthesized locally, not recordings or validated health interventions. Browser storage may be unavailable."
+  },
+  {
+   "id": "devpad",
+   "label": "Dev Studio",
+   "mode": "local",
+   "file": "src/modules/focus-and-devpad.js",
+   "mechanism": "Markdown editor and JSON/Base64/JWT/regex/SHA tools",
+   "limitations": "JWT decoding does not verify signatures. Regex runs in a worker with a 750 ms timeout and bounded input/output. Markdown is a limited renderer. Browser storage is not a backup; export important documents."
+  },
+  {
+   "id": "kanban",
+   "label": "Kanban Board",
+   "mode": "local",
+   "file": "src/modules/power-tools.js",
+   "mechanism": "Saved boards/cards, priorities, drag-and-drop and export",
+   "limitations": "Local single-browser board, not multi-user collaboration. Edits, moves and one-level deletion undo are supported; use Markdown export as a backup. Storage errors leave data session-only."
+  },
+  {
+   "id": "photobooth",
+   "label": "Photo Booth",
+   "mode": "local",
+   "file": "src/modules/native-media-studios.js",
+   "mechanism": "Opt-in video capture, local image import, nine canvas effects, cancellable countdown/strips, session gallery, PNG download and awaited Files saves",
+   "limitations": "Camera requires permission and a secure context; physical webcam not certified. Clearly labelled procedural demo is not camera input. Creative filters are not thermal or medical imaging. Last 12 captures are session-only until downloaded or durably saved; import is limited to 10 MiB/16 MP (pixel check after decoding). Close invalidates requests and stops camera tracks."
+  },
+  {
+   "id": "synthstudio",
+   "label": "SynthPad Studio",
+   "mode": "local",
+   "file": "src/modules/native-media-studios.js",
+   "mechanism": "Local Web Audio one-shot instruments, live output waveform, editable 16-step drum grid, look-ahead audio clock, master gain, validated pattern save/import/export",
+   "limitations": "Synthesised tones/noise, not sampled instruments or a DAW. Starts with an empty pattern; named grooves are examples. Patterns are session-only until saved in browser or exported as JSON, not audio. No recording, MIDI or held-note envelopes. Playback stops on close or hidden tab; browser audio and background policies apply. Headless output verified, not real-device listening/latency certification."
+  },
+  {
+   "id": "photopea",
+   "label": "Photopea Studio",
+   "mode": "embed",
+   "file": "src/modules/opensource-webapps-suite.js",
+   "mechanism": "Explicit Photopea connection, ready-message-gated canvas presets and bounded local-file bridge, requested PNG/WebP export, awaited Files save and retained download",
+   "limitations": "Third-party editor, not native; opened files are shared with its iframe. Live provider availability unverified. Exact source/origin checks and 25 MiB limits apply. Raster exports do not preserve layers; use provider PSD save. Timeout disables bridge until reload. External links do not transfer unsaved editor state."
+  },
+  {
+   "id": "whiteboard",
+   "label": "Whiteboard Studio",
+   "mode": "embed",
+   "file": "src/modules/opensource-webapps-suite.js",
+   "mechanism": "Explicit visual selection of Excalidraw, diagrams.net or tldraw; diagrams.net ready handshake, validated editable XML import/download and awaited Files saving",
+   "limitations": "Third-party embeds with their own privacy/storage/framing policies; no live provider certification. Excalidraw/tldraw use provider save/export controls. Only diagrams.net XML is bridged (2 MiB, no DTD/entities). Diagrams remain session-only unless saved/downloaded. Switching/reload may lose provider work. External links do not transfer unsaved state."
+  },
+  {
+   "id": "chiptune",
+   "label": "Retro & 3D Makers",
+   "mode": "embed",
+   "file": "src/modules/iconic-web-universes.js",
+   "mechanism": "BeepBox, Blockbench and JSPaint external studios",
+   "limitations": "Third-party tools; availability, storage and export formats are controlled by each service."
+  },
+  {
+   "id": "worldmuseums",
+   "label": "World Museum Gallery",
+   "mode": "network",
+   "file": "src/modules/live-world-and-science-apis.js",
+   "mechanism": "Three included real public-domain reproductions, optional Art Institute online search, pinned IIIF images/retries, zoom viewer, 50-reference collection, link export and awaited reference saving",
+   "limitations": "Online API may be unreachable (Failed to fetch); included local works remain usable and are never labelled live search results. Included reproductions are browsing-size, not archival downloads; attribution in assets/museum/SOURCES.md. Collection exports/Files saves contain references, not artwork binaries. Empty valid searches remain empty. Live metadata was checked; full remote image availability is unverified."
+  },
+  {
+   "id": "gutendex",
+   "label": "Open Bookshelf",
+   "mode": "network",
+   "file": "src/modules/live-world-and-science-apis.js",
+   "mechanism": "Gutendex catalog with real Gutenberg covers/pagination, direct bounded Gutenberg text, local TXT reading, typography/themes, progress positions and text export",
+   "limitations": "Live provider/CORS access not verified here. Direct text can be blocked; no public relays used. 2 MiB text limit is explicit, never silently truncated. Text remains in this tab; saved positions are browser storage, not book backups. Copyright and availability vary by jurisdiction; download counts are not reads."
+  },
+  {
+   "id": "earthpulse",
+   "label": "Earth Monitor",
+   "mode": "hybrid",
+   "file": "src/modules/api-earth-archive-oss.js",
+   "mechanism": "USGS earthquake and NASA EONET observations, responsive coordinate map, event selection, JSON observation export and optional Windy embed",
+   "limitations": "No invented fallback events or hazard magnitudes. Failed requests clear observations; provider tsunami flags are not official warnings. Not an emergency alert service."
+  },
+  {
+   "id": "spacexhub",
+   "label": "Space Launches",
+   "mode": "network",
+   "file": "src/modules/api-earth-archive-oss.js",
+   "mechanism": "Launch Library 2 upcoming schedule and in-space crew, selected-mission imagery and NET estimate, local/UTC times, static ICS calendar export, optional real-coordinate Atlas handoff",
+   "limitations": "First 20 provider records per feed, not a complete mission/crew inventory. No fabricated fallback launch or crew. NET is an estimate, not liftoff confirmation; past times say verify status. Refresh failures mark retained real records stale. Calendar files do not update automatically. Live provider availability not certified."
+  },
+  {
+   "id": "stellarium",
+   "label": "3D Solar System & Sky",
+   "mode": "embed",
+   "file": "src/modules/iconic-web-universes.js",
+   "mechanism": "NASA Eyes and Stellarium web embeds",
+   "limitations": "Remote simulations/visualizations, not measurements made by AetherOS."
+  },
+  {
+   "id": "georadar",
+   "label": "Atlas & Landmarks",
+   "mode": "hybrid",
+   "file": "src/modules/iconic-web-universes.js",
+   "mechanism": "OSM map embeds and geotagged Wikipedia articles",
+   "limitations": "Nearby article matches do not guarantee tourist access or precise physical location."
+  },
+  {
+   "id": "worldfactbook",
+   "label": "World Factbook & FX",
+   "mode": "network",
+   "file": "src/modules/live-world-and-science-apis.js",
+   "mechanism": "REST Countries reference browser, World Bank GDP chart with selection-race protection, dated Frankfurter FX and JSON country export",
+   "limitations": "Country and GDP indicators have different reporting dates. Country failures do not substitute sample statistics. FX dates are provider publication dates, not tick-level prices."
+  },
+  {
+   "id": "wayback",
+   "label": "Archive & DOS Vault",
+   "mode": "hybrid",
+   "file": "src/modules/api-earth-archive-oss.js",
+   "mechanism": "Archive.org search and DOS embeds plus confirmed closest-snapshot Wayback lookup with actual archive dates",
+   "limitations": "No navigation is invented when lookup fails or has no snapshot. Archive media is not automatically public domain. Provider framing, sign-in and availability remain outside this client."
+  },
+  {
+   "id": "winamp",
+   "label": "Winamp + SomaFM",
+   "mode": "hybrid",
+   "file": "src/modules/opensource-webapps-suite.js",
+   "mechanism": "Webamp/SomaFM deck with provider metadata, curated station fallback, stream mirrors and JSON directory export",
+   "limitations": "Curated station names are not proof that streams work. Unknown listener counts/tracks are labelled unknown; Radio Browser votes are not listeners. Webamp is a third-party player."
+  },
+  {
+   "id": "ossradar",
+   "label": "GitHub Explorer",
+   "mode": "network",
+   "file": "src/modules/api-earth-archive-oss.js",
+   "mechanism": "Live unauthenticated GitHub repository search and encoded Contents API directory/UTF-8 source browsing with ref selection, bounded previews and clipboard actions",
+   "limitations": "Public read-only repos only; unauthenticated GitHub rate limits and directory limits apply. No fake fallback statistics. Binary/non-UTF-8 or >256 KiB sources are not previewed. No Markdown execution/rendering or write operations."
+  },
+  {
+   "id": "shadertoy",
+   "label": "Shader Studio",
+   "mode": "hybrid",
+   "file": "src/modules/iconic-web-universes.js",
+   "mechanism": "Local WebGL GLSL ES 1.00 workbench, four built-in scenes, explicit compile with preserved last-good output, time/pointer uniforms, bounded preview buffers, draft/import/export, PNG capture and awaited Files save",
+   "limitations": "Single fragment pass only; no textures, buffers or sound compatibility. Trusted GLSL only: expensive shaders can freeze the GPU/tab; Pause is not isolation. Drafts/imports never auto-run. PNG is preview resolution, not source or guaranteed HD. Optional Shadertoy player needs network/framing permission; no live readiness guarantee. Headless WebGL verified, not physical-device GPU certification."
+  },
+  {
+   "id": "codeplay",
+   "label": "Code Sandbox",
+   "mode": "local",
+   "file": "src/modules/dev-workbench.js",
+   "mechanism": "Local HTML/CSS/JS editor with explicit-run opaque-origin sandbox, restrictive preview CSP, captured console, validated editable project import/export and browser draft storage",
+   "limitations": "Only run trusted code: synchronous loops can freeze the tab; Stop is not a CPU interrupt. Preview CSP restricts resource requests, not a network firewall; self-navigation can replace preview. Exported HTML runs without preview restrictions. Drafts are browser storage, not backups; Files may be session-only."
+  },
+  {
+   "id": "aetherbridge",
+   "label": "Device Sync",
+   "mode": "network",
+   "file": "src/modules/shell-and-theme.js",
+   "mechanism": "WebRTC device/folder sharing through AetherBridge service",
+   "limitations": "Requires signaling/peers; DTLS transport is not proof of peer identity or an authenticated filesystem."
+  },
+  {
+   "id": "aetherlink",
+   "label": "AetherLink P2P",
+   "mode": "network",
+   "file": "src/modules/shell-and-theme.js",
+   "mechanism": "WebRTC data channels for rooms, chat and transfers",
+   "limitations": "STUN/signaling may fail behind NAT without TURN; room codes are not a complete authentication system."
+  },
+  {
+   "id": "presence",
+   "label": "Discord Presence",
+   "mode": "network",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "Lanyard public Discord presence and optional webhook requests",
+   "limitations": "Presence requires Lanyard participation. Webhook URLs are credentials; do not expose them in shared backups."
+  },
+  {
+   "id": "iss",
+   "label": "ISS 3D Tracker",
+   "mode": "hybrid",
+   "file": "src/modules/space-and-weather.js",
+   "mechanism": "WhereTheISS observed position and provider trajectory on a procedural Three.js globe, visible feed timestamps/unavailable states",
+   "limitations": "Globe textures/stars and broad region labels are illustrative. Missing provider trajectories are cleared, never replaced by invented orbital predictions. Not a precision propagator."
+  },
+  {
+   "id": "nasa",
+   "label": "NASA Space",
+   "mode": "network",
+   "file": "src/modules/space-and-weather.js",
+   "mechanism": "NASA APOD, EPIC, Mars and solar-weather viewers with latest-tab-wins rendering and source imagery",
+   "limitations": "DEMO_KEY limits, provider failures and image availability apply. Retrying a failed category keeps that category. Third-party media may restrict embedding."
+  },
+  {
+   "id": "globe",
+   "label": "Flight Radar",
+   "mode": "network",
+   "file": "src/modules/radar-and-optics.js",
+   "mechanism": "ADS-B provider flights drawn on a geographic viewport",
+   "limitations": "Not navigation/safety equipment; provider coverage, latency and rate limits apply. Network errors must not synthesize aircraft."
+  },
+  {
+   "id": "market",
+   "label": "Crypto Markets",
+   "mode": "network",
+   "file": "src/modules/radar-and-optics.js",
+   "mechanism": "Binance Vision historical OHLC and WebSocket candles with Kraken historical fallback, symbol/interval race protection and JSON candle export",
+   "limitations": "History and quotes may be delayed or unavailable. Switching symbols clears previous candles. Not executable quotes or investment advice; different provider quote currencies can differ."
+  },
+  {
+   "id": "games",
+   "label": "Games",
+   "mode": "embed",
+   "file": "src/modules/anime-and-tv.js",
+   "mechanism": "External web-game embeds",
+   "limitations": "Browser framing, input and availability vary; not locally implemented games."
+  },
+  {
+   "id": "ytchtv",
+   "label": "Retro TV",
+   "mode": "embed",
+   "file": "src/modules/anime-and-tv.js",
+   "mechanism": "Curated video channels and YouTube embeds",
+   "limitations": "Curated playlists are not live television; no playback clock without a player adapter."
+  },
+  {
+   "id": "memes",
+   "label": "Reddit Gallery",
+   "mode": "network",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "Reddit image feeds and lightbox",
+   "limitations": "Reddit can block anonymous browser requests; source content moderation/licensing varies."
+  },
+  {
+   "id": "anime",
+   "label": "Anime",
+   "mode": "network",
+   "file": "src/modules/anime-and-tv.js",
+   "mechanism": "Jikan/MyAnimeList discovery with latest-query-wins search/details and explicit result selection, trailers and source links",
+   "limitations": "Metadata does not grant streaming rights. Provider limits, trailers and source links may be unavailable. No first-result auto-navigation on a new search."
+  },
+  {
+   "id": "manga",
+   "label": "Manga Reader",
+   "mode": "network",
+   "file": "src/modules/anime-and-tv.js",
+   "mechanism": "Jikan discovery with latest-query-wins search/details, browser reading-list export and MangaDex chapter data",
+   "limitations": "Chapters depend on language, region and provider availability. No promise of licensed access to every title. Reading list is stored in this browser."
+  },
+  {
+   "id": "entityscanner",
+   "label": "Character Dex",
+   "mode": "hybrid",
+   "file": "src/modules/workspace-apps.js",
+   "mechanism": "Character API metadata and a local randomized battle mini-game",
+   "limitations": "Battle damage and outcomes are game mechanics, not canon power rankings or live measurements."
+  },
+  {
+   "id": "floor796",
+   "label": "Floor796 Panorama",
+   "mode": "embed",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "Floor796 external panorama/mirror viewer",
+   "limitations": "Artwork and updates belong to Floor796; mirrors may lag or block framing."
+  },
+  {
+   "id": "wplace",
+   "label": "Wplace World Canvas",
+   "mode": "embed",
+   "file": "src/modules/web-and-feeds.js",
+   "mechanism": "External collaborative canvas viewer",
+   "limitations": "No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability."
+  },
+  {
+   "id": "finder",
+   "label": "Finder",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Desktop, portfolio folders and application library; window list, quick actions and file targets",
+   "limitations": "Local workspace inventory only. It does not read the host filesystem."
+  },
+  {
+   "id": "projects",
+   "label": "Projects",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Categorised project catalogue with per-project stack, live status and repository links from assets/data/profile.js",
+   "limitations": "Stars, releases and availability are not polled here; open the GitHub app for live repository data."
+  },
+  {
+   "id": "github",
+   "label": "GitHub",
+   "mode": "api",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "GitHub REST: public profile, repositories, languages and recent activity, cached per session",
+   "limitations": "Public unauthenticated API: rate limits and offline states are shown explicitly rather than filled in."
+  },
+  {
+   "id": "pulse",
+   "label": "Developer Pulse",
+   "mode": "api",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Contribution calendar, commit activity and language mix derived from public GitHub data",
+   "limitations": "A 12-month contribution window only; private work is not visible. Rate-limited requests fall back to cached data."
+  },
+  {
+   "id": "journey",
+   "label": "Journey",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Chronological education, work and build history with organisations and periods",
+   "limitations": "Hand-maintained timeline; it is not synchronised with any external résumé service."
+  },
+  {
+   "id": "skills",
+   "label": "Skills",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Grouped skill inventory with evidence labels (shipped, working, learning)",
+   "limitations": "Self-assessed levels; no automated proficiency scoring."
+  },
+  {
+   "id": "gallery",
+   "label": "Gallery",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Local artwork, photo and build-capture viewer with keyboard-accessible lightbox",
+   "limitations": "Images ship with the repository; no uploads and no remote gallery."
+  },
+  {
+   "id": "contact",
+   "label": "Contact",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "Verified profile links and copy-to-clipboard handles",
+   "limitations": "No mail server: email opens your own mail client. Clipboard can be blocked by the browser."
+  },
+  {
+   "id": "notes",
+   "label": "Notes",
+   "mode": "local",
+   "file": "src/modules/portfolio-apps.js",
+   "mechanism": "IndexedDB/localStorage notes with autosave, export and per-note status",
+   "limitations": "Stored in this browser profile only; clearing site data removes notes."
+  },
+  {
+   "id": "messages",
+   "label": "Messages",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Local conversation surface with honest empty state; no fabricated threads or contacts",
+   "limitations": "No messaging transport is bundled, so threads only appear if a local store provides them."
+  },
+  {
+   "id": "mail",
+   "label": "Mail",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Local mailbox surface with honest empty state and compose-to-mailto links",
+   "limitations": "No mail transport is bundled; nothing is sent or received in the browser."
+  },
+  {
+   "id": "maps",
+   "label": "Maps",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Schematic SVG world drawn from the places list plus recorded coordinates",
+   "limitations": "No tile server, routing or geocoding: the map is a diagram, not a live atlas."
+  },
+  {
+   "id": "calendar",
+   "label": "Calendar",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Month grid, day agenda and events stored under AetherOS_Cal_v1 in localStorage",
+   "limitations": "Agenda lives in this browser only; there is no sync, invite or server calendar."
+  },
+  {
+   "id": "phone",
+   "label": "Phone",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Dial pad and contact shortcuts that hand off to the native dialer or a tel: link",
+   "limitations": "The desktop cannot place a call itself and deliberately refuses to fake one."
+  },
+  {
+   "id": "whatsapp",
+   "label": "WhatsApp",
+   "mode": "embed",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Sandboxed web.whatsapp.com frame with an explicit open-in-new-tab escape hatch",
+   "limitations": "WhatsApp may refuse embedding and requires device pairing; the desktop never sees messages."
+  },
+  {
+   "id": "instagram",
+   "label": "Instagram",
+   "mode": "embed",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Sandboxed instagram.com frame with an explicit open-in-new-tab escape hatch",
+   "limitations": "Instagram may refuse embedding and requires sign-in inside its own origin."
+  },
+  {
+   "id": "chrome",
+   "label": "Google Chrome",
+   "mode": "embed",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Sandboxed browser frame with an explicit open-in-new-tab escape hatch",
+   "limitations": "Embedded sites keep their own origin limits; frames cannot bypass X-Frame-Options."
+  },
+  {
+   "id": "bin",
+   "label": "Bin",
+   "mode": "local",
+   "file": "src/modules/macos-apps.js",
+   "mechanism": "Lists and clears real AetherOS_* localStorage keys; never claims to restore data",
+   "limitations": "Only browser keys can be listed; filesystem deletes are outside this page's reach."
+  }
+ ]
 }

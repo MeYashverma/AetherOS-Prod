@@ -492,12 +492,14 @@ html[data-system-mode] #window-canvas .os-window > .window-body .pf-app { backgr
   align-self: center;
 }
 #dock .dock-item {
-  width: 46px !important;
-  height: 46px !important;
+  width: 52px !important;
+  height: 52px !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  padding: 3px;
+  border: 0 !important;
+  outline: 0 !important;
+  padding: 2px !important;
   display: flex; align-items: center; justify-content: center;
   transition: transform 120ms var(--aether-ease), filter 120ms var(--aether-ease);
   transform-origin: bottom center;

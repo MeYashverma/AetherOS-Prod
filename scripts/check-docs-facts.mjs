@@ -11,16 +11,16 @@ const context={window:{}};
 vm.createContext(context);
 vm.runInContext(read('src/core/system-state.js').split('function buildDefaultEnabledModules')[0],context);
 const registry=Object.values(context.window.AETHER_MODULE_REGISTRY),audit=json('assets/app-audit.json').apps;
-check('57 registry entries match 57 unique audit IDs',()=>{
- assert.equal(registry.length,57);assert.equal(new Set(audit.map(a=>a.id)).size,57);
+check('66 registry entries match 66 unique audit IDs',()=>{
+ assert.equal(registry.length,66);assert.equal(new Set(audit.map(a=>a.id)).size,66);
  assert.deepEqual(registry.map(a=>a.id).sort(),audit.map(a=>a.id).sort());
 });
 check('all audit source paths exist and labels match the registry',()=>{
  for(const a of audit){assert.ok(existsSync(a.file),a.file);assert.equal(a.label,registry.find(r=>r.id===a.id).label);}
 });
-check('42 default-enabled apps; 15 opt-in apps',()=>assert.equal(registry.filter(a=>a.required||a.defaultEnabled).length,42));
-check('app modes: local 18, hybrid 10, network 18, embed 9, api 2',()=>{
- for(const [mode,n] of Object.entries({local:18,hybrid:10,network:18,embed:9,api:2}))assert.equal(audit.filter(a=>a.mode===mode).length,n);
+check('52 default-enabled apps; 14 opt-in apps',()=>assert.equal(registry.filter(a=>a.required||a.defaultEnabled).length,52));
+check('app modes: local 24, hybrid 10, network 18, embed 12, api 2',()=>{
+ for(const [mode,n] of Object.entries({local:24,hybrid:10,network:18,embed:12,api:2}))assert.equal(audit.filter(a=>a.mode===mode).length,n);
 });
 check('app reference includes exact audit capability and limitation text',()=>{
  const page=read('docs/apps.md');const detailed=read('docs/app-audit.md');

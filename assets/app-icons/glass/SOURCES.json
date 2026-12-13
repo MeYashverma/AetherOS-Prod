@@ -1,5 +1,5 @@
 {
-  "provider": "Microsoft Fluent UI System Icons \u2014 Filled",
+  "provider": "Microsoft Fluent UI System Icons — Filled",
   "version": "1.1.347",
   "archive": "https://registry.npmjs.org/@fluentui/svg-icons/-/svg-icons-1.1.347.tgz",
   "license": "MIT; see ../LICENSE.txt",
@@ -239,6 +239,42 @@
       "file": "mail_32_filled.svg",
       "upstream_sha256": "77a2fbd412e81484305779ad8bae1a2e92fbe591318b55873ed4314651752943",
       "derived_from": "same archive release; geometry from feed"
+    },
+    "messages": {
+      "file": "chat_32_filled.svg",
+      "upstream_sha256": "326875378a3d5c29161e6d132334709a454589ad7fbc4df50983103b06a0aa27"
+    },
+    "mail": {
+      "file": "mail_32_filled.svg",
+      "upstream_sha256": "d436ec795b4e6fb9cafcd752a0813243ccd433fce0c9661a735fac4f32be08ca"
+    },
+    "maps": {
+      "file": "map_24_filled.svg",
+      "upstream_sha256": "43424810d4514c8017251cb40b8856878fdf9cc8463ad8f958afded2ab12165c"
+    },
+    "calendar": {
+      "file": "calendar_32_filled.svg",
+      "upstream_sha256": "ca420d4f010b48f020c56476eac9ebf6636ca6ed6dee4c9360fc59088d7c490d"
+    },
+    "phone": {
+      "file": "call_32_filled.svg",
+      "upstream_sha256": "61cc6004733d8b58522d030cab59987f4264caf31b6b1ab7711ab3a8e50ca5cf"
+    },
+    "whatsapp": {
+      "file": "phone_chat_24_filled.svg",
+      "upstream_sha256": "cff4911443a89d0814dac51b9e92bb6e5e802b5871f7e0da21c1b033f376a52e"
+    },
+    "instagram": {
+      "file": "camera_24_filled.svg",
+      "upstream_sha256": "6d97f72e3d8dae7af7a238bfcae30d7f9ce9026cb8e31ea1a7cce71f1702278e"
+    },
+    "chrome": {
+      "file": "globe_32_filled.svg",
+      "upstream_sha256": "88ae12f9eef858ff853f07ec7990890ed3120964064eb7d09d79a0af95e48612"
+    },
+    "bin": {
+      "file": "delete_32_filled.svg",
+      "upstream_sha256": "89169008b26b8a0419faa81baa0c1512ef2e17ed33423dc450022957f6317355"
     }
   }
 }

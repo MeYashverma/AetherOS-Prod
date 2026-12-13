@@ -8,3 +8,9 @@ __pycache__/
 
 # Temporary local tooling and browser artifacts
 .cache/
+
+# Local browser-verification screenshots (not part of the product)
+.arena/
+
+# Local visual references (third-party screenshots, not redistributable)
+image-search/

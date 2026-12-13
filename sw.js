@@ -1,15 +1,18 @@
 // AetherOS — Offline-Capable Service Worker (Network-First Shell + Offline Cache Fallback)
-const CACHE_NAME = 'aetheros-shell-v113';
+const CACHE_NAME = 'aetheros-shell-v114';
 const CORE_ASSETS = [
   './styles/catalog-studios.css?v=redesign-1',
+  './styles/macos-apps.css?v=macos-1',
   './styles/aether-icons.css?v=shell-1',
   './styles/portfolio.css?v=shell-1',
   './styles/aether-shell.css?v=shell-1',
+  './src/ui/mac-icons.js?v=macos-1',
   './src/ui/aether-icons.js?v=shell-1',
   './src/ui/menubar.js?v=shell-1',
   './src/data/profile.js?v=shell-1',
   './assets/profile/github-snapshot.json?v=shell-1',
   './src/modules/portfolio-apps.js?v=shell-1',
+  './src/modules/macos-apps.js?v=macos-1',
   './src/ui/split-view-navigation.js?v=refinement-2',
   './assets/aether-mark.svg',
   './styles/design-system.css?v=refinement-1',

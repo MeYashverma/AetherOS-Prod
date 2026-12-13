@@ -39,13 +39,13 @@ test('launcher offers independently keyboard-operable launch and pin actions', (
   w.os = {}; w.extendOS = defs => Object.assign(w.os, defs);
   w.SystemState = { windows: {} }; w.lucide = { createIcons() {} };
   w.eval(read('src/modules/shell-and-theme.js'));
-  w.os.finderModules = [{ id: 'weather', label: 'Weather', icon: 'cloud', category: 'Workspace' }];
+  w.os.finderModules = [{ id: 'notes', label: 'Notes', icon: 'notebook-pen', category: 'Workspace' }];
   w.os.finderExtraActions = []; w.os.getPinnedDock = () => []; w.os.isModuleEnabled = () => true;
   w.os.renderFinderGrid();
   const launch = w.document.querySelector('.finder-launch'), pin = w.document.querySelector('.finder-pin-btn');
   assert.equal(launch.tagName, 'BUTTON');
-  assert.equal(launch.getAttribute('aria-label'), 'Open Weather');
-  assert.equal(pin.getAttribute('aria-label'), 'Pin Weather to Dock');
+  assert.equal(launch.getAttribute('aria-label'), 'Open Notes');
+  assert.equal(pin.getAttribute('aria-label'), 'Pin Notes to Dock');
   assert.equal(launch.contains(pin), false);
   assert.equal(w.document.querySelector('.finder-app-item').hasAttribute('onclick'), false);
   w.os.renderFinderGrid('no-match');

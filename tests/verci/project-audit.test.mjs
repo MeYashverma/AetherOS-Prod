@@ -8,7 +8,7 @@ test('audit covers exactly the registered apps with real implementation paths',(
  const registry=source('src/core/system-state.js').split('window.AETHER_MODULE_REGISTRY = {')[1].split('\n};')[0];
  const ids=[...registry.matchAll(/^    (\w+):\s*\{/gm)].map(m=>m[1]);
  const audit=JSON.parse(source('assets/app-audit.json'));
- assert.equal(audit.apps.length,57);assert.deepEqual(audit.apps.map(a=>a.id).sort(),ids.sort());
+ assert.equal(audit.apps.length,66);assert.deepEqual(audit.apps.map(a=>a.id).sort(),ids.sort());
  for(const app of audit.apps){assert.ok(fs.existsSync(app.file),app.file);assert.ok(app.mechanism&&app.limitations);}
 });
 test('About validates real commit identity and rejects unsafe history URLs',()=>{

@@ -36,6 +36,8 @@
   document.addEventListener('DOMContentLoaded',refreshIconAppearance,{once:true});
   function iconMarkup(id, plain = false) {
     const key = id === 'music' ? 'media' : id;
+    // New generated SVG set wins; Fluent artwork is only the long-tail fallback.
+    if (!plain && window.AetherMacIcons?.has(key)) return window.AetherMacIcons.markup(key);
     if(!iconIDs.has(key))return '';
     const tone=iconTone();
     const artwork=`<img class="native-app-art" data-icon-id="${key}" data-icon-plain="${plain}" data-icon-tone="${tone}" src="assets/app-icons/${plain?(tone==='color'?'':'glass/'):tone==='dark'?'dark/':tone==='glass'?'glass/':''}${key}.svg?v=fluent-2" alt="" draggable="false">`;
