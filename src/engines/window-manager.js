@@ -175,7 +175,7 @@ class WindowManager {
                             <button type="button" class="win-hdr-action win-btn-pin ${winData.pinned ? 'pinned' : ''} hover-target cursor-none" title="Always on Top across Spaces" aria-label="Pin Always on Top"><i data-lucide="pin" style="width:11px;height:11px"></i></button>
                         </div>
                     </div>
-                    <div class="flex-1 relative overflow-hidden" style="background:rgba(5,5,10,0.92)">
+                    <div class="window-body flex-1 relative overflow-hidden">
                         ${WindowContents[winData.content] || ''}
                     </div>
                     <div class="win-resize-edge win-resize-e" data-resize="e"></div>
@@ -419,7 +419,7 @@ class WindowManager {
                     os.initGeoRadar && os.initGeoRadar();
                 } else if (winData.id === 'finder') {
                     os.initFinderWindow && os.initFinderWindow();
-                } else if (['projects','gallery','notes','contact','journey','skills'].includes(winData.id)) {
+                } else if (['projects','gallery','notes','contact','journey','skills','about'].includes(winData.id)) {
                     os.initPortfolio && os.initPortfolio();
                 } else if (winData.id === 'github') {
                     os.initGitHubApp && os.initGitHubApp();

@@ -724,7 +724,6 @@ window.extendOS({
     finderOpen: false,
 
     finderModules: [
-                { id: 'finder',         label: 'Finder',                  icon: 'finder',       category: 'Portfolio' },
                 { id: 'about',          label: 'About Me',                icon: 'user-round',   category: 'Portfolio' },
                 { id: 'projects',       label: 'Projects',                icon: 'folder-kanban', category: 'Portfolio' },
                 { id: 'github',         label: 'GitHub',                  icon: 'github',       category: 'Portfolio' },
@@ -781,6 +780,7 @@ window.extendOS({
                 { id: 'entityscanner',  label: 'Character Dex',           icon: 'scan',         category: 'Culture' },
                 { id: 'floor796',       label: 'Floor796 Panorama',       icon: 'building-2',   category: 'Culture' },
                 { id: 'wplace',         label: 'Wplace World Canvas',     icon: 'paintbrush',   category: 'Culture' },
+                { id: 'finder',         label: 'Finder',                  icon: 'finder',       category: 'System' },
             ],
 
     finderExtraActions: [],

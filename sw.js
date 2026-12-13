@@ -1,5 +1,5 @@
 // AetherOS — Offline-Capable Service Worker (Network-First Shell + Offline Cache Fallback)
-const CACHE_NAME = 'aetheros-shell-v111';
+const CACHE_NAME = 'aetheros-shell-v112';
 const CORE_ASSETS = [
   './styles/catalog-studios.css?v=redesign-1',
   './styles/aether-icons.css?v=shell-1',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './src/ui/aether-icons.js?v=shell-1',
   './src/ui/menubar.js?v=shell-1',
   './src/data/profile.js?v=shell-1',
+  './assets/profile/github-snapshot.json?v=shell-1',
   './src/modules/portfolio-apps.js?v=shell-1',
   './src/ui/split-view-navigation.js?v=refinement-2',
   './assets/aether-mark.svg',

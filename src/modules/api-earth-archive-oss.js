@@ -645,6 +645,12 @@
         // ── GitHub Explorer: real search data, bounded API source reads ──
         ossState: {repos:[],activeRepo:'MeYashverma/AetherOS-Prod',tree:[],ref:'',path:'',source:'',searchID:0,readID:0,controllers:{}},
         ossStatus: (message) => {const el=document.getElementById('oss-status');if(el)el.textContent=message;},
+        // Bundled public-repo snapshot (same file the GitHub app uses). Used only when the
+        // live API is unreachable, so the explorer still lists real repositories offline.
+        ossSnapshot: () => os._ossSnap || (os._ossSnap = fetch('assets/profile/github-snapshot.json',{cache:'no-cache'})
+            .then(r=>{if(!r.ok)throw Error('snapshot '+r.status);return r.json();})
+            .then(d=>(d.radar?.repos||[]).map(r=>({...r,full_name:'MeYashverma/'+r.name,html_url:r.html_url})).filter(r=>os.ossValidRepo(r.full_name)))
+            .catch(()=>[])),
         ossValidRepo: (name) => typeof name==='string' && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name) && !name.split('/').some(part=>part==='.'||part==='..'),
         ossDispose: () => {
             os.ossState.searchID++;os.ossState.readID++;
@@ -693,7 +699,18 @@
                 if(!Array.isArray(data.items))throw Error('Unexpected GitHub response');
                 os.ossState.repos=data.items.filter(repo=>os.ossValidRepo(repo.full_name));
                 os.ossRenderRepoList();os.ossStatus(os.ossState.repos.length+' results shown · sorted by stars'+(data.incomplete_results?' · GitHub reports incomplete results':''));
-            }catch(error){if(id!==os.ossState.searchID)return;os.ossState.repos=[];if(list)list.textContent=error.message+' · use Refresh or change your search. No sample results are substituted.';os.ossStatus('Search unavailable');}
+            }catch(error){
+                if(id!==os.ossState.searchID)return;
+                const snap=await os.ossSnapshot();
+                if(id!==os.ossState.searchID)return;
+                if(snap.length){
+                    os.ossState.repos=snap;os.ossRenderRepoList();
+                    os.ossStatus('GitHub unreachable · showing the '+snap.length+'-repository snapshot bundled with this site, newest push first');
+                }else{
+                    os.ossState.repos=[];if(list)list.textContent=error.message+' · use Refresh or change your search. No sample results are substituted.';
+                    os.ossStatus('Search unavailable');
+                }
+            }
         },
         ossRenderRepoList: () => {
             const host=document.getElementById('oss-repo-list');if(!host)return;host.replaceChildren();
@@ -793,7 +810,13 @@
                     if(label)label.textContent=path+' · '+bytes.length.toLocaleString()+' bytes';
                     os.ossStatus('Source loaded · '+(ref||'default branch')+' · not executed');
                 }
-            }catch(error){if(id!==os.ossState.readID)return;if(code)code.textContent=error.message;if(type==='dir'&&tree)tree.textContent='Directory unavailable · check ref or use Refresh.';os.ossStatus('Could not load '+(path||repo));}
+            }catch(error){
+                if(id!==os.ossState.readID)return;
+                const offline=/Failed to fetch|NetworkError|timed out/i.test(error.message||'');
+                if(code)code.textContent=(offline?'GitHub could not be reached from this browser. ':'')+error.message;
+                if(type==='dir'&&tree)tree.textContent=offline?'GitHub could not be reached, so the file tree is unavailable. The repository list on the left still works from the bundled snapshot.':'Directory unavailable · check ref or use Refresh.';
+                os.ossStatus(offline?'Offline · GitHub unreachable':'Could not load '+(path||repo));
+            }
         }
     });
 })();

@@ -53,3 +53,17 @@ html[data-glass-clarity=solid] #win-ossradar{background:var(--material-solid,#14
 #oss-root #oss-code-viewer{flex:1 1 0;min-height:0;min-width:0;max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-gutter:stable;cursor:text}
 #oss-root #oss-file-tree{min-height:0;overscroll-behavior:contain;touch-action:pan-y}
 @container(max-width:700px){#oss-root>.oss-workspace{grid-template-rows:160px minmax(320px,1fr);overflow:auto}#oss-root.oss-source-focus>.oss-workspace{grid-template-rows:minmax(320px,1fr)}}
+
+/* Empty / status text inside the repo list needs breathing room and must wrap
+   instead of being clipped at the pane edge. */
+#oss-root #oss-repo-list { padding: 6px; }
+#oss-root #oss-repo-list:not(:has(.oss-repo-card)) {
+  padding: 16px 14px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--aether-muted, rgba(226,232,240,0.62));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#oss-root #oss-repo-list .oss-repo-card { margin: 0; border-radius: 10px; border-bottom: 0; }
+#oss-root #oss-repo-list .oss-repo-card:not(:last-child) { box-shadow: inset 0 -1px 0 #ffffff0d; }
