@@ -281,7 +281,15 @@ html[data-system-mode="day"] #os-layer > header {
   font: 500 11.5px/1 var(--aether-font) !important;
   color: var(--aether-ink) !important;
   width: auto !important;
+  /* The island column is intrinsic-width; a 100%-width button inside it resolves
+     against the menu bar's content box and drags the whole header wider than the
+     viewport (which inflated innerWidth and mis-sized every window on phones). */
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
 }
+#os-layer > header #aether-island { min-width: 0; }
+#os-layer > header #island-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #os-layer > header #island-toggle .island-face,
 #os-layer > header #companion-face.island-face { width: 15px !important; height: 14px !important; }
 #os-layer > header #companion-face svg.aether-avatar { width: 15px; height: 15px; }
@@ -683,14 +691,21 @@ html[data-system-mode="day"] * { scrollbar-color: rgba(18, 30, 45, 0.2) transpar
   #window-canvas .os-window .win-btn-close,
   #window-canvas .os-window .win-btn-min,
   #window-canvas .os-window .win-btn-max { width: 15px !important; height: 15px !important; }
+  /* A centered flex row keeps width:max-content, so max-width alone never shrinks
+     it: the dock overflowed the viewport, widened the layout box, and every
+     window got sized/clamped against that inflated width. Pin it inside the
+     viewport and let the icons scroll. */
   #dock.dock-container {
-    left: 0 !important; right: 0; transform: none !important;
-    margin: 0 auto; bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px !important; right: 8px !important; width: auto !important;
+    transform: none !important;
+    margin: 0 !important; bottom: max(8px, env(safe-area-inset-bottom));
     border-radius: 18px !important;
-    max-width: calc(100vw - 16px);
+    max-width: none;
+    justify-content: flex-start;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
   #dock.dock-container::-webkit-scrollbar { display: none; }
   #dock .dock-item { width: 44px !important; height: 44px !important; flex: 0 0 auto; }
@@ -724,4 +739,54 @@ html[data-system-mode="day"] * { scrollbar-color: rgba(18, 30, 45, 0.2) transpar
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   #window-canvas .os-window { background: var(--aether-frame-solid) !important; }
   #dock.dock-container, #finder-overlay, #control-center-panel, #notification-center, #aether-menu-dropdown { background: var(--aether-surface) !important; }
+}
+
+/* ───────────────────────── Settings on phones ───────────────────────── */
+/* Below 680px the sidebar turns into a horizontal strip (legacy rule in
+   modules-and-overlays.css). The search field took half of that single row and
+   left the tabs clipped, so give search its own full-width row and let the tabs
+   scroll as a proper strip with a fade hint. */
+@media (max-width: 680px) {
+  #win-settings .settings-shell { flex-direction: column; }
+  #win-settings .settings-sidebar {
+    width: 100%;
+    flex-wrap: nowrap;
+    flex-direction: column;
+    overflow: visible;
+    padding: 8px 8px 0;
+    gap: 0;
+    border-right: 0;
+    border-bottom: 0.5px solid var(--aether-hairline);
+  }
+  #win-settings .settings-sidebar-head { width: 100%; padding: 0 0 8px; }
+  #win-settings .settings-search-box {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  /* One scrollable row of tabs keeps the pane tall enough to be usable. */
+  #win-settings .settings-nav-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 0 8px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #win-settings .settings-nav-strip::-webkit-scrollbar { display: none; }
+  /* Tabs sit in their own scrollable strip beneath the search field. The
+     sidebar's buttons are direct children, so the strip is drawn on the
+     sidebar's bottom edge while the buttons stay one scrollable row. */
+  #win-settings .settings-nav-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    margin-bottom: 4px;
+  }
+  #win-settings .settings-nav-section { display: none !important; }
+  /* Keep the active tab visible when the strip scrolls. */
+  #win-settings .settings-nav-btn.active { scroll-margin-inline: 12px; }
 }

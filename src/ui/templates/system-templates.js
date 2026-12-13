@@ -16,15 +16,17 @@ Object.assign(WindowContents, {
     settings: `
         <div class="settings-shell">
             <aside class="settings-sidebar" id="settings-tab-list">
-                <div class="settings-search-box">
+                <div class="settings-sidebar-head">
+                    <div class="settings-search-box">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input type="text" id="settings-search-input" aria-label="Search settings" placeholder="Search settings..." autocomplete="off" oninput="os.filterSettingsSearch(this.value)" class="hover-target cursor-none">
                     <button type="button" id="settings-search-clear" onclick="const i=document.getElementById('settings-search-input');if(i){i.value='';os.filterSettingsSearch('');}" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
                         <i data-lucide="x" class="w-3 h-3"></i>
                     </button>
                 </div>
-
-                <div class="settings-nav-section">Workspace</div>
+                </div>
+                <div class="settings-nav-strip" role="tablist" aria-label="Settings sections">
+                    <div class="settings-nav-section">Workspace</div>
                 <button type="button" data-settings-tab="general" onclick="os.switchSettingsTab('general')" class="settings-nav-btn active hover-target cursor-none">
                     <span class="flex items-center gap-2.5"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> General</span>
                 </button>
@@ -51,6 +53,7 @@ Object.assign(WindowContents, {
                 <button type="button" data-settings-tab="system" onclick="os.switchSettingsTab('system')" class="settings-nav-btn hover-target cursor-none">
                     <span class="flex items-center gap-2.5"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> System &amp; Reset</span>
                 </button>
+                </div>
             </aside>
             <div class="settings-pane" id="settings-panel-content"></div>
         </div>

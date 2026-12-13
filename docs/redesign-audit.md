@@ -66,7 +66,7 @@ These were read before editing and are followed below.
 | **Themes are neon gradient palettes** (`midnight → aurora → synthwave → ice → solar`, mesh wallpapers) — generic glassmorphism the brief forbids. | `applyTheme()` 20 gradient presets | Replace with a restrained wallpaper collection and neutral materials; keep day/night/clarity |
 | **Icons are Microsoft Fluent Color tiles** with a dark rounded wrapper; third-party utility icons (Stellarium, Photopea, Winamp) dominate the Dock. | `assets/app-icons/*` | Own icon system (see §5); dock becomes portfolio-first |
 | Third-party service modules (48) are presented as this product's features. | README/registry | Keep them, but subordinate to a **Library** — portfolio apps lead |
-| Fake agenda item ("Review Workspace Sprint board") seeds the calendar. | `desktop-shell-extras.js` | Remove seeded data; empty state |
+| Fake agenda item ("Review Workspace Sprint board") seeds the calendar. | `desktop-shell-extras.js` | **Done:** first run starts with an empty agenda; the list only ever holds entries the visitor typed |
 | `cursor: none` + custom cursor engine everywhere; "sakura petals" | `core.css` | Keep as opt-in extra, not default; restore native cursor for text inputs |
 | Boot splash shows a letterform mimicking Apple's mark. | `#apple-boot-splash` | Replace with the AetherOS mark and a real boot sequence |
 | 26 stylesheets loaded serially, two of which are newer "design system" patches cascading over legacy sheets. | `index.html` | Keep files (60+ modules depend on classes) but layer a new token sheet + shell sheet last |
@@ -84,7 +84,8 @@ experience (portfolio, not Settings), icon + wallpaper systems, material tokens
 system settings (fewer, truthful controls), typography scale.
 
 **Remove:** right utility panel, gradient themes + mesh wallpaper presets,
-sakura/cursor default theatre, seeded agenda, duplicate island satellite button.
+sakura/cursor default theatre, seeded agenda (done — empty first run),
+duplicate island satellite button.
 
 **Add:** Finder (desktop, in-window, plus desktop icon grid), About Me, Projects,
 GitHub workspace, Pulse, Journey, Skills, Gallery, Contact, Notes, Safari-style

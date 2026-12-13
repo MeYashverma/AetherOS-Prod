@@ -26,12 +26,9 @@
             const parsed = JSON.parse(localStorage.getItem('AetherOS_Agenda_v1') || 'null');
             if (parsed && typeof parsed === 'object') return parsed;
         } catch (_) {}
-        const today = toIsoDate(new Date());
-        return {
-            [today]: [
-                { id: 'ag-1', text: 'Review Workspace Sprint board', done: false }
-            ]
-        };
+        // First run starts empty: the agenda is the visitor's own scratch list,
+        // so it must never be pre-filled with invented commitments.
+        return {};
     }
 
     window.extendOS({
