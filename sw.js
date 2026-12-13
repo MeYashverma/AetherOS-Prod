@@ -1,7 +1,14 @@
 // AetherOS — Offline-Capable Service Worker (Network-First Shell + Offline Cache Fallback)
-const CACHE_NAME = 'aetheros-shell-v110';
+const CACHE_NAME = 'aetheros-shell-v111';
 const CORE_ASSETS = [
   './styles/catalog-studios.css?v=redesign-1',
+  './styles/aether-icons.css?v=shell-1',
+  './styles/portfolio.css?v=shell-1',
+  './styles/aether-shell.css?v=shell-1',
+  './src/ui/aether-icons.js?v=shell-1',
+  './src/ui/menubar.js?v=shell-1',
+  './src/data/profile.js?v=shell-1',
+  './src/modules/portfolio-apps.js?v=shell-1',
   './src/ui/split-view-navigation.js?v=refinement-2',
   './assets/aether-mark.svg',
   './styles/design-system.css?v=refinement-1',
@@ -68,6 +75,13 @@ const CORE_ASSETS = [
   './styles/app-studios.css?v=studios-4',
   './src/workers/regex-runner.js',
   './assets/app-icons/glass/about.svg?v=fluent-2',
+  './assets/app-icons/glass/projects.svg?v=fluent-2',
+  './assets/app-icons/glass/github.svg?v=fluent-2',
+  './assets/app-icons/glass/pulse.svg?v=fluent-2',
+  './assets/app-icons/glass/journey.svg?v=fluent-2',
+  './assets/app-icons/glass/skills.svg?v=fluent-2',
+  './assets/app-icons/glass/gallery.svg?v=fluent-2',
+  './assets/app-icons/glass/contact.svg?v=fluent-2',
   './assets/app-icons/glass/aetherbridge.svg?v=fluent-2',
   './assets/app-icons/glass/aetherlink.svg?v=fluent-2',
   './assets/app-icons/glass/anime.svg?v=fluent-2',

@@ -7,7 +7,7 @@
 <sub>[Improvements in this change](#improvements-in-this-change) · [Remaining work / acceptance boundaries](#remaining-work--acceptance-boundaries) · [Automatic metadata](#automatic-metadata) · [Per-app findings](#per-app-findings) · [Follow-up: Mac-style lock, author voice & app-wide polish](#follow-up-mac-style-lock-author-voice--app-wide-polish)</sub>
 <!-- docs-visual:end -->
 
-All **48 registered apps** received a static source review. This is not a claim that
+All **57 registered apps** received a static source review. This is not a claim that
 all external APIs, embeds, devices or permission paths were exercised live.
 The same inventory powers About → App guide and each window’s information button.
 
@@ -42,11 +42,11 @@ source-level capability, not successful live-provider or device checks.
 
 **Boundary:** Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend.
 
-### About AetherOS (`about`) · local
+### About Me (`about`) · local
 
-[Implementation](../src/ui/about-system.js). Registry-derived app guide, measured browser capabilities and Git/GitHub commit history.
+[Implementation](../src/modules/portfolio-apps.js). Source-backed personal profile: identity, current work, interests and verified profile links from assets/data/profile.js.
 
-**Boundary:** Build metadata is a snapshot; GitHub history may be cached or unavailable. No invented hardware or performance guarantees.
+**Boundary:** Profile copy is maintained in this repository; live counters only appear where a public API actually answers.
 
 ### Terminal (`terminal`) · local
 
@@ -324,11 +324,65 @@ source-level capability, not successful live-provider or device checks.
 
 **Boundary:** No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability.
 
+### Finder (`finder`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Desktop, portfolio folders and application library; window list, quick actions and file targets.
+
+**Boundary:** Local workspace inventory only. It does not read the host filesystem.
+
+### Projects (`projects`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Categorised project catalogue with per-project stack, live status and repository links from assets/data/profile.js.
+
+**Boundary:** Stars, releases and availability are not polled here; open the GitHub app for live repository data.
+
+### GitHub (`github`) · api
+
+[Implementation](../src/modules/portfolio-apps.js). GitHub REST: public profile, repositories, languages and recent activity, cached per session.
+
+**Boundary:** Public unauthenticated API: rate limits and offline states are shown explicitly rather than filled in.
+
+### Developer Pulse (`pulse`) · api
+
+[Implementation](../src/modules/portfolio-apps.js). Contribution calendar, commit activity and language mix derived from public GitHub data.
+
+**Boundary:** A 12-month contribution window only; private work is not visible. Rate-limited requests fall back to cached data.
+
+### Journey (`journey`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Chronological education, work and build history with organisations and periods.
+
+**Boundary:** Hand-maintained timeline; it is not synchronised with any external résumé service.
+
+### Skills (`skills`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Grouped skill inventory with evidence labels (shipped, working, learning).
+
+**Boundary:** Self-assessed levels; no automated proficiency scoring.
+
+### Gallery (`gallery`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Local artwork, photo and build-capture viewer with keyboard-accessible lightbox.
+
+**Boundary:** Images ship with the repository; no uploads and no remote gallery.
+
+### Contact (`contact`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). Verified profile links and copy-to-clipboard handles.
+
+**Boundary:** No mail server: email opens your own mail client. Clipboard can be blocked by the browser.
+
+### Notes (`notes`) · local
+
+[Implementation](../src/modules/portfolio-apps.js). IndexedDB/localStorage notes with autosave, export and per-note status.
+
+**Boundary:** Stored in this browser profile only; clearing site data removes notes.
+
 ## Follow-up: Mac-style lock, author voice & app-wide polish
 
 - Full-wallpaper lock with date/clock, lower user profile, editable display name, reveal/hide passphrase, Caps Lock feedback, optional idle/tab-hide locking, and a real dark-display overlay. No imitation Touch ID, device sleep, power-off or account switching buttons.
 - About me is now first-person editorial adapted from the author's repository, using his actual halftone portrait with provenance in `assets/creator/SOURCES.md`.
-- All 50 shared icon identities (48 apps plus launcher/notes helpers) have generated dark-tile variants preserving vendored Fluent artwork. Settings offers Dark, Original color and Match device. These are custom presentation variants, not official Microsoft dark assets.
+- All 57 shared icon identities (one per registered app) have generated dark-tile variants preserving vendored Fluent artwork. Settings offers Dark, Original color and Match device. These are custom presentation variants, not official Microsoft dark assets.
 - All 48 window info buttons now open an in-place, keyboard-accessible capability sheet with real implementation, limits, offline context and HTTPS external-embed escape links, rather than forcing a context switch to About.
 - Photo Booth stops late camera streams if closed while permission is pending; camera startup/playback errors clean up tracks. Removed the fabricated FaceTime HD hardware label.
 - Shader Studio no longer claims 60 FPS or successful compilation without WebGL, and disposes GPU shaders/programs/buffers on failures, recompile and close.

@@ -12,11 +12,11 @@
     },
     {
       "id": "about",
-      "label": "About AetherOS",
+      "label": "About Me",
       "mode": "local",
-      "file": "src/ui/about-system.js",
-      "mechanism": "Registry-derived app guide, measured browser capabilities and Git/GitHub commit history",
-      "limitations": "Build metadata is a snapshot; GitHub history may be cached or unavailable. No invented hardware or performance guarantees."
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Source-backed personal profile: identity, current work, interests and verified profile links from assets/data/profile.js",
+      "limitations": "Profile copy is maintained in this repository; live counters only appear where a public API actually answers."
     },
     {
       "id": "terminal",
@@ -385,6 +385,78 @@
       "file": "src/modules/web-and-feeds.js",
       "mechanism": "External collaborative canvas viewer",
       "limitations": "No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability."
+    },
+    {
+      "id": "finder",
+      "label": "Finder",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Desktop, portfolio folders and application library; window list, quick actions and file targets",
+      "limitations": "Local workspace inventory only. It does not read the host filesystem."
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Categorised project catalogue with per-project stack, live status and repository links from assets/data/profile.js",
+      "limitations": "Stars, releases and availability are not polled here; open the GitHub app for live repository data."
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "mode": "api",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "GitHub REST: public profile, repositories, languages and recent activity, cached per session",
+      "limitations": "Public unauthenticated API: rate limits and offline states are shown explicitly rather than filled in."
+    },
+    {
+      "id": "pulse",
+      "label": "Developer Pulse",
+      "mode": "api",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Contribution calendar, commit activity and language mix derived from public GitHub data",
+      "limitations": "A 12-month contribution window only; private work is not visible. Rate-limited requests fall back to cached data."
+    },
+    {
+      "id": "journey",
+      "label": "Journey",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Chronological education, work and build history with organisations and periods",
+      "limitations": "Hand-maintained timeline; it is not synchronised with any external r\u00e9sum\u00e9 service."
+    },
+    {
+      "id": "skills",
+      "label": "Skills",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Grouped skill inventory with evidence labels (shipped, working, learning)",
+      "limitations": "Self-assessed levels; no automated proficiency scoring."
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Local artwork, photo and build-capture viewer with keyboard-accessible lightbox",
+      "limitations": "Images ship with the repository; no uploads and no remote gallery."
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "Verified profile links and copy-to-clipboard handles",
+      "limitations": "No mail server: email opens your own mail client. Clipboard can be blocked by the browser."
+    },
+    {
+      "id": "notes",
+      "label": "Notes",
+      "mode": "local",
+      "file": "src/modules/portfolio-apps.js",
+      "mechanism": "IndexedDB/localStorage notes with autosave, export and per-note status",
+      "limitations": "Stored in this browser profile only; clearing site data removes notes."
     }
   ]
 }

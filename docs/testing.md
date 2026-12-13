@@ -69,7 +69,7 @@ labels, not contrast, overlapping shapes or GitHub sanitizer differences.
 
 ## What is still not certified
 
-- Every internal state and workflow across all 48 apps
+- Every internal state and workflow across the registered apps
 - Live APIs, streams, framing policy and authenticated integrations
 - Actual camera/audio/device hardware and permission flows
 - Physical touch devices, Safari/Firefox and screen-reader operation

@@ -89,8 +89,11 @@
       item.style.setProperty('--app-hue', hueFor(id));
       if (item.matches('.dock-item')) {
         item.classList.add('app-icon-tile');
-        const artwork = iconMarkup(id), glyph = item.querySelector('i[data-lucide],svg');
-        if (artwork && glyph) glyph.outerHTML = artwork;
+        // Aether identity set owns the tile artwork; only upgrade legacy glyphs.
+        if (!item.querySelector('.aether-icon')) {
+          const artwork = iconMarkup(id), glyph = item.querySelector('i[data-lucide],svg');
+          if (artwork && glyph) glyph.outerHTML = artwork;
+        }
       }
       item.setAttribute('role', 'button'); item.tabIndex = 0;
       item.setAttribute('aria-label', item.title || id);

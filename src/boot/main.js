@@ -32,7 +32,7 @@ window.onload = () => {
             os.syncVirtualSpaces && os.syncVirtualSpaces();
             os.focusSyncTopbarPill && os.focusSyncTopbarPill();
 
-            const bootSplash = document.getElementById('apple-boot-splash');
+            const bootSplash = document.getElementById('aether-boot') || document.getElementById('apple-boot-splash');
             if (bootSplash) {
                 setTimeout(() => {
                     bootSplash.style.opacity = '0';

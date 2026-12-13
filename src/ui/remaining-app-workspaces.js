@@ -3,7 +3,16 @@
 (() => {
   const profiles = {
     settings: ['system', 'Preferences stay in this browser. Keep backups of important settings.'],
-    about: ['system', 'Project guide, creator profile and source-backed build information.'],
+    about: ['system', 'Personal profile and a direct route into the work.'],
+    finder: ['system', 'Desktop, portfolio folders and the application library.'],
+    projects: ['library', 'Selected work with its real repository; live counters live in the GitHub app.'],
+    github: ['network', 'Public GitHub data with explicit rate-limit and offline states.'],
+    pulse: ['network', 'Contribution activity from public GitHub data, cached between requests.'],
+    journey: ['library', 'Chronological education, work and build history.'],
+    skills: ['library', 'Self-assessed skills with the evidence behind each one.'],
+    gallery: ['library', 'Artwork, photos and build captures shipped with this site.'],
+    contact: ['system', 'Verified profile links. No message is sent from this page.'],
+    notes: ['system', 'Notes stay in this browser profile. Export anything important.'],
     wikiboard: ['canvas', 'Research canvas · Wikipedia requests run only for the cards you add.'],
     media: ['audio', 'Audio playback requires your interaction; availability depends on the source.'],
     stickers: ['library', 'Search external media · Check the source licence before reuse.'],

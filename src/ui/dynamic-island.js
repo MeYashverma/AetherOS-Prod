@@ -32,6 +32,8 @@
     const ai=state.assistant,focus=window.os?.focusState,music=window.AetherMusic?.getActivity?.();
     let label='Ask Aether',trailing='✦',kind='idle';
     if(state.current){label=state.current.title;trailing='●';kind='alert';}
+    // In the menu bar the pill is small: an alert shows its message, not just
+    // the source name, so the bar communicates something on its own.
     else if(ai.loading){label='Loading local model';trailing='↓';kind='loading';}
     else if(ai.busy){label='Aether is working';trailing='···';kind='thinking';}
     else if(/listening|ptt/i.test(ai.voice||'')){label='Listening · microphone active';trailing='◉';kind='listening';}
@@ -49,6 +51,7 @@
     const moods={thinking:'Thinking · connecting the dots',patient:'Patient · downloading local intelligence',listening:'Listening · go ahead',talking:'Talking · here’s what I found',focused:'Focused · one thing at a time',grooving:'Grooving · enjoying your soundtrack',happy:'Happy · done',concerned:'Concerned · something needs attention',curious:'Curious · ready when you are'};
     setText('companion-mood',moods[mood]);
     if(state.expanded&&state.view==='assistant'&&!ai.busy&&!ai.loading){label='Aether';trailing='';}
+    if(root.parentElement?.id==='menubar-island-slot'&&label&&label===label.toUpperCase())label=label.toLowerCase().replace(/(^|\s)\w/g,c=>c.toUpperCase());
     $('island-label').textContent=label;$('island-trailing').textContent=trailing;root.dataset.state=kind;
     toggle.title=state.current?state.current.title+' · '+state.current.message:'Open Aether Assistant and live activity';
   }
@@ -72,8 +75,13 @@
   function dismiss(){const from=state.current&&!state.expanded&&!locked()?beginMorph():null;clearTimeout(alertTimer);state.current=null;$('island-announcer').textContent='';renderEvents();display();if(from)animateShell(from);}
   let morph=null, fade=null, motionID=0;
   const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||window.SystemState?.settings?.motion_intensity==='off';
+  // The island is docked in the menu bar: expanding opens a panel beneath it
+  // rather than reflowing the menu bar row, so the shell morph only runs when
+  // the island floats free (legacy layout / narrow fallback).
+  const docked=()=>{const slot=document.getElementById('menubar-island-slot');return !!(slot&&root.parentElement===slot);};
   function animateShell(from,onFinish){
     const turn=++motionID;
+    if(docked()){panel.style.width='';onFinish?.();return;}
     const target=root.getBoundingClientRect();
     if(reduced()||!root.animate||!from.width||!target.width){onFinish?.();return;}
     // Animate actual shell bounds, not scale the text. Cancel/restart at its

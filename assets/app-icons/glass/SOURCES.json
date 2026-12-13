@@ -204,6 +204,41 @@
     "wikiboard": {
       "file": "organization_24_filled.svg",
       "upstream_sha256": "7c4ff6509353a610227b0a7f601fbaa30e25f8f9402f53612e3d1e30999e2c98"
+    },
+    "projects": {
+      "file": "folder_32_filled.svg",
+      "upstream_sha256": "aaea93ab5350fde6f40dd6ecc2c85364355838e9dba1fe0e07b6119ac6edbc0a",
+      "derived_from": "same archive release; geometry from finder"
+    },
+    "github": {
+      "file": "grid_32_filled.svg",
+      "upstream_sha256": "5a5d0b05a38b53c0bf6d6815497ce412465edaf83eef2e5d0c29bbb004a137ba",
+      "derived_from": "same archive release; geometry from settings"
+    },
+    "pulse": {
+      "file": "pulse_32_filled.svg",
+      "upstream_sha256": "044886688ca02910fd24041c99b2bae0419c929b03a4387307c97ece5d5592ab",
+      "derived_from": "same archive release; geometry from sysmon"
+    },
+    "journey": {
+      "file": "road_32_filled.svg",
+      "upstream_sha256": "de7a10e377120f62cd6ce1aac98d7a67f0a8308c0b9f9d5dd1910b7d4c6f0eda",
+      "derived_from": "same archive release; geometry from wayback"
+    },
+    "skills": {
+      "file": "code_32_filled.svg",
+      "upstream_sha256": "fb8e2c489d7c38dd4c96ae05b435da27f3979b7c7ee0cc66a5d7c091901ddbc4",
+      "derived_from": "same archive release; geometry from terminal"
+    },
+    "gallery": {
+      "file": "image_32_filled.svg",
+      "upstream_sha256": "fcc3786a5c0c3190e38c3d13570962f37c2fb64f14f068ab51b676be24620772",
+      "derived_from": "same archive release; geometry from photopea"
+    },
+    "contact": {
+      "file": "mail_32_filled.svg",
+      "upstream_sha256": "77a2fbd412e81484305779ad8bae1a2e92fbe591318b55873ed4314651752943",
+      "derived_from": "same archive release; geometry from feed"
     }
   }
 }

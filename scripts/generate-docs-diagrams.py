@@ -39,15 +39,15 @@ p.append(text(48,555,'No mandatory backend for the core desktop. Optional adapte
 save('architecture.svg',p)
 
 apps=json.loads((ROOT/'assets/app-audit.json').read_text())['apps'];counts=Counter(a['mode'] for a in apps)
-p=start('48 apps. Different capability boundaries.', 'App modes from assets/app-audit.json. Counts classify dependencies, not quality, uptime or redesign completion.',540)
+p=start(f'{len(apps)} apps. Different capability boundaries.', 'App modes from assets/app-audit.json. Counts classify dependencies, not quality, uptime or redesign completion.',615)
 p.append(text(48,136,'Source: assets/app-audit.json • static capability classification • not a performance chart'))
-labels={'network':('Network','Remote data or connectivity'),'local':('Local','Runs with browser-local capabilities'),'hybrid':('Hybrid','Local work plus external services'),'embed':('Embedded','Third-party interface inside AetherOS')}
-for i,key in enumerate(['network','local','hybrid','embed']):
+labels={'network':('Network','Remote data or connectivity'),'local':('Local','Runs with browser-local capabilities'),'hybrid':('Hybrid','Local work plus external services'),'embed':('Embedded','Third-party interface inside AetherOS'),'api':('API','Reads a public provider API')}
+for i,key in enumerate(['network','local','hybrid','embed','api']):
     y=188+i*75;label,note=labels[key];p.append(text(48,y+19,label,17,'#edf3f8'));p.append(text(48,y+41,note,12))
-    p.append(f'<rect x="405" y="{y}" width="650" height="28" rx="4" fill="#1c2935"/><rect x="405" y="{y}" width="{650*counts[key]/20}" height="28" rx="4" fill="{["#91bdd3","#b9cbd4","#749db5","#527d97"][i]}"/>')
+    p.append(f'<rect x="405" y="{y}" width="650" height="28" rx="4" fill="#1c2935"/><rect x="405" y="{y}" width="{650*counts[key]/max(counts.values())}" height="28" rx="4" fill="{["#91bdd3","#b9cbd4","#749db5","#527d97","#9c8fb8"][i]}"/>')
     p.append(text(1080,y+21,str(counts[key]),20,'#f0f4f8'))
-for tick in [0,5,10,15,20]: p.append(text(405+650*tick/20,503,str(tick),12))
-p.append(text(48,503,'App count →',13));save('app-landscape.svg',p)
+for tick in [0,5,10,15,20]: p.append(text(405+650*tick/max(counts.values()),578,str(tick),12))
+p.append(text(48,578,'App count →',13));save('app-landscape.svg',p)
 
 p=start('Your work has an explicit path out.', 'Local edits go to browser storage where supported. Export creates a file you can keep separately. External providers receive requests when their features are used.',470)
 p.append(text(48,136,'Data lifecycle • browser persistence is convenient; an exported copy is your backup'))

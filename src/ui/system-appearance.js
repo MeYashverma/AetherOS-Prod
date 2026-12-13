@@ -4,7 +4,7 @@
   const reduced=window.matchMedia?.('(prefers-reduced-transparency: reduce)');
   function apply(){
     const prefs=SystemState.settings,root=document.documentElement;
-    const preference=['day','night','auto'].includes(prefs.system_appearance)?prefs.system_appearance:'auto';
+    const preference=['day','night','auto'].includes(prefs.system_appearance)?prefs.system_appearance:'night';
     const mode=preference==='auto'?(device?.matches?'night':'day'):preference;
     const clarity=['clear','balanced','solid'].includes(prefs.glass_clarity)?prefs.glass_clarity:'balanced';
     root.dataset.systemMode=mode;root.dataset.appearancePreference=preference;

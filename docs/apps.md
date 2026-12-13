@@ -9,7 +9,7 @@
 
 [Documentation](README.md) / Catalog
 
-All 48 registered apps, with their source-reviewed capabilities and limits.
+All 57 registered apps, with their source-reviewed capabilities and limits.
 This table summarizes `assets/app-audit.json`; it is not proof of live-provider
 availability or completion of the dedicated from-scratch redesign.
 
@@ -27,7 +27,7 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 | App | Mode | Capability | Important boundary |
 |---|---|---|---|
 | **System Settings** (`settings`) | Local | Local preferences, feature gates, themes and optional wallpaper adapters | Browser-stored client keys and backups are not a secret vault; provider keys belong on a backend. |
-| **About AetherOS** (`about`) | Local | Registry-derived app guide, measured browser capabilities and Git/GitHub commit history | Build metadata is a snapshot; GitHub history may be cached or unavailable. No invented hardware or performance guarantees. |
+| **About Me** (`about`) | Local | Source-backed personal profile: identity, current work, interests and verified profile links from assets/data/profile.js | Profile copy is maintained in this repository; live counters only appear where a public API actually answers. |
 | **Terminal** (`terminal`) | Local | JavaScript command dispatcher operating on the browser VFS | JavaScript command console, not a Unix shell. The ping command is an HTTP timing probe, not ICMP or a reachability guarantee. Cannot execute host commands or inspect OS processes. |
 | **Files** (`filemanager`) | Hybrid | IndexedDB files, uploads, previews and Wikipedia imports | Browser storage may be denied or evicted; saves await transaction results and disclose session-only fallback. Nested file paths and custom empty folders are mounted from stored data. No host filesystem access, trash, undo deletion, or recursive folder deletion. |
 | **WikiBoard** (`wikiboard`) | Hybrid | WikiBoardEngine DOM/SVG research canvas, validated HTTP(S)/YouTube additions and editable v2 JSON board export | Browser storage is not a backup; failed saves are reported. Remote card content may be blocked and imported board content should be trusted. |
@@ -74,6 +74,15 @@ For detailed historic findings, use [app-audit.md](app-audit.md).
 | **Character Dex** (`entityscanner`) | Hybrid | Character API metadata and a local randomized battle mini-game | Battle damage and outcomes are game mechanics, not canon power rankings or live measurements. |
 | **Floor796 Panorama** (`floor796`) | Embed | Floor796 external panorama/mirror viewer | Artwork and updates belong to Floor796; mirrors may lag or block framing. |
 | **Wplace World Canvas** (`wplace`) | Embed | External collaborative canvas viewer | No local implementation of the global canvas or guarantee of write access; provider controls sign-in/availability. |
+| **Finder** (`finder`) | Local | Desktop, portfolio folders and application library; window list, quick actions and file targets | Local workspace inventory only. It does not read the host filesystem. |
+| **Projects** (`projects`) | Local | Categorised project catalogue with per-project stack, live status and repository links from assets/data/profile.js | Stars, releases and availability are not polled here; open the GitHub app for live repository data. |
+| **GitHub** (`github`) | Api | GitHub REST: public profile, repositories, languages and recent activity, cached per session | Public unauthenticated API: rate limits and offline states are shown explicitly rather than filled in. |
+| **Developer Pulse** (`pulse`) | Api | Contribution calendar, commit activity and language mix derived from public GitHub data | A 12-month contribution window only; private work is not visible. Rate-limited requests fall back to cached data. |
+| **Journey** (`journey`) | Local | Chronological education, work and build history with organisations and periods | Hand-maintained timeline; it is not synchronised with any external résumé service. |
+| **Skills** (`skills`) | Local | Grouped skill inventory with evidence labels (shipped, working, learning) | Self-assessed levels; no automated proficiency scoring. |
+| **Gallery** (`gallery`) | Local | Local artwork, photo and build-capture viewer with keyboard-accessible lightbox | Images ship with the repository; no uploads and no remote gallery. |
+| **Contact** (`contact`) | Local | Verified profile links and copy-to-clipboard handles | No mail server: email opens your own mail client. Clipboard can be blocked by the browser. |
+| **Notes** (`notes`) | Local | IndexedDB/localStorage notes with autosave, export and per-note status | Stored in this browser profile only; clearing site data removes notes. |
 
 ## Find the implementation
 

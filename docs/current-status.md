@@ -44,13 +44,13 @@ do not certify every visual detail.
 
 | Fact | Source of truth | Scope |
 |---|---|---|
-| 48 registered apps; 33 enabled by default, 15 opt-in | [Registry](../src/core/system-state.js) | Registration and defaults, not full functionality |
+| 57 registered apps; 42 enabled by default, 15 opt-in | [Registry](../src/core/system-state.js) | Registration and defaults, not full functionality |
 | 11 local / 10 hybrid / 18 network / 9 embedded | [Capability audit](../assets/app-audit.json) | Static classification; a local app may still have optional network features |
 | 3 dedicated rebuilds, 45 remaining | [Redesign tracker](app-redesign-tracker.md) | Anime, Manga and Factbook in the current dedicated pass |
 | Core served as static files | [Entry point](../index.html), [manifest](../manifest.json) | No mandatory backend for the desktop, not all integrations |
 | Five pinned same-origin boot scripts | [UI build](../scripts/build-ui.mjs), [lockfile](../package-lock.json) | GSAP, Draggable, Three.js, GLTFLoader and Lucide |
 | Development server: `0.0.0.0:4174` | [npm scripts](../package.json), [server](../scripts/serve.py) | Adds restricted wallpaper adapters; static hosts do not run Python |
-| Current shell cache identifier: `aetheros-shell-v110` | [Service worker](../sw.js) | Identifier in this branch, not the deployed browser’s active cache |
+| Current shell cache identifier: `aetheros-shell-v111` | [Service worker](../sw.js) | Identifier in this branch, not the deployed browser’s active cache |
 | Custom domain: `yashardcore.devs.surf` | [CNAME](../CNAME) | Configuration preserved; no deployment-parity claim |
 | Regex runs off the UI thread, with a 750 ms caller timeout | [Dev Studio](../src/modules/focus-and-devpad.js), [worker](../src/workers/regex-runner.js) | Scheduler-dependent termination, not a precision deadline |
 | Preferences: Day / Night / Auto and Clear / Balanced / Solid | [Appearance controller](../src/ui/system-appearance.js) | Browser preferences can override transparency |

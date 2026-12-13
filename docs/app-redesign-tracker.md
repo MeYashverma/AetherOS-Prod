@@ -9,7 +9,7 @@
 
 ## Scope and current completion
 
-The request is to rebuild **all 48 registered apps**, preserving useful
+The request is to rebuild the registered apps covered by this campaign (48 at the time of writing; the registry has since grown to 57), preserving useful
 capabilities, data and the restored Liquid Glass identity. Earlier shared
 craft/material passes do **not** count as a from-scratch app redesign.
 

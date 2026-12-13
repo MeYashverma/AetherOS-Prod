@@ -1,0 +1,710 @@
+/* AetherOS — Personal desktop design tokens (loaded last; owns the shell).
+   A calm, neutral, macOS-inspired material system: one matte backdrop per
+   window frame, stable reading planes, one easing curve. The expressive layer
+   is the wallpaper, not neon gradients inside every app. */
+
+html {
+  --aether-hue: 214;
+  --aether-accent: #2f7cf6;
+  --aether-accent-hi: #4f95ff;
+
+  /* Surfaces: night */
+  --aether-canvas: #090a0c;
+  --aether-surface: #111316;
+  --aether-raised: #191c20;
+  --aether-ink: #f2f4f7;
+  --aether-muted: #a7b0bc;
+  --aether-line: rgba(255, 255, 255, 0.09);
+  --aether-focus: #8ac9fa;
+
+  /* Window frame glass. One layer, high blur, low milkiness. */
+  --aether-frame: rgba(22, 24, 28, 0.72);
+  --aether-frame-solid: #17191d;
+  --aether-titlebar: rgba(255, 255, 255, 0.045);
+  --aether-toolbar: rgba(255, 255, 255, 0.03);
+  --aether-well: rgba(255, 255, 255, 0.055);
+  --aether-well-hover: rgba(255, 255, 255, 0.09);
+  --aether-hairline: rgba(255, 255, 255, 0.08);
+  --aether-hairline-strong: rgba(255, 255, 255, 0.16);
+
+  --aether-win-shadow:
+    0 0 0 0.5px rgba(255, 255, 255, 0.16),
+    0 1px 1px rgba(0, 0, 0, 0.18),
+    0 10px 26px rgba(0, 0, 0, 0.34),
+    0 26px 70px rgba(0, 0, 0, 0.42);
+  --aether-win-shadow-focus:
+    0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 14px 34px rgba(0, 0, 0, 0.42),
+    0 34px 90px rgba(0, 0, 0, 0.5);
+
+  --aether-panel: rgba(26, 28, 33, 0.78);
+  --aether-panel-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 22px 60px rgba(0, 0, 0, 0.5);
+  --aether-blur: 30px;
+
+  --aether-menubar: rgba(9, 10, 12, 0.36);
+  --aether-dock: rgba(28, 30, 36, 0.42);
+  --aether-dock-rim: rgba(255, 255, 255, 0.12);
+
+  --aether-r-window: 12px;
+  --aether-r-group: 10px;
+  --aether-r-control: 7px;
+
+  --aether-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --aether-duration: 200ms;
+
+  --aether-font: "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --aether-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-system-mode="day"] {
+  --aether-canvas: #f6f7f9;
+  --aether-surface: #ffffff;
+  --aether-raised: #eef0f3;
+  --aether-ink: #17202b;
+  --aether-muted: #56636f;
+  --aether-line: rgba(18, 30, 45, 0.11);
+  --aether-focus: #1767a6;
+
+  --aether-frame: rgba(250, 251, 252, 0.78);
+  --aether-frame-solid: #f6f7f9;
+  --aether-titlebar: rgba(255, 255, 255, 0.5);
+  --aether-toolbar: rgba(255, 255, 255, 0.42);
+  --aether-well: rgba(18, 30, 45, 0.055);
+  --aether-well-hover: rgba(18, 30, 45, 0.09);
+  --aether-hairline: rgba(18, 30, 45, 0.1);
+  --aether-hairline-strong: rgba(18, 30, 45, 0.18);
+
+  --aether-win-shadow:
+    0 0 0 0.5px rgba(18, 30, 45, 0.14),
+    0 1px 2px rgba(18, 30, 45, 0.06),
+    0 12px 30px rgba(18, 30, 45, 0.14),
+    0 30px 70px rgba(18, 30, 45, 0.14);
+  --aether-win-shadow-focus:
+    0 0 0 0.5px rgba(18, 30, 45, 0.2),
+    0 2px 4px rgba(18, 30, 45, 0.08),
+    0 18px 44px rgba(18, 30, 45, 0.18),
+    0 40px 90px rgba(18, 30, 45, 0.16);
+
+  --aether-panel: rgba(252, 252, 253, 0.82);
+  --aether-panel-shadow: 0 0 0 0.5px rgba(18, 30, 45, 0.14), 0 24px 64px rgba(18, 30, 45, 0.18);
+  --aether-menubar: rgba(250, 251, 252, 0.36);
+  --aether-dock: rgba(248, 249, 251, 0.44);
+  --aether-dock-rim: rgba(255, 255, 255, 0.65);
+}
+
+/* Transparency preference is a hard override: no mobile-style fallback blur. */
+html[data-glass-clarity="solid"] {
+  --aether-frame: var(--aether-frame-solid);
+  --aether-panel: var(--aether-surface);
+  --aether-menubar: var(--aether-surface);
+  --aether-dock: var(--aether-surface);
+  --aether-blur: 0px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html {
+    --aether-frame: var(--aether-frame-solid);
+    --aether-panel: var(--aether-surface);
+    --aether-menubar: var(--aether-surface);
+    --aether-dock: var(--aether-surface);
+    --aether-blur: 0px;
+  }
+}
+
+/* ───────────────────────── Typography ───────────────────────── */
+html body {
+  font-family: var(--aether-font);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.006em;
+}
+html body :is(input, textarea, select, button) { font-family: inherit; }
+
+/* ───────────────────────── Menu bar ───────────────────────── */
+/* One translucent rail. Left: identity + app menus. Right: status, clock. */
+#os-layer > header {
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px 0 8px !important;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  background: var(--aether-menubar) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  border-bottom: 0 !important;
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.16) !important;
+  color: var(--aether-ink);
+  position: relative;
+  z-index: 60 !important;
+  font: 500 12px/1 var(--aether-font);
+}
+html[data-system-mode="day"] #os-layer > header {
+  box-shadow: 0 0.5px 0 rgba(18, 30, 45, 0.12), 0 1px 3px rgba(18, 30, 45, 0.06) !important;
+  background: rgba(250, 251, 252, 0.62) !important;
+}
+
+/* Brand: the Aether mark, not a bitten apple. */
+.menubar-brand {
+  display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 20px; margin-right: 1px;
+  border: 0; border-radius: 5px; background: transparent;
+  color: var(--aether-ink); cursor: pointer; flex: none;
+  transition: background 120ms var(--aether-ease);
+}
+.menubar-brand:hover, .menubar-brand[aria-expanded="true"] { background: var(--aether-well); }
+.menubar-brand svg { width: 13px; height: 13px; }
+
+/* Application menu titles behave like macOS: bold app name + menu words. */
+#os-layer > header .topbar-item,
+.menubar-app,
+.menubar-apps button {
+  height: 20px !important;
+  padding: 0 8px !important;
+  border-radius: 5px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--aether-ink) !important;
+  font: 500 12.2px/1 var(--aether-font) !important;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 110ms var(--aether-ease), color 110ms var(--aether-ease);
+}
+#os-layer > header .topbar-item:hover,
+.menubar-app:hover,
+.menubar-apps button:hover,
+.menubar-apps button[aria-expanded="true"],
+.menubar-app[aria-expanded="true"] { background: var(--aether-well) !important; }
+#os-layer > header #active-app-name { font-weight: 700 !important; padding-left: 3px !important; }
+.menubar-apps { display: flex; align-items: center; gap: 0; margin-left: 2px; min-width: 0; overflow: hidden; }
+.menubar-apps button { font-weight: 500 !important; color: var(--aether-ink) !important; opacity: 0.88; }
+.menubar-apps button:hover { opacity: 1; }
+#os-layer > header .topbar-sep { display: none !important; }
+.menubar-spaces-slot { display: flex; align-items: center; gap: 2px; margin-left: 8px; padding-left: 8px; border-left: 0.5px solid var(--aether-hairline); }
+#os-layer > header #window-count { display: none !important; }
+
+/* The clock is large enough to read at a glance, like a quiet system clock. */
+.menubar-clock {
+  height: 22px; padding: 0 8px;
+  border: 0; border-radius: 5px; background: transparent;
+  color: var(--aether-ink); cursor: pointer;
+  font: 600 12.4px/1 var(--aether-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.menubar-clock:hover { background: var(--aether-well); }
+
+/* Status cluster */
+.menubar-status { display: flex; align-items: center; gap: 1px; height: 100%; flex: none; }
+.menubar-status-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 4px; height: 22px; padding: 0 6px;
+  border: 0; border-radius: 5px; background: transparent;
+  color: var(--aether-ink); opacity: 0.9; cursor: pointer;
+  font: 500 11.4px/1 var(--aether-font);
+  transition: background 110ms var(--aether-ease), opacity 110ms var(--aether-ease);
+}
+.menubar-status-btn:hover { background: var(--aether-well); opacity: 1; }
+.menubar-status-btn svg { width: 14px; height: 14px; stroke-width: 1.9; }
+.menubar-status-btn svg.lucide { color: currentColor; }
+.menubar-status-sep { width: 0.5px; height: 13px; background: var(--aether-hairline-strong); margin: 0 4px; }
+.menubar-perf { font-variant-numeric: tabular-nums; font-weight: 500; opacity: 0.72; }
+.menubar-weather { font-variant-numeric: tabular-nums; font-weight: 600; }
+.menubar-weather #topbar-weather-icon svg { width: 14px; height: 14px; }
+.menubar-weather #topbar-weather-desc { display: none; }
+.menubar-cc-glyph { width: 15px; height: 15px; }
+.menubar-battery { cursor: default; padding: 0 5px; }
+.menubar-battery #top-battery-icon { color: var(--aether-ink); opacity: 0.85; }
+.menubar-battery #top-battery-val { font: 500 11px/1 var(--aether-font); font-variant-numeric: tabular-nums; opacity: 0.7; padding: 0; }
+.menubar-link { font-weight: 600; }
+.menubar-link .link-dot { width: 6px; height: 6px; border-radius: 50%; background: #34c759; }
+#al-topbar-indicator .link-dot { background: #bf5af2; }
+.menubar-bell { position: relative; padding: 0 5px; }
+.menubar-bell .unread-dot {
+  position: absolute; top: 3px; right: 3px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ff453a; box-shadow: 0 0 0 1.5px var(--aether-menubar);
+}
+.menubar-bell .unread-dot.hidden { display: none; }
+#top-wifi #top-wifi-ssid { display: none; }
+
+@media (max-width: 900px) {
+  .menubar-perf span, #top-wifi, .menubar-battery #top-battery-val { display: none; }
+}
+@media (max-width: 640px) {
+  #os-layer > header { height: 26px !important; min-height: 26px !important; padding: 0 6px !important; }
+  .menubar-perf, .menubar-battery, .menubar-weather { display: none; }
+  .menubar-apps { display: none; }
+  .menubar-clock { font-size: 11.5px; padding: 0 4px; }
+  #os-layer > header #active-app-name { font-size: 12px !important; max-width: 30vw; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* The island is re-homed in the menu bar: same DOM contract, no floating pill.
+   dynamic-island.css still owns the expanded panel's internals. */
+.menubar-island-slot {
+  display: flex; align-items: center; justify-content: center;
+  flex: 0 1 auto; min-width: 0; height: 100%;
+  margin: 0 6px;
+}
+/* Centered in the bar on roomy displays, like the live-activity pill it is. */
+@media (min-width: 780px) {
+  #os-layer > header { overflow: visible; }
+  .menubar-island-slot {
+    position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+}
+#os-layer > header #aether-island {
+  position: relative !important;
+  top: auto !important; left: auto !important; right: auto !important;
+  transform: none !important;
+  width: auto !important; min-width: 0; max-width: min(30vw, 260px) !important;
+  border-radius: 999px !important;
+  background: var(--aether-well) !important;
+  border: 0.5px solid var(--aether-hairline) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  font: 500 11.5px/1 var(--aether-font) !important;
+  color: var(--aether-ink) !important;
+  height: 20px;
+  overflow: visible;
+}
+#os-layer > header #aether-island::before,
+#os-layer > header #aether-island::after { display: none !important; }
+#os-layer > header #aether-island > #island-toggle {
+  height: 19px !important; padding: 0 9px !important; gap: 6px !important;
+  border-radius: 999px !important;
+  font: 500 11.5px/1 var(--aether-font) !important;
+  color: var(--aether-ink) !important;
+  width: auto !important;
+}
+#os-layer > header #island-toggle .island-face,
+#os-layer > header #companion-face.island-face { width: 15px !important; height: 14px !important; }
+#os-layer > header #companion-face svg.aether-avatar { width: 15px; height: 15px; }
+#os-layer > header #island-label { font-weight: 600; letter-spacing: -0.01em; }
+#os-layer > header #island-trailing { display: none; }
+#os-layer > header #aether-island:hover { background: var(--aether-well-hover) !important; }
+#os-layer > header #aether-island[data-state="alert"] { border-color: var(--aether-accent) !important; }
+#os-layer > header #aether-island.expanded {
+  position: fixed !important;
+  top: 32px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(400px, calc(100vw - 20px)) !important;
+  max-width: none !important;
+  height: auto;
+  border-radius: 20px !important;
+  background: var(--aether-panel) !important;
+  border: 0.5px solid var(--aether-hairline-strong) !important;
+  box-shadow: var(--aether-panel-shadow) !important;
+  backdrop-filter: blur(38px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(180%) !important;
+  color: var(--aether-ink) !important;
+  overflow: hidden;
+  z-index: 8000;
+  font: 12px/1.5 var(--aether-font) !important;
+}
+#os-layer > header #aether-island.expanded #island-panel { color: var(--aether-ink) !important; }
+#os-layer > header #island-satellites { display: none !important; }
+#os-layer > header #island-alert-peek { display: none; }
+#os-layer > header #island-alert-peek[hidden] { display: none !important; }
+#os-layer > header #aether-island.has-alert:not(.expanded) { width: auto !important; border-color: rgba(255, 159, 10, 0.55) !important; }
+
+@media (max-width: 900px) {
+  #os-layer > header #aether-island { max-width: 132px !important; }
+  #os-layer > header #island-label { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .menubar-island-slot { margin: 0 3px; }
+  #os-layer > header #aether-island { max-width: 108px !important; }
+  #os-layer > header #aether-island.expanded { top: 30px !important; }
+}
+
+/* App menus behave like real menus: anchored under the title, not floating. */
+#app-menu-popover {
+  position: fixed;
+  z-index: 79;
+  min-width: 220px;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--aether-panel);
+  border: 0.5px solid var(--aether-hairline-strong);
+  box-shadow: var(--aether-panel-shadow);
+  backdrop-filter: blur(38px) saturate(180%);
+  -webkit-backdrop-filter: blur(38px) saturate(180%);
+  color: var(--aether-ink);
+  font: 400 13px/1.25 var(--aether-font);
+  opacity: 0;
+  transform: translateY(-3px) scale(0.985);
+  transform-origin: top left;
+  transition: opacity 110ms var(--aether-ease), transform 110ms var(--aether-ease);
+}
+#app-menu-popover.is-open { opacity: 1; transform: none; }
+#app-menu-popover .menu-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 22px; width: 100%;
+  height: 25px; padding: 0 9px;
+  border: 0; border-radius: 5px; background: transparent;
+  color: inherit; font: inherit; text-align: left; cursor: default;
+}
+#app-menu-popover .menu-row:hover:not(:disabled),
+#app-menu-popover .menu-row.is-active { background: var(--aether-accent); color: #fff; }
+#app-menu-popover .menu-row:disabled { opacity: 0.38; }
+#app-menu-popover .menu-row kbd {
+  font: 500 11.5px var(--aether-font); opacity: 0.52;
+  font-family: var(--aether-font); letter-spacing: 0.01em;
+}
+#app-menu-popover .menu-row:hover:not(:disabled) kbd { opacity: 0.85; }
+#app-menu-popover .menu-sep { height: 0.5px; margin: 4px 8px; background: var(--aether-hairline); }
+#app-menu-popover .menu-head {
+  padding: 3px 9px 5px; font-size: 10.5px; font-weight: 600;
+  color: var(--aether-muted);
+}
+
+/* ───────────────────────── Windows ───────────────────────── */
+#window-canvas .os-window,
+#window-canvas .os-window.liquid-app-window {
+  border-radius: var(--aether-r-window) !important;
+  border: 0 !important;
+  box-shadow: var(--aether-win-shadow) !important;
+  background: var(--aether-frame) !important;
+  backdrop-filter: blur(var(--aether-blur)) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(var(--aether-blur)) saturate(150%) !important;
+  overflow: hidden;
+  color: var(--aether-ink);
+}
+#window-canvas .os-window[data-focused="true"],
+#window-canvas .os-window.win-focused {
+  box-shadow: var(--aether-win-shadow-focus) !important;
+}
+#window-canvas .os-window > .window-header {
+  min-height: 38px !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  background: var(--aether-titlebar) !important;
+  border-bottom: 0.5px solid var(--aether-hairline) !important;
+  backdrop-filter: none !important;
+}
+#window-canvas .os-window > .window-header > div > span {
+  font: 600 12.5px/1 var(--aether-font) !important;
+  color: var(--aether-muted) !important;
+  letter-spacing: -0.01em !important;
+  text-shadow: none !important;
+}
+#window-canvas .os-window .win-hdr-action {
+  width: 22px; height: 20px;
+  border-radius: 5px;
+  color: var(--aether-muted) !important;
+  background: transparent;
+  border: 0;
+  transition: background 120ms var(--aether-ease), color 120ms var(--aether-ease);
+}
+#window-canvas .os-window .win-hdr-action:hover { background: var(--aether-well); color: var(--aether-ink) !important; }
+#window-canvas .os-window .win-btn-pin.pinned { color: var(--aether-accent) !important; }
+
+/* Traffic lights: real macOS ordering/colors, revealed glyphs on group hover. */
+#window-canvas .os-window .win-btn-close,
+#window-canvas .os-window .win-btn-min,
+#window-canvas .os-window .win-btn-max {
+  width: 12px !important; height: 12px !important;
+  min-width: 12px; min-height: 12px;
+  border-radius: 50% !important;
+  border: 0.5px solid rgba(0, 0, 0, 0.14) !important;
+  background-clip: padding-box;
+  position: relative;
+  opacity: 1;
+}
+#window-canvas .os-window .win-btn-close { background: #ff5f57 !important; }
+#window-canvas .os-window .win-btn-min   { background: #febc2e !important; }
+#window-canvas .os-window .win-btn-max   { background: #28c840 !important; }
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-close,
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-min,
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-max { filter: brightness(0.94); }
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-close::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: center / 7px 7px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%234d0000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M3 3l4 4M7 3l-4 4'/%3E%3C/svg%3E");
+}
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-min::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: center / 7px 7px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%23593000' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M2.5 5h5'/%3E%3C/svg%3E");
+}
+#window-canvas .os-window > .window-header > div:first-child:hover .win-btn-max::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: center / 7px 7px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='%23023500'%3E%3Cpath d='M2.6 4.4V2.6h1.8zM7.4 4.4V2.6H5.6zM2.6 5.6v1.8h1.8zM7.4 5.6v1.8H5.6z'/%3E%3C/svg%3E");
+}
+#window-canvas .os-window:not([data-focused="true"]) .win-btn-close,
+#window-canvas .os-window:not([data-focused="true"]) .win-btn-min,
+#window-canvas .os-window:not([data-focused="true"]) .win-btn-max { background: var(--aether-well-hover) !important; }
+#window-canvas .os-window:not([data-focused="true"]) > .window-header { background: transparent !important; }
+
+/* Minimize uses a scale/opacity tween owned by the window manager. */
+
+/* ───────────────────────── Dock ───────────────────────── */
+#dock.dock-container {
+  padding: 6px 8px 8px !important;
+  gap: 4px !important;
+  border-radius: 20px !important;
+  background: var(--aether-dock) !important;
+  border: 0.5px solid var(--aether-dock-rim) !important;
+  backdrop-filter: blur(34px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(180%) !important;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 12px 34px rgba(0, 0, 0, 0.36) !important;
+  bottom: 12px !important;
+  align-items: flex-end;
+}
+#dock.dock-container::before,
+#dock.dock-container::after { display: none !important; }
+#dock .dock-separator {
+  width: 1px !important;
+  height: 34px !important;
+  margin: 0 5px 8px !important;
+  background: var(--aether-hairline-strong) !important;
+  border: 0 !important;
+  align-self: center;
+}
+#dock .dock-item {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 3px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 120ms var(--aether-ease), filter 120ms var(--aether-ease);
+  transform-origin: bottom center;
+}
+#dock .dock-item::before { display: none !important; }
+#dock .dock-item:hover {
+  transform: scale(1.06) translateY(-3px);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#dock .dock-item img.native-app-art,
+#dock .dock-item svg.native-app-art { width: 100% !important; height: 100% !important; display: block; }
+#dock .dock-item .aether-app-icon { width: 100%; height: 100%; }
+#dock .dock-item.active::after,
+#dock .dock-item .pin-dot,
+#dock .dock-item.dock-pinned .pin-dot {
+  position: absolute;
+  bottom: -4px; left: 50%;
+  width: 4px; height: 4px;
+  margin: 0; transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--aether-ink);
+  box-shadow: none;
+  opacity: 0.55;
+  animation: none;
+}
+#dock .dock-item.active::after { opacity: 0.95; }
+#dock .dock-minimized-thumb { width: 64px; height: 48px; border-radius: 8px; }
+#dock .dock-minimized-thumb .thumb-shell { border-radius: 8px; }
+
+/* Dock tooltip: machined small caps, no glow. */
+#dock-tooltip.dock-tooltip {
+  position: fixed; z-index: 9000;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px; border-radius: 7px;
+  background: var(--aether-panel);
+  border: 0.5px solid var(--aether-hairline-strong);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: var(--aether-ink);
+  font: 500 11.5px/1.25 var(--aether-font);
+  letter-spacing: -0.005em; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 120ms var(--aether-ease), transform 120ms var(--aether-ease);
+}
+#dock-tooltip.dock-tooltip.visible { opacity: 1; transform: translateX(-50%); }
+
+/* Minimized window thumbnails: paper-like, no fake content. */
+#dock .dock-minimized-thumb {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 2px !important; margin-bottom: 1px;
+}
+#dock .dock-minimized-thumb .thumb-shell {
+  width: 100%; height: 100%;
+  border-radius: 7px; overflow: hidden;
+  background: var(--aether-raised);
+  border: 0.5px solid var(--aether-hairline-strong);
+  display: flex; flex-direction: column;
+}
+#dock .dock-minimized-thumb .thumb-header { display: flex; gap: 3px; padding: 4px 5px; }
+#dock .dock-minimized-thumb .thumb-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--aether-hairline-strong); }
+#dock .dock-minimized-thumb .thumb-title { display: none; }
+#dock .dock-minimized-thumb .thumb-content { flex: 1; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.04)); }
+#dock .dock-minimized-thumb .thumb-placeholder { font-size: 7px; color: var(--aether-muted); padding: 0 5px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ───────────────────────── Launchpad / app launcher ───────────────────────── */
+#finder-overlay {
+  border-radius: 18px !important;
+  background: var(--aether-panel) !important;
+  border: 0.5px solid var(--aether-hairline-strong) !important;
+  box-shadow: var(--aether-panel-shadow) !important;
+  backdrop-filter: blur(42px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(180%) !important;
+}
+
+/* ───────────────────────── Popovers ───────────────────────── */
+#aether-menu-dropdown,
+#control-center-panel,
+#notification-center,
+#calendar-popover,
+#desktop-context-menu,
+#dock-context-menu,
+#dock-preview {
+  border-radius: 14px !important;
+  background: var(--aether-panel) !important;
+  border: 0.5px solid var(--aether-hairline-strong) !important;
+  box-shadow: var(--aether-panel-shadow) !important;
+  backdrop-filter: blur(38px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(180%) !important;
+  color: var(--aether-ink) !important;
+}
+#notification-center {
+  border-radius: 0 0 16px 16px !important;
+  border-top: 0 !important;
+}
+#dock-context-menu .dock-ctx-item,
+#desktop-context-menu .dock-ctx-item {
+  border-radius: 6px !important;
+  padding: 5px 9px !important;
+  font-size: 12.5px !important;
+  gap: 8px;
+}
+#dock-context-menu .dock-ctx-item:hover,
+#desktop-context-menu .dock-ctx-item:hover { background: var(--aether-accent) !important; color: #fff !important; }
+#dock-context-menu .dock-ctx-item:hover svg,
+#desktop-context-menu .dock-ctx-item:hover svg { color: #fff !important; }
+#dock-context-menu .dock-ctx-sep,
+#desktop-context-menu .dock-ctx-sep { background: var(--aether-hairline) !important; margin: 4px 0 !important; }
+
+/* ───────────────────────── Command palette ───────────────────────── */
+#cmd-palette { background: rgba(0, 0, 0, 0.18) !important; backdrop-filter: none !important; }
+#cmd-palette > div {
+  background: var(--aether-panel) !important;
+  border: 0.5px solid var(--aether-hairline-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(42px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(42px) saturate(180%) !important;
+}
+#cmd-palette > div > div:first-child { border-bottom-color: var(--aether-hairline) !important; }
+#cmd-palette .cmd-item { border-radius: 8px !important; }
+#cmd-palette .cmd-item.active,
+#cmd-palette .cmd-item:hover { background: var(--aether-accent) !important; color: #fff !important; }
+
+/* ───────────────────────── Boot & wallpaper ───────────────────────── */
+#lg-wallpaper { transition: opacity 600ms var(--aether-ease); }
+/* Boot: black field, the Aether mark, one hairline progress rule.
+   No brand pastiche: this is the OS introducing itself. */
+#aether-boot {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 30px;
+  background: #050507;
+  transition: opacity 460ms var(--aether-ease);
+}
+#aether-boot .aether-boot-mark { width: 46px; height: 46px; overflow: visible; }
+#aether-boot .boot-outer { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 2.4; stroke-linejoin: round; }
+#aether-boot .boot-inner { fill: rgba(255, 255, 255, 0.9); }
+#aether-boot .aether-boot-bar { width: 132px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+#aether-boot .aether-boot-bar span {
+  display: block; height: 100%; width: 0; border-radius: 2px;
+  background: rgba(255, 255, 255, 0.82);
+  animation: aether-boot 1.05s var(--aether-ease) forwards;
+}
+@keyframes aether-boot { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { #aether-boot .aether-boot-bar span { animation: none; width: 100%; } }
+
+/* ───────────────────────── Shared app chrome ───────────────────────── */
+.os-window .studio-app-heading { border-bottom-color: var(--aether-hairline); }
+.os-window .os-btn,
+.os-window .os-seg-btn {
+  border-radius: var(--aether-r-control) !important;
+  border-color: var(--aether-hairline) !important;
+  transition: background 140ms var(--aether-ease), border-color 140ms var(--aether-ease), color 140ms var(--aether-ease);
+}
+.os-window .os-btn:hover { background: var(--aether-well); }
+.os-window .os-seg-btn.active {
+  background: var(--aether-raised) !important;
+  color: var(--aether-ink) !important;
+  border-color: var(--aether-hairline-strong) !important;
+}
+.os-window :is(.os-input, input[type="text"], input[type="search"], input[type="url"], input[type="number"], select, textarea) {
+  border-radius: var(--aether-r-control);
+  background: var(--aether-well);
+  border: 0.5px solid var(--aether-hairline);
+  color: var(--aether-ink);
+  transition: border-color 140ms var(--aether-ease), background 140ms var(--aether-ease);
+}
+.os-window :is(.os-input, input, select, textarea):focus {
+  outline: none;
+  border-color: var(--aether-accent);
+  box-shadow: 0 0 0 3px rgba(47, 124, 246, 0.22);
+}
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--aether-focus) !important;
+  outline-offset: 2px !important;
+}
+html[data-system-mode="day"] :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline-color: #1767a6 !important; }
+
+/* Scrollbars follow the surface, not the wallpaper. */
+* { scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
+html[data-system-mode="day"] * { scrollbar-color: rgba(18, 30, 45, 0.2) transparent; }
+
+/* ───────────────────────── Mobile shell ───────────────────────── */
+@media (max-width: 899px) {
+  #os-layer > header { height: 32px !important; padding: 0 6px !important; }
+  #window-canvas .os-window,
+  #window-canvas .os-window.liquid-app-window { border-radius: 10px !important; }
+  #window-canvas .os-window > .window-header { min-height: 42px !important; height: 42px !important; }
+  #window-canvas .os-window .win-btn-close,
+  #window-canvas .os-window .win-btn-min,
+  #window-canvas .os-window .win-btn-max { width: 15px !important; height: 15px !important; }
+  #dock.dock-container {
+    left: 0 !important; right: 0; transform: none !important;
+    margin: 0 auto; bottom: max(8px, env(safe-area-inset-bottom));
+    border-radius: 18px !important;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  #dock.dock-container::-webkit-scrollbar { display: none; }
+  #dock .dock-item { width: 44px !important; height: 44px !important; flex: 0 0 auto; }
+  #dock .dock-separator { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dock .dock-item { transition: none; }
+}
+
+/* Forced colors: glass must not hide structure. */
+@media (forced-colors: active) {
+  #window-canvas .os-window,
+  #window-canvas .os-window > .window-header,
+  #window-canvas .os-window > .aether-window-body,
+  #dock.dock-container,
+  #finder-overlay,
+  #aether-menu-dropdown,
+  #control-center-panel,
+  #notification-center {
+    background: Canvas !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: CanvasText !important;
+    box-shadow: none !important;
+    color: CanvasText !important;
+  }
+  #dock .dock-item.active::after { background: Highlight !important; }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #window-canvas .os-window { background: var(--aether-frame-solid) !important; }
+  #dock.dock-container, #finder-overlay, #control-center-panel, #notification-center, #aether-menu-dropdown { background: var(--aether-surface) !important; }
+}

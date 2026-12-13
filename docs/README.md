@@ -22,7 +22,7 @@ Set preferences, draft a document, plan a board and start a focused session.
 
 ### <img src="../assets/app-icons/finder.svg" width="30" height="30" alt=""> Find the right app
 
-See all 48 apps, what they do and where browser or provider limits apply.
+See all 57 apps, what they do and where browser or provider limits apply.
 [App reference](apps.md) · [Current rebuild tracker](app-redesign-tracker.md)
 
 ### <img src="../assets/app-icons/codeplay.svg" width="30" height="30" alt=""> Understand the system
@@ -52,7 +52,7 @@ number or describing a feature as verified.
 | Desktop | [Icons, dock & wallpaper](desktop-design.md) | Source decisions, provider boundaries and historical validation |
 | Companion | [Island & controls](dynamic-island.md) | Interaction history, voice/model limits and media behavior |
 | Music | [Playback & Verci](music-and-verci.md) · [Discovery](music-discovery.md) | Real clock ownership, lyric timing and controls-safe Fit/Fill |
-| Apps | [Source audit](app-audit.md) | Synchronized capabilities and implementation links for all 48 apps |
+| Apps | [Source audit](app-audit.md) | Synchronized capabilities and implementation links for all 57 apps |
 | Visual assets | [Image library](images/README.md) | Original captures, editorial compositions and regeneration |
 
 ## Research & implementation history

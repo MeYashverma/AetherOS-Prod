@@ -32,6 +32,12 @@ const AETHER_MODULE_PACKS = window.AETHER_MODULE_PACKS = [
         description: 'Seasonal anime browser, MangaDex reader, Character & Pokédex encyclopedia, Floor796, and Wplace.'
     },
     {
+        id: 'portfolio',
+        label: 'Portfolio & Identity',
+        icon: 'user-round',
+        description: 'About me, projects, GitHub, developer pulse, journey, skills, gallery and contact.'
+    },
+    {
         id: 'devtools',
         label: 'Shaders, Code & Open-Source',
         icon: 'wrench',
@@ -41,8 +47,19 @@ const AETHER_MODULE_PACKS = window.AETHER_MODULE_PACKS = [
 
 const AETHER_MODULE_REGISTRY = window.AETHER_MODULE_REGISTRY = {
     // Core Workspace & Creative Studios (Enabled by default)
+    // Personal portfolio apps — first-class, not demo scaffolding.
+    about:          { id: 'about',          label: 'About Me',                pack: 'portfolio',     icon: 'user-round',  required: false, defaultEnabled: true,  desc: 'Yash Verma — roles, background, interests and the way I work' },
+    projects:       { id: 'projects',       label: 'Projects',                pack: 'portfolio',     icon: 'folder-kanban', required: false, defaultEnabled: true, desc: 'Selected work across Discord widgets, Android, cloud automation and browser experiments' },
+    github:         { id: 'github',         label: 'GitHub',                  pack: 'portfolio',     icon: 'github',      required: false, defaultEnabled: true,  desc: 'Live public repositories, languages and activity from the GitHub API' },
+    pulse:          { id: 'pulse',          label: 'Developer Pulse',         pack: 'portfolio',     icon: 'activity',    required: false, defaultEnabled: true,  desc: 'Repository activity, languages and recent work, measured from GitHub' },
+    journey:        { id: 'journey',        label: 'Journey',                 pack: 'portfolio',     icon: 'milestone',   required: false, defaultEnabled: true,  desc: 'Education, professional experience and the zero-cost systems lab' },
+    skills:         { id: 'skills',         label: 'Skills',                  pack: 'portfolio',     icon: 'braces',      required: false, defaultEnabled: true,  desc: 'Languages, cloud infrastructure, APIs and design tools actually in use' },
+    gallery:        { id: 'gallery',        label: 'Gallery',                 pack: 'portfolio',     icon: 'images',      required: false, defaultEnabled: true,  desc: 'Digital artwork, photos and real captures from shipped widgets' },
+    contact:        { id: 'contact',        label: 'Contact',                 pack: 'portfolio',     icon: 'mail',        required: false, defaultEnabled: true,  desc: 'Verified profile links across GitHub, Discord, Spotify and more' },
+    notes:          { id: 'notes',          label: 'Notes',                   pack: 'portfolio',     icon: 'notebook-pen', required: false, defaultEnabled: true, desc: 'Local notes and field notes from building these systems' },
+    // Finder is the desktop itself: it is not launched like a utility module.
+    finder:         { id: 'finder',         label: 'Finder',                  pack: 'core',          icon: 'finder',      required: true,  defaultEnabled: true,  desc: 'Desktop, portfolio folders and application library' },
     settings:       { id: 'settings',       label: 'System Settings',         pack: 'core',          icon: 'sliders',     required: true,  defaultEnabled: true,  desc: 'Themes, wallpapers, app modules, audio, and workspace backups' },
-    about:          { id: 'about',          label: 'About AetherOS',          pack: 'core',          icon: 'info',        required: true,  defaultEnabled: true,  desc: 'System specifications, architecture diagram, and keyboard shortcuts' },
     terminal:       { id: 'terminal',       label: 'Terminal',                pack: 'core',          icon: 'terminal',    required: false, defaultEnabled: true,  desc: 'Interactive Unix-style shell with file commands, process tools, and HTTP client' },
     filemanager:    { id: 'filemanager',    label: 'Files',                   pack: 'core',          icon: 'folder-tree', required: false, defaultEnabled: true,  desc: 'Local IndexedDB file manager with quick editor, uploads, and Wikipedia import' },
     wikiboard:      { id: 'wikiboard',      label: 'WikiBoard',               pack: 'core',          icon: 'network',     required: false, defaultEnabled: true,  desc: 'Infinite spatial research board with linked Wikipedia cards' },
@@ -112,7 +129,17 @@ function buildDefaultEnabledModules() {
 const SystemState = window.SystemState = {
     defaultEnabledModules: buildDefaultEnabledModules,
     windows: {
-        settings:       { id: 'settings',       title: 'System Settings',         icon: 'sliders',     width: 840,  height: 580, x: 90,  y: 50,  isOpen: true,  isMinimized: false, zIndex: 1,  content: 'settings' },
+        settings:       { id: 'settings',       title: 'System Settings',         icon: 'sliders',     width: 840,  height: 580, x: 90,  y: 50,  isOpen: false, isMinimized: false, zIndex: 1,  content: 'settings' },
+        finder:         { id: 'finder',         title: 'Finder',                  icon: 'finder',      width: 980,  height: 620, x: 110, y: 56,  isOpen: false, isMinimized: false, zIndex: 2,  content: 'finder' },
+        about:          { id: 'about',          title: 'About Me',                icon: 'user-round',  width: 940,  height: 640, x: 120, y: 55,  isOpen: true,  isMinimized: false, zIndex: 69, content: 'about' },
+        projects:       { id: 'projects',       title: 'Projects',                icon: 'folder-kanban', width: 1020, height: 660, x: 96,  y: 48,  isOpen: false, isMinimized: false, zIndex: 70, content: 'projects' },
+        github:         { id: 'github',         title: 'GitHub',                  icon: 'github',      width: 1040, height: 680, x: 84,  y: 44,  isOpen: false, isMinimized: false, zIndex: 71, content: 'github' },
+        pulse:          { id: 'pulse',          title: 'Developer Pulse',         icon: 'activity',    width: 960,  height: 660, x: 108, y: 50,  isOpen: false, isMinimized: false, zIndex: 72, content: 'pulse' },
+        journey:        { id: 'journey',        title: 'Journey',                 icon: 'milestone',   width: 880,  height: 620, x: 128, y: 56,  isOpen: false, isMinimized: false, zIndex: 73, content: 'journey' },
+        skills:         { id: 'skills',         title: 'Skills',                  icon: 'braces',      width: 900,  height: 620, x: 118, y: 54,  isOpen: false, isMinimized: false, zIndex: 74, content: 'skills' },
+        gallery:        { id: 'gallery',        title: 'Gallery',                 icon: 'images',      width: 1060, height: 700, x: 78,  y: 40,  isOpen: false, isMinimized: false, zIndex: 75, content: 'gallery' },
+        contact:        { id: 'contact',        title: 'Contact',                 icon: 'mail',        width: 760,  height: 640, x: 160, y: 50,  isOpen: false, isMinimized: false, zIndex: 76, content: 'contact' },
+        notes:          { id: 'notes',          title: 'Notes',                   icon: 'notebook-pen', width: 900, height: 620, x: 116, y: 52,  isOpen: false, isMinimized: false, zIndex: 77, content: 'notes' },
         terminal:       { id: 'terminal',       title: 'Terminal',                icon: 'terminal',    width: 860,  height: 540, x: 140, y: 75,  isOpen: false, isMinimized: false, zIndex: 2,  content: 'terminal' },
         media:          { id: 'media',          title: 'Music & Podcasts',        icon: 'radio',       width: 1040, height: 660, x: 160, y: 70,  isOpen: false, isMinimized: false, zIndex: 3,  content: 'media' },
         stickers:       { id: 'stickers',       title: 'Stickers & Profiles',     icon: 'smile',       width: 820,  height: 570, x: 185, y: 86,  isOpen: false, isMinimized: false, zIndex: 67, content: 'stickers' },
@@ -137,7 +164,6 @@ const SystemState = window.SystemState = {
         iss:            { id: 'iss',            title: 'ISS 3D Tracker',          icon: 'satellite',   width: 980,  height: 660, x: 140, y: 70,  isOpen: false, isMinimized: false, zIndex: 24, content: 'iss' },
         anime:          { id: 'anime',          title: 'Anime',                   icon: 'sparkles',    width: 920,  height: 620, x: 95,  y: 45,  isOpen: false, isMinimized: false, zIndex: 26, content: 'anime' },
         manga:          { id: 'manga',          title: 'Manga Reader',            icon: 'book-open',   width: 940,  height: 620, x: 105, y: 50,  isOpen: false, isMinimized: false, zIndex: 27, content: 'manga' },
-        about:          { id: 'about',          title: 'About AetherOS',          icon: 'info',        width: 940,  height: 640, x: 120, y: 55,  isOpen: false, isMinimized: false, zIndex: 35, content: 'about' },
         aetherbridge:   { id: 'aetherbridge',   title: 'Device Sync',             icon: 'share-2',     width: 1040, height: 660, x: 80,  y: 40,  isOpen: false, isMinimized: false, zIndex: 36, content: 'aetherbridge' },
         aetherlink:     { id: 'aetherlink',     title: 'AetherLink P2P',          icon: 'link-2',      width: 1020, height: 660, x: 90,  y: 45,  isOpen: false, isMinimized: false, zIndex: 37, content: 'aetherlink' },
         focus:          { id: 'focus',          title: 'Focus & Soundscapes',     icon: 'timer',       width: 780,  height: 540, x: 130, y: 65,  isOpen: false, isMinimized: false, zIndex: 38, content: 'focus' },
@@ -188,7 +214,9 @@ const SystemState = window.SystemState = {
         lock_idle_minutes: 0,
         lock_when_hidden: false,
         icon_appearance: 'dark',
-        system_appearance: 'auto',
+        // AetherOS opens in its native night material: a matte black desktop
+        // where the wallpaper does the talking. Day mode is a deliberate choice.
+        system_appearance: 'night',
         glass_clarity: 'balanced',
         media_tuner_station: 'lastfm',
         media_tuner_volume: 0.7,

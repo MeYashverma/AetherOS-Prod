@@ -21,6 +21,11 @@ window.NotificationCenter = {
     _updateDot() {
         const dot = document.getElementById('notif-unread-dot');
         if (dot) dot.classList.toggle('hidden', this._unread <= 0);
+        const btn = document.getElementById('topbar-notif-btn');
+        if (btn) {
+            btn.setAttribute('aria-expanded', String(Boolean(document.getElementById('notification-center')?.style.display === 'block')));
+            btn.setAttribute('aria-label', this._unread > 0 ? `Notification Center, ${this._unread} unread` : 'Notification Center');
+        }
     },
     render() {
         const list = document.getElementById('notif-center-list');

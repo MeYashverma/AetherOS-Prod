@@ -11,16 +11,16 @@ const context={window:{}};
 vm.createContext(context);
 vm.runInContext(read('src/core/system-state.js').split('function buildDefaultEnabledModules')[0],context);
 const registry=Object.values(context.window.AETHER_MODULE_REGISTRY),audit=json('assets/app-audit.json').apps;
-check('48 registry entries match 48 unique audit IDs',()=>{
- assert.equal(registry.length,48);assert.equal(new Set(audit.map(a=>a.id)).size,48);
+check('57 registry entries match 57 unique audit IDs',()=>{
+ assert.equal(registry.length,57);assert.equal(new Set(audit.map(a=>a.id)).size,57);
  assert.deepEqual(registry.map(a=>a.id).sort(),audit.map(a=>a.id).sort());
 });
 check('all audit source paths exist and labels match the registry',()=>{
  for(const a of audit){assert.ok(existsSync(a.file),a.file);assert.equal(a.label,registry.find(r=>r.id===a.id).label);}
 });
-check('33 default-enabled apps; 15 opt-in apps',()=>assert.equal(registry.filter(a=>a.required||a.defaultEnabled).length,33));
-check('app modes: local 11, hybrid 10, network 18, embed 9',()=>{
- for(const [mode,n] of Object.entries({local:11,hybrid:10,network:18,embed:9}))assert.equal(audit.filter(a=>a.mode===mode).length,n);
+check('42 default-enabled apps; 15 opt-in apps',()=>assert.equal(registry.filter(a=>a.required||a.defaultEnabled).length,42));
+check('app modes: local 18, hybrid 10, network 18, embed 9, api 2',()=>{
+ for(const [mode,n] of Object.entries({local:18,hybrid:10,network:18,embed:9,api:2}))assert.equal(audit.filter(a=>a.mode===mode).length,n);
 });
 check('app reference includes exact audit capability and limitation text',()=>{
  const page=read('docs/apps.md');const detailed=read('docs/app-audit.md');
@@ -48,9 +48,11 @@ check('five pinned local boot scripts exist and are precached',()=>{
  assert.equal(paths.length,5);for(const p of paths){assert.ok(existsSync(p));assert.ok(sw.includes(p));}
  assert.doesNotMatch(html,/<script[^>]+src="https:\/\//);
 });
-check('catalog CSS follows design system; glass is not the final stylesheet',()=>{
+check('catalog CSS follows design system; the Aether shell sheet is final',()=>{
  const paths=[...read('index.html').matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)/g)].map(m=>m[1].split('?')[0]);
- assert.equal(paths.at(-1),'styles/catalog-studios.css');
+ assert.equal(paths.at(-1),'styles/aether-shell.css');
+ assert.ok(paths.includes('styles/catalog-studios.css'));
+ assert.ok(paths.length>=3 && paths.slice(-3).includes('styles/aether-icons.css') && paths.slice(-3).includes('styles/portfolio.css'));
  const cache=read('sw.js').match(/const CACHE_NAME = '([^']+)'/)[1];assert.ok(read('docs/current-status.md').includes('`'+cache+'`')); assert.ok(paths.indexOf('styles/design-system.css')>paths.indexOf('styles/system-glass.css'));
 });
 check('regex tester has a 750ms worker timeout and no main-thread fallback',()=>{

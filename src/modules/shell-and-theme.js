@@ -617,7 +617,9 @@ window.extendOS({
                 try {
                     const raw = localStorage.getItem('AetherOS_PinnedDock');
                     if (raw === null) {
-                        return ['filemanager', 'worldmuseums', 'spacexhub', 'stellarium', 'shadertoy', 'earthpulse', 'ossradar', 'wayback', 'photopea', 'winamp'];
+                        // Portfolio-first by default; users can pin anything from the
+                        // App Library, and their own pins are preserved as stored.
+                        return ['browser', 'terminal', 'media', 'notes', 'weather'];
                     }
                     const reg = window.AETHER_MODULE_REGISTRY || {};
                     return (JSON.parse(raw) || []).filter((id) => Boolean(reg[id]));
@@ -722,7 +724,16 @@ window.extendOS({
     finderOpen: false,
 
     finderModules: [
-                { id: 'about',          label: 'About AetherOS',          icon: 'info',         category: 'System' },
+                { id: 'finder',         label: 'Finder',                  icon: 'finder',       category: 'Portfolio' },
+                { id: 'about',          label: 'About Me',                icon: 'user-round',   category: 'Portfolio' },
+                { id: 'projects',       label: 'Projects',                icon: 'folder-kanban', category: 'Portfolio' },
+                { id: 'github',         label: 'GitHub',                  icon: 'github',       category: 'Portfolio' },
+                { id: 'pulse',          label: 'Developer Pulse',         icon: 'activity',     category: 'Portfolio' },
+                { id: 'journey',        label: 'Journey',                 icon: 'milestone',    category: 'Portfolio' },
+                { id: 'skills',         label: 'Skills',                  icon: 'braces',       category: 'Portfolio' },
+                { id: 'gallery',        label: 'Gallery',                 icon: 'images',       category: 'Portfolio' },
+                { id: 'contact',        label: 'Contact',                 icon: 'mail',         category: 'Portfolio' },
+                { id: 'notes',          label: 'Notes',                   icon: 'notebook-pen', category: 'Portfolio' },
                 { id: 'settings',       label: 'System Settings',         icon: 'sliders',      category: 'System' },
                 { id: 'terminal',       label: 'Terminal',                icon: 'terminal',     category: 'System' },
                 { id: 'sysmon',         label: 'Activity & Speed',        icon: 'cpu',          category: 'System' },
@@ -874,7 +885,7 @@ window.extendOS({
                         const isPinned = pinned.includes(mod.id);
                         html += `<div class="finder-app-item hover-target ${isRunning ? 'finder-running' : ''}" role="group" title="${mod.label}" oncontextmenu="event.preventDefault();os.togglePinDock('${mod.id}')">
                             <button class="finder-pin-btn ${isPinned ? 'pinned' : ''} hover-target" onclick="event.stopPropagation();os.togglePinDock('${mod.id}')" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${mod.label} ${isPinned ? 'from' : 'to'} Dock" title="${isPinned ? 'Unpin from Dock' : 'Pin to Dock'}"><i data-lucide="${isPinned ? 'pin-off' : 'pin'}" class="w-3 h-3"></i></button>
-                            <button type="button" class="finder-launch" onclick="os.launchFromFinder('${mod.id}')" aria-label="Open ${mod.label}"><span class="finder-app-icon app-icon-tile" style="${window.AetherDesign?.iconStyle(mod.id) || ''}">${window.AetherDesign?.iconMarkup(mod.id) || `<i data-lucide="${mod.icon}" class="w-5 h-5 text-gray-300"></i>`}</span>
+                            <button type="button" class="finder-launch" onclick="os.launchFromFinder('${mod.id}')" aria-label="Open ${mod.label}"><span class="finder-app-icon app-icon-tile">${window.AetherIcons?.markup(mod.id) || window.AetherDesign?.iconMarkup(mod.id) || `<i data-lucide="${mod.icon}" class="w-5 h-5 text-gray-300"></i>`}</span>
                             <span class="finder-app-label">${mod.label}</span></button>
                         </div>`;
                     });

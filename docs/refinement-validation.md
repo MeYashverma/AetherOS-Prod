@@ -27,7 +27,7 @@ Chromium 158 via Playwright in this Linux sandbox. External requests blocked for
 deterministic local checks; WebGL explicitly unavailable in the final 48-app pass.
 This tests graceful degradation, not successful external feeds or GPU rendering.
 
-- All 48 registered windows opened; optional modules enabled only in the test browser.
+- All 48 originally registered windows opened; optional modules enabled only in the test browser.
 - Each was closed through `winManager.closeWindow` before continuing.
 - No uncaught JavaScript errors in the final pass; no outer body horizontal overflow
   at the sampled desktop size. Inner scrollers and every descendant were not audited.

@@ -50,15 +50,19 @@
     <link rel="stylesheet" href="styles/music-glass.css?v=music-glass-1">
     <link rel="stylesheet" href="styles/design-system.css?v=refinement-1">
     <link rel="stylesheet" href="styles/catalog-studios.css?v=redesign-1">
+    <link rel="stylesheet" href="styles/aether-icons.css?v=shell-1">
+    <link rel="stylesheet" href="styles/portfolio.css?v=shell-1">
+    <link rel="stylesheet" href="styles/aether-shell.css?v=shell-1">
 </head>
 <body class="bg-[#0a0e1a]">
 
-<!-- AetherOS Boot Screen (auto-fades in 0.72s or click to skip) -->
-<div id="apple-boot-splash" onclick="this.remove()" aria-hidden="true">
-    <svg class="w-16 h-16 text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.35)]" viewBox="0 0 64 64" fill="currentColor">
-        <path d="M32 6 58 54H46L32 27 18 54H6L32 6Zm-8 38h16v10H24Z"/>
+<!-- AetherOS boot: the mark resolves, then the desktop appears. -->
+<div id="aether-boot" aria-hidden="true">
+    <svg class="aether-boot-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path class="boot-outer" d="M32 7 58 55H46.5L32 27.5 17.5 55H6L32 7Z"/>
+        <path class="boot-inner" d="M24 39h16v9H24z"/>
     </svg>
-    <div class="apple-boot-bar-track"><div class="apple-boot-bar-fill"></div></div>
+    <div class="aether-boot-bar"><span></span></div>
 </div>
 
 <!-- Apple LG Wallpaper — vivid gradient the glass surfaces refract -->
@@ -72,128 +76,6 @@
     <div class="scanlines"></div>
 
 
-    <!-- Dynamic Island–inspired live activity, connected to real local events. -->
-    <div id="island-satellites" aria-label="Live activity shortcuts"><button type="button" id="island-actions-satellite" aria-label="Open quick actions" title="Quick actions · Alt+."><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg></button></div>
-    <section id="aether-island" aria-label="Aether companion and live activity" data-state="idle">
-      <button type="button" id="island-toggle" aria-expanded="false" aria-controls="island-panel"><span id="companion-face" class="island-face" aria-hidden="true">
-          <svg class="aether-avatar" viewBox="0 0 80 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="avatar-shell" x1="17" y1="5" x2="64" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#F1FCFF"/><stop offset=".4" stop-color="#BCD4DE"/><stop offset="1" stop-color="#6D93A7"/></linearGradient>
-              <linearGradient id="avatar-visor" x1="30" y1="17" x2="50" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#213E50"/><stop offset="1" stop-color="#091925"/></linearGradient>
-              <linearGradient id="avatar-eye" x1="0" y1="26" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#E4FFFA"/><stop offset="1" stop-color="#6BD9CD"/></linearGradient>
-            </defs>
-            <ellipse class="avatar-shadow" cx="40" cy="71" rx="22" ry="3" fill="#020D18" opacity=".22"/>
-            <g class="avatar-head">
-              <path class="avatar-shell" d="M40 6C17 6 7 17 7 36c0 21 11 31 33 31s33-10 33-31C73 17 63 6 40 6Z" fill="url(#avatar-shell)" stroke="#E5FAFF" stroke-opacity=".65"/>
-              <path d="M17 21C21 13 29 11 40 11c12 0 20 3 25 11" stroke="white" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
-              <path class="avatar-visor" d="M40 18c-17 0-26 5-26 18 0 15 8 22 26 22s26-7 26-22c0-13-9-18-26-18Z" fill="url(#avatar-visor)" stroke="#4A7183" stroke-width="1.2"/>
-              <path d="M21 27c7-6 27-8 38-1" stroke="#D4FFFF" stroke-opacity=".1" stroke-width="2" stroke-linecap="round"/>
-              <g class="avatar-gaze">
-                <g class="avatar-eye avatar-eye-left"><ellipse cx="29" cy="36" rx="6" ry="8" fill="url(#avatar-eye)"/><ellipse class="avatar-pupil" cx="30" cy="37" rx="2.4" ry="3.8" fill="#15454F"/><circle cx="27.5" cy="32.5" r="1.7" fill="white" opacity=".95"/></g>
-                <g class="avatar-eye avatar-eye-right"><ellipse cx="51" cy="36" rx="6" ry="8" fill="url(#avatar-eye)"/><ellipse class="avatar-pupil" cx="50" cy="37" rx="2.4" ry="3.8" fill="#15454F"/><circle cx="49.5" cy="32.5" r="1.7" fill="white" opacity=".95"/></g>
-                <path class="avatar-brow avatar-brow-left" d="m23 24 10-1" stroke="#9ED7DC" stroke-width="1.6" stroke-linecap="round"/>
-                <path class="avatar-brow avatar-brow-right" d="m47 23 10 1" stroke="#9ED7DC" stroke-width="1.6" stroke-linecap="round"/>
-                <path class="avatar-smile" d="M35 48q5 5 10 0" stroke="#A6E9DB" stroke-width="2" stroke-linecap="round"/>
-                <ellipse class="avatar-speaking-mouth" cx="40" cy="49" rx="4" ry="4" fill="#B9F9E9"/>
-              </g>
-              <path d="M31 63h18" stroke="#E1F7FF" stroke-opacity=".45" stroke-linecap="round"/>
-              <circle class="avatar-status-light" cx="40" cy="62" r="1.3" fill="#68BCA8"/>
-            </g>
-          </svg><span class="companion-emote"></span></span><span id="island-label">Ask Aether</span><span id="island-trailing" aria-hidden="true">✦</span></button>
-      <div id="island-announcer" class="island-sr" role="status" aria-live="polite" aria-atomic="true"></div>
-      <button type="button" id="island-alert-peek" hidden aria-label="Read latest live alert"><span id="island-alert-message"></span><span aria-hidden="true">↗</span></button>
-      <div id="island-panel" hidden>
-        <nav class="island-tabs" aria-label="Island views"><button type="button" data-island-tab="assistant" aria-pressed="true">Assistant</button><button type="button" data-island-tab="activity" aria-pressed="false">Live activity <span id="island-event-count">0</span></button><button type="button" id="island-model-toggle" aria-expanded="false" aria-controls="aether-chat-status-wrap">Model</button><button type="button" data-island-tab="actions" id="island-actions-tab" aria-pressed="false" title="Quick actions" aria-label="Quick actions"><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg></button><button type="button" id="island-close" aria-label="Collapse island"><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></nav>
-        <div id="island-actions-view" hidden>
-          <section class="island-focus-deck" aria-label="Focus session controls">
-            <div class="island-focus-dial" id="island-focus-dial"><span aria-hidden="true">◷</span><strong id="island-deck-time">25:00</strong><small id="island-deck-state">Ready to focus</small></div>
-            <div class="island-focus-options"><span class="island-section-label">MAKE SOME SPACE</span><button type="button" id="island-start-focus">Start 25 min <span>↗</span></button><button type="button" id="island-start-break">Take 5 min <span>↗</span></button><button type="button" id="island-open-focus">Open Focus Studio</button></div>
-          </section>
-          <section id="island-audio-deck" hidden class="island-audio-deck"><div class="island-audio-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><span class="island-section-label">AUDIO TRANSPORT</span><strong id="island-deck-track">Audio</strong></div><button type="button" id="island-audio-toggle">Pause</button><label>Volume <input id="island-volume" type="range" min="0" max="1" step="0.01" aria-label="Audio volume"></label></section>
-          <div class="island-launch-grid" aria-label="Quick actions"><button type="button" data-island-launch="filemanager"><span aria-hidden="true">↗</span>Files<small>Your archive</small></button><button type="button" data-island-launch="taskmanager"><span aria-hidden="true">▦</span>Windows<small>Manage workspace</small></button><button type="button" id="island-open-launcher"><span aria-hidden="true">⌕</span>Find an app<small>Module launcher</small></button><button type="button" id="island-new-chat"><span aria-hidden="true">↺</span>New chat<small>Clear conversation</small></button></div>
-          <section class="island-agents"><span class="island-section-label">WORKSPACE AGENTS · REVIEW BEFORE RUNNING</span><button type="button" data-island-agent="write">Writing desk <small>Notes + Focus · 2 steps</small></button><button type="button" data-island-agent="research">Research desk <small>Browser + WikiBoard + Notes · 3 steps</small></button><p id="island-agent-status" role="status">Bounded local workflows. No background browsing or file edits.</p></section><p class="island-shortcut-hint">Alt+A · assistant <span>Alt+. · actions</span></p>
-        </div>
-        <div id="island-assistant-view"><div class="companion-portrait"><span id="companion-face-slot"></span><div><strong>Aether<span class="companion-presence"> ON DEVICE</span></strong><p id="companion-mood" role="status">Curious · ready when you are</p></div><button type="button" id="companion-voice-toggle" aria-pressed="false" title="Enable spoken replies">Voice off</button></div>
-          <div class="companion-voice-tools"><button type="button" id="companion-replay">Read reply</button><button type="button" id="companion-stop">Stop</button><label>Voice <select id="companion-voice-select" aria-label="Companion speaking voice"><option value="">System default</option></select></label></div>
-          <div id="companion-speech-caption" hidden aria-label="Current spoken words"><span class="companion-speech-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="companion-spoken-words"></p></div>
-          <p id="companion-voice-status" class="companion-caption" role="status">Spoken replies are off. Turn on Voice to hear Aether.</p>
-          <section id="companion-soundstage" hidden aria-label="Music and lyrics"><div class="soundstage-glow" aria-hidden="true"></div><div class="soundstage-heading"><img id="companion-track-art" hidden alt="" referrerpolicy="no-referrer"><span class="soundstage-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><small id="companion-music-kind">NOW PLAYING</small><strong id="companion-track"></strong></div><button type="button" id="companion-music-toggle" hidden aria-label="Pause music">Ⅱ</button><button type="button" id="companion-open-media" title="Open music player" aria-label="Open music player">↗</button></div><progress id="companion-music-progress" hidden aria-label="Song playback position"></progress><p id="companion-lyric" aria-live="off"></p><p id="companion-lyric-next" aria-hidden="true"></p><footer><span id="companion-lyrics-source"></span><span><button type="button" id="companion-lyric-prev" aria-label="Previous lyric">‹</button><button type="button" id="companion-lyric-forward" aria-label="Next lyric">›</button></span></footer></section>
-          <p id="companion-reaction" class="companion-reaction" role="status" hidden></p>
-                <!-- Aether Companion Chat Block — sits directly above CMD Palette -->
-                <div class="aether-chat-shell rounded-xl mt-auto overflow-hidden compact-ui" id="companion-chat-block">
-                    <div class="px-4 py-2.5 border-b border-white/5 flex items-center justify-between bg-black/20">
-                        <span class="text-[11px] font-mono text-os-accent uppercase tracking-widest flex items-center gap-2">
-                            <div class="aether-chat-avatar flex items-center justify-center mr-2 relative w-9 h-9 rounded-full bg-black/55 border border-white/15 overflow-hidden shrink-0 shadow-[0_0_10px_rgba(107,181,255,0.28)]" id="aether-chat-avatar">
-                                <div class="flex gap-1.5 items-center justify-center">
-                                    <div class="aether-eye rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.6)]" id="aether-eye-left" style="width: 6px; height: 6px; transition: transform 0.06s ease-out;"></div>
-                                    <div class="aether-eye rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.6)]" id="aether-eye-right" style="width: 6px; height: 6px; transition: transform 0.06s ease-out;"></div>
-                                </div>
-                                <img id="aether-avatar-gif" class="absolute inset-0 w-full h-full object-cover rounded-full hidden" src="" alt="Emotion">
-                                <canvas id="aether-emo-face" class="absolute inset-0 w-full h-full rounded-full hidden" width="72" height="72"></canvas>
-                            </div>
-                            Aether Chat
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <div class="aether-voice-bars" id="aether-voice-bars" title="Voice activity"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                            <button id="aether-chat-details-toggle" onclick="os.aiAssistant&&os.aiAssistant.toggleCompactUI()" class="aether-chat-icon-btn hover-target cursor-none" title="Toggle compact layout"><i data-lucide="panel-top" class="w-4 h-4"></i></button>
-                            <button onclick="os.companionChatClear()" class="text-[9px] text-gray-500 hover:text-red-300 hover-target cursor-none uppercase font-mono">Clear</button>
-                        </div>
-                    </div>
-                    <div id="aether-chat-status-wrap" class="px-3.5 py-2.5 border-b border-white/5 bg-black/25 space-y-2">
-                        <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
-                            <span class="aether-chat-pill"><i data-lucide="cpu" class="w-3.5 h-3.5"></i><span id="aether-ai-local-badge">LAZY LOCAL AI</span></span>
-                            <span class="aether-chat-pill"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i><span id="aether-ai-cache-badge">FIRST DOWNLOAD</span></span>
-                            <span class="aether-chat-pill"><i data-lucide="database" class="w-3.5 h-3.5"></i><span id="aether-ai-memory-badge">MEM 0</span></span>
-                            <span class="aether-chat-pill"><i data-lucide="history" class="w-3.5 h-3.5"></i><span id="aether-ai-context-badge">CTX ~0</span></span>
-                        </div>
-                        <div id="aether-ai-meta-grid" class="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
-                            <div class="aether-chat-stat"><span>MODEL</span><span id="aether-ai-model-label">Lazy / not loaded</span></div>
-                            <div class="aether-chat-stat"><span>TPS</span><span id="aether-ai-speed-label">-- tok/s</span></div>
-                            <div class="aether-chat-stat"><span>SIZE</span><span id="aether-ai-size-label">--</span></div>
-                            <div class="aether-chat-stat"><span>MEM</span><span id="aether-ai-vram-label">--</span></div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <select id="aether-ai-model-select" class="flex-1 bg-black/55 border border-white/10 rounded-lg px-3 py-1.5 text-[10px] font-mono text-white outline-none hover-target cursor-none">
-                                <option value="auto">Auto · Best local fit</option>
-                                <option value="llama32_1b">Llama 3.2 1B Instruct</option>
-                                <option value="phi3_mini">Phi-3 Mini</option>
-                                <option value="gemma_2b">Gemma 2B</option>
-                                <option value="qwen_1_5b">Qwen 2.5 / 2 1.5B</option>
-                            </select>
-                            <span class="aether-chat-inline-status" id="aether-ai-voice-status"><i data-lucide="mic" class="w-3.5 h-3.5"></i><span id="aether-ai-voice-status-label">VOICE OFF</span></span>
-                        </div>
-                        <p class="island-model-note">Optional on-device AI. Loading may download a large model; everyday commands need no download.</p><button type="button" id="island-load-model" onclick="os.aiAssistant?.loadModel()">Load local model</button><div class="aether-chat-progress"><div id="aether-ai-progress-bar"></div></div>
-                        <div class="flex items-center justify-between gap-2 text-[9px] font-mono text-gray-500 min-w-0">
-                            <div id="aether-ai-status-text" class="truncate flex-1 min-w-0">Commands are ready. Load a model only when you need free-form AI.</div>
-                            <div class="aether-mic-meter" id="aether-ai-mic-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-                        </div>
-                    </div>
-                    <div id="companion-chat-log" class="aether-chat-log overflow-y-auto no-scrollbar p-3 space-y-2 text-[12px] font-mono">
-                        <div class="text-gray-500 leading-relaxed"><span class="text-os-accent font-bold">AETHER:</span> What would you like to do? Try “open weather” or “help”.</div>
-                    </div>
-                    <div id="aether-chat-chip-row" class="px-3 py-1.5 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar bg-black/20 text-[10px] font-mono">
-                        <button onclick="os.companionChatQuick('open music')" class="aether-chat-chip hover-target">music</button>
-                        <button onclick="os.companionChatQuick('open radio')" class="aether-chat-chip hover-target">radio</button>
-                        <button onclick="os.companionChatQuick('open sysmon')" class="aether-chat-chip hover-target">sysmon</button>
-                        <button onclick="os.companionChatQuick('open terminal')" class="aether-chat-chip hover-target">terminal</button>
-                        <button onclick="os.companionChatQuick('open wiki board')" class="aether-chat-chip hover-target">wiki</button>
-                        <button onclick="os.companionChatQuick('open weather')" class="aether-chat-chip hover-target">weather</button>
-                        <button onclick="os.companionChatQuick('open spacex')" class="aether-chat-chip hover-target">launches</button>
-                        <button onclick="os.companionChatQuick('status')" class="aether-chat-chip hover-target">status</button>
-                        <button onclick="os.companionChatQuick('open museums')" class="aether-chat-chip hover-target">museums</button>
-                        <button onclick="os.companionChatQuick('open shader studio')" class="aether-chat-chip hover-target">shaders</button>
-                    </div>
-                    <div class="p-2.5 border-t border-white/5 bg-black/35 flex gap-2 items-center">
-                        <button id="aether-chat-ptt" class="aether-chat-icon-btn hover-target cursor-none" title="Push to talk" onmousedown="os.aiAssistant&&os.aiAssistant.startPushToTalk(event)" onmouseup="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)" onmouseleave="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)" ontouchstart="os.aiAssistant&&os.aiAssistant.startPushToTalk(event)" ontouchend="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)"><i data-lucide="mic" class="w-4 h-4"></i></button>
-                        <button id="aether-chat-voice-toggle" onclick="os.aiAssistant&&os.aiAssistant.toggleContinuousListening()" class="aether-chat-icon-btn hover-target cursor-none" title="Continuous listening"><i data-lucide="radio" class="w-4 h-4"></i></button>
-                        <input id="companion-chat-input" class="flex-1 bg-black/55 border border-white/10 rounded-lg px-3 py-2 text-[12px] text-white outline-none focus:border-white/25 cursor-text" placeholder="ask Aether or type a command..." onkeydown="if(event.key==='Enter') os.companionChatSend()">
-                        <button onclick="os.companionChatSend()" class="px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white hover-target cursor-none transition"><i data-lucide="send" class="w-4 h-4"></i></button>
-                    </div>
-                </div>
-</div>
-        <div id="island-activity-view" hidden><div id="island-ongoing"><div id="island-focus-activity" hidden><span id="island-focus-time"></span><button type="button" id="island-focus-pause">Pause</button><button type="button" onclick="os.openWindow('focus');AetherIsland.close()">Open Focus ↗</button></div><div id="island-audio-activity" hidden><span id="island-audio-title"></span><button type="button" id="island-audio-pause">Pause audio</button></div></div><div class="island-activity-heading"><span>This tab’s events · not stored</span><button type="button" id="island-clear">Clear</button></div><ol id="island-events"><li class="island-empty">No events yet. Network changes, Focus notifications and app alerts will appear here.</li></ol><button type="button" id="island-dismiss">Dismiss current alert</button></div>
-      </div>
-    </section>
 
     <!-- Dock Tooltip -->
     <div id="dock-tooltip" class="dock-tooltip"></div>
@@ -204,13 +86,13 @@
     <div id="os-layer" class="w-full h-full flex flex-col">
         
         <!-- Top System Bar -->
-        <header class="w-full z-50 flex items-center justify-between px-2 select-none" style="height:36px" role="banner">
+        <header class="menubar w-full z-50 flex items-center justify-between px-2 select-none" role="banner">
             <div class="flex items-center h-full gap-0.5 min-w-0">
-                <button type="button" class="topbar-item" onclick="os.toggleAetherMenu(event)" aria-label="Apple System Menu" title="Apple Menu">
-                    <svg class="w-3.5 h-3.5 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 6 58 54H46L32 27 18 54H6L32 6Zm-8 38h16v10H24Z"/></svg>
+                <button type="button" class="menubar-brand" onclick="os.closeAppMenus&&os.closeAppMenus();os.toggleAetherMenu(event)" aria-label="AetherOS menu" title="AetherOS menu" aria-haspopup="menu" aria-expanded="false">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7 58 55H46.5L32 27.5 17.5 55H6L32 7Z" fill="currentColor"/></svg>
                 </button>
-                <button type="button" class="topbar-item font-semibold text-white text-[12px] truncate max-w-[140px] sm:max-w-none" id="active-app-name" style="letter-spacing:-0.02em" onclick="os.toggleFinder()" title="Open Module Launcher">AetherOS</button>
-                <div class="topbar-sep hidden sm:block"></div>
+                <button type="button" class="topbar-item menubar-app is-active" id="active-app-name" onclick="os.openAppMenu && os.openAppMenu(event)" title="Application menu" aria-haspopup="menu" aria-expanded="false">AetherOS</button>
+                <nav id="app-menu-strip" class="menubar-apps" role="menubar" aria-label="Application menus"></nav>
                 <div class="hidden md:flex items-center gap-0.5 px-1 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07]" role="group" aria-label="Virtual Spaces">
                     <button type="button" data-space-btn="1" onclick="os.switchSpace(1)" class="space-pill-btn active hover-target cursor-none" title="Space 01 (Ctrl+1)">1</button>
                     <button type="button" data-space-btn="2" onclick="os.switchSpace(2)" class="space-pill-btn hover-target cursor-none" title="Space 02 (Ctrl+2)">2</button>
@@ -224,58 +106,169 @@
                 </button>
             </div>
 
-            <div class="flex items-center h-full gap-0.5" id="topbar-status-items">
-                <button type="button" id="top-performance" class="topbar-item" onclick="os.openWindow('sysmon')" aria-label="Open measured browser performance" title="Browser page measurements · click for diagnostics"><span aria-hidden="true">◴</span><span id="top-performance-summary">Measuring…</span></button>
-                <!-- Weather mini -->
-                <button type="button" class="topbar-item gap-1 hover-target cursor-none" id="top-weather-wrap" title="Weather Station" aria-label="Open Weather Station" onclick="os.openWindow('weather')">
-                    <span class="inline-flex items-center justify-center text-sky-300" id="topbar-weather-icon"><i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i></span>
-                    <span class="text-[11px]" style="font-weight:500;color:rgba(255,255,255,0.82)" id="topbar-weather-temp">--°C</span>
-                    <span class="text-[10px] hidden md:inline" style="color:rgba(255,255,255,0.38)" id="topbar-weather-desc">--</span>
+            <!-- Status cluster: system indicators, then the clock. -->
+            <div class="menubar-status" id="topbar-status-items">
+                <button type="button" id="top-performance" class="menubar-status-btn menubar-perf" onclick="os.openWindow('sysmon')" aria-label="Open measured browser diagnostics" title="Browser page measurements · diagnostics">
+                    <i data-lucide="activity" aria-hidden="true"></i><span id="top-performance-summary">Measuring…</span>
                 </button>
-                <div class="topbar-sep hidden sm:block"></div>
-                <!-- WiFi -->
-                <button type="button" onclick="os.openWindow('sysmon')" aria-label="Open network diagnostics" class="topbar-item gap-1.5 hidden sm:flex" id="top-wifi" title="Network Status">
-                    <i data-lucide="wifi" class="w-3.5 h-3.5 text-emerald-400" id="top-wifi-icon"></i>
-                    <span class="text-[10px] hidden md:inline" style="color:rgba(52,211,153,0.8)" id="top-wifi-ssid">WiFi</span>
+                <button type="button" class="menubar-status-btn menubar-weather" id="top-weather-wrap" title="Weather" aria-label="Open Weather" onclick="os.openWindow('weather')">
+                    <span id="topbar-weather-icon"><i data-lucide="cloud" aria-hidden="true"></i></span>
+                    <span id="topbar-weather-temp">--°</span>
                 </button>
-                <!-- Battery -->
-                <div class="topbar-item gap-1.5 hidden sm:flex" id="top-battery" title="Battery">
-                    <i data-lucide="battery" class="w-3.5 h-3.5" style="color:rgba(255,255,255,0.45)" id="top-battery-icon"></i>
-                    <span class="text-[10px] hidden sm:inline" style="color:rgba(255,255,255,0.45)" id="top-battery-val">--%</span>
+                <div class="menubar-status-sep" aria-hidden="true"></div>
+                <button type="button" onclick="os.toggleControlCenter(event)" class="menubar-status-btn menubar-cc" id="menubar-control-center" aria-label="Control Center" title="Control Center" aria-haspopup="true" aria-expanded="false">
+                    <svg class="menubar-cc-glyph" viewBox="0 0 20 20" aria-hidden="true">
+                        <rect x="1" y="1" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="1" y="11" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                        <circle cx="13.5" cy="5" r="2" fill="currentColor"/>
+                        <circle cx="6.5" cy="15" r="2" fill="currentColor"/>
+                    </svg>
+                </button>
+                <button type="button" onclick="os.openWindow('sysmon')" aria-label="Network status" class="menubar-status-btn" id="top-wifi" title="Network Status">
+                    <i data-lucide="wifi" id="top-wifi-icon" aria-hidden="true"></i>
+                    <span id="top-wifi-ssid">WiFi</span>
+                </button>
+                <div class="menubar-status-btn menubar-battery" id="top-battery" title="Battery">
+                    <i data-lucide="battery" id="top-battery-icon" aria-hidden="true"></i>
+                    <span id="top-battery-val">--%</span>
                 </div>
-                <!-- NoSleep -->
-                <button type="button" class="topbar-item gap-1 hover-target cursor-none hidden sm:flex" id="topbar-awake-widget" style="display:none" title="Screen Awake" aria-label="Toggle Screen Awake" onclick="os.toggleWakeLock()">
-                    <i data-lucide="sun" class="w-3 h-3" style="color:rgba(255,255,255,0.28)" id="top-awake-icon"></i>
-                    <span class="text-[9px] hidden md:inline" style="color:rgba(255,255,255,0.25);font-family:'JetBrains Mono',monospace;letter-spacing:0.05em" id="top-awake-status">SLEEP</span>
+                <button type="button" class="menubar-status-btn menubar-awake" id="topbar-awake-widget" style="display:none" title="Screen awake" aria-label="Toggle screen awake" onclick="os.toggleWakeLock()">
+                    <i data-lucide="sun" id="top-awake-icon" aria-hidden="true"></i>
                 </button>
-                <div class="topbar-sep hidden md:block" id="topbar-p2p-sep" style="display:none"></div>
-                <!-- Aether Bridge Indicator -->
-                <div id="ab-topbar-indicator" onclick="os.openWindow('aetherbridge')" class="hover-target hidden md:inline-flex" style="display:none" title="Aether Bridge">
-                    <div class="w-1.5 h-1.5 rounded-full bg-emerald-400" style="animation:indicatorPulse 2s infinite"></div>
-                    <span id="ab-topbar-label">BRIDGE</span>
+                <div class="menubar-status-sep" id="topbar-p2p-sep" style="display:none" aria-hidden="true"></div>
+                <button type="button" id="ab-topbar-indicator" onclick="os.openWindow('aetherbridge')" class="menubar-status-btn menubar-link" style="display:none" title="Aether Bridge — device sync"><span class="link-dot" aria-hidden="true"></span><span id="ab-topbar-label">Bridge</span></button>
+                <button type="button" id="al-topbar-indicator" onclick="os.openWindow('aetherlink')" class="menubar-status-btn menubar-link" style="display:none" title="AetherLink — peer to peer"><span class="link-dot" aria-hidden="true"></span><span id="al-topbar-label">Linked</span></button>
+                <button type="button" class="menubar-status-btn menubar-bell" id="topbar-notif-btn" onclick="os.toggleNotificationCenter(event)" aria-label="Notification Center" title="Notification Center" aria-haspopup="true" aria-expanded="false">
+                    <i data-lucide="bell" aria-hidden="true"></i>
+                    <span id="notif-unread-dot" class="unread-dot"></span>
+                </button>
+                <button type="button" class="menubar-clock" id="sys-clock" onclick="os.toggleCalendarPopover && os.toggleCalendarPopover()" title="Calendar and world clocks" aria-label="Open calendar and world clocks">00:00</button>
+                <!-- Companion island: live activity docked in the menu bar. -->
+                <div id="menubar-island-slot" class="menubar-island-slot">
+                <div id="island-satellites" aria-label="Live activity shortcuts"><button type="button" id="island-actions-satellite" aria-label="Open quick actions" title="Quick actions · Alt+."><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg></button></div>
+                <section id="aether-island" aria-label="Aether companion and live activity" data-state="idle">
+                <button type="button" id="island-toggle" aria-expanded="false" aria-controls="island-panel"><span id="companion-face" class="island-face" aria-hidden="true">
+                <svg class="aether-avatar" viewBox="0 0 80 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                <linearGradient id="avatar-shell" x1="17" y1="5" x2="64" y2="70" gradientUnits="userSpaceOnUse"><stop stop-color="#F1FCFF"/><stop offset=".4" stop-color="#BCD4DE"/><stop offset="1" stop-color="#6D93A7"/></linearGradient>
+                <linearGradient id="avatar-visor" x1="30" y1="17" x2="50" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#213E50"/><stop offset="1" stop-color="#091925"/></linearGradient>
+                <linearGradient id="avatar-eye" x1="0" y1="26" x2="0" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#E4FFFA"/><stop offset="1" stop-color="#6BD9CD"/></linearGradient>
+                </defs>
+                <ellipse class="avatar-shadow" cx="40" cy="71" rx="22" ry="3" fill="#020D18" opacity=".22"/>
+                <g class="avatar-head">
+                <path class="avatar-shell" d="M40 6C17 6 7 17 7 36c0 21 11 31 33 31s33-10 33-31C73 17 63 6 40 6Z" fill="url(#avatar-shell)" stroke="#E5FAFF" stroke-opacity=".65"/>
+                <path d="M17 21C21 13 29 11 40 11c12 0 20 3 25 11" stroke="white" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/>
+                <path class="avatar-visor" d="M40 18c-17 0-26 5-26 18 0 15 8 22 26 22s26-7 26-22c0-13-9-18-26-18Z" fill="url(#avatar-visor)" stroke="#4A7183" stroke-width="1.2"/>
+                <path d="M21 27c7-6 27-8 38-1" stroke="#D4FFFF" stroke-opacity=".1" stroke-width="2" stroke-linecap="round"/>
+                <g class="avatar-gaze">
+                <g class="avatar-eye avatar-eye-left"><ellipse cx="29" cy="36" rx="6" ry="8" fill="url(#avatar-eye)"/><ellipse class="avatar-pupil" cx="30" cy="37" rx="2.4" ry="3.8" fill="#15454F"/><circle cx="27.5" cy="32.5" r="1.7" fill="white" opacity=".95"/></g>
+                <g class="avatar-eye avatar-eye-right"><ellipse cx="51" cy="36" rx="6" ry="8" fill="url(#avatar-eye)"/><ellipse class="avatar-pupil" cx="50" cy="37" rx="2.4" ry="3.8" fill="#15454F"/><circle cx="49.5" cy="32.5" r="1.7" fill="white" opacity=".95"/></g>
+                <path class="avatar-brow avatar-brow-left" d="m23 24 10-1" stroke="#9ED7DC" stroke-width="1.6" stroke-linecap="round"/>
+                <path class="avatar-brow avatar-brow-right" d="m47 23 10 1" stroke="#9ED7DC" stroke-width="1.6" stroke-linecap="round"/>
+                <path class="avatar-smile" d="M35 48q5 5 10 0" stroke="#A6E9DB" stroke-width="2" stroke-linecap="round"/>
+                <ellipse class="avatar-speaking-mouth" cx="40" cy="49" rx="4" ry="4" fill="#B9F9E9"/>
+                </g>
+                <path d="M31 63h18" stroke="#E1F7FF" stroke-opacity=".45" stroke-linecap="round"/>
+                <circle class="avatar-status-light" cx="40" cy="62" r="1.3" fill="#68BCA8"/>
+                </g>
+                </svg><span class="companion-emote"></span></span><span id="island-label">Ask Aether</span><span id="island-trailing" aria-hidden="true">✦</span></button>
+                <div id="island-announcer" class="island-sr" role="status" aria-live="polite" aria-atomic="true"></div>
+                <button type="button" id="island-alert-peek" hidden aria-label="Read latest live alert"><span id="island-alert-message"></span><span aria-hidden="true">↗</span></button>
+                <div id="island-panel" hidden>
+                <nav class="island-tabs" aria-label="Island views"><button type="button" data-island-tab="assistant" aria-pressed="true">Assistant</button><button type="button" data-island-tab="activity" aria-pressed="false">Live activity <span id="island-event-count">0</span></button><button type="button" id="island-model-toggle" aria-expanded="false" aria-controls="aether-chat-status-wrap">Model</button><button type="button" data-island-tab="actions" id="island-actions-tab" aria-pressed="false" title="Quick actions" aria-label="Quick actions"><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg></button><button type="button" id="island-close" aria-label="Collapse island"><svg class="island-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></nav>
+                <div id="island-actions-view" hidden>
+                <section class="island-focus-deck" aria-label="Focus session controls">
+                <div class="island-focus-dial" id="island-focus-dial"><span aria-hidden="true">◷</span><strong id="island-deck-time">25:00</strong><small id="island-deck-state">Ready to focus</small></div>
+                <div class="island-focus-options"><span class="island-section-label">MAKE SOME SPACE</span><button type="button" id="island-start-focus">Start 25 min <span>↗</span></button><button type="button" id="island-start-break">Take 5 min <span>↗</span></button><button type="button" id="island-open-focus">Open Focus Studio</button></div>
+                </section>
+                <section id="island-audio-deck" hidden class="island-audio-deck"><div class="island-audio-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><span class="island-section-label">AUDIO TRANSPORT</span><strong id="island-deck-track">Audio</strong></div><button type="button" id="island-audio-toggle">Pause</button><label>Volume <input id="island-volume" type="range" min="0" max="1" step="0.01" aria-label="Audio volume"></label></section>
+                <div class="island-launch-grid" aria-label="Quick actions"><button type="button" data-island-launch="filemanager"><span aria-hidden="true">↗</span>Files<small>Your archive</small></button><button type="button" data-island-launch="taskmanager"><span aria-hidden="true">▦</span>Windows<small>Manage workspace</small></button><button type="button" id="island-open-launcher"><span aria-hidden="true">⌕</span>Find an app<small>Module launcher</small></button><button type="button" id="island-new-chat"><span aria-hidden="true">↺</span>New chat<small>Clear conversation</small></button></div>
+                <section class="island-agents"><span class="island-section-label">WORKSPACE AGENTS · REVIEW BEFORE RUNNING</span><button type="button" data-island-agent="write">Writing desk <small>Notes + Focus · 2 steps</small></button><button type="button" data-island-agent="research">Research desk <small>Browser + WikiBoard + Notes · 3 steps</small></button><p id="island-agent-status" role="status">Bounded local workflows. No background browsing or file edits.</p></section><p class="island-shortcut-hint">Alt+A · assistant <span>Alt+. · actions</span></p>
                 </div>
-                <!-- Aether Link Indicator -->
-                <div id="al-topbar-indicator" onclick="os.openWindow('aetherlink')" class="hover-target hidden md:inline-flex" style="display:none" title="Aether Link">
-                    <div class="w-1.5 h-1.5 rounded-full bg-violet-400" style="animation:indicatorPulse 2s infinite"></div>
-                    <span id="al-topbar-label">LINKED</span>
+                <div id="island-assistant-view"><div class="companion-portrait"><span id="companion-face-slot"></span><div><strong>Aether<span class="companion-presence"> ON DEVICE</span></strong><p id="companion-mood" role="status">Curious · ready when you are</p></div><button type="button" id="companion-voice-toggle" aria-pressed="false" title="Enable spoken replies">Voice off</button></div>
+                <div class="companion-voice-tools"><button type="button" id="companion-replay">Read reply</button><button type="button" id="companion-stop">Stop</button><label>Voice <select id="companion-voice-select" aria-label="Companion speaking voice"><option value="">System default</option></select></label></div>
+                <div id="companion-speech-caption" hidden aria-label="Current spoken words"><span class="companion-speech-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="companion-spoken-words"></p></div>
+                <p id="companion-voice-status" class="companion-caption" role="status">Spoken replies are off. Turn on Voice to hear Aether.</p>
+                <section id="companion-soundstage" hidden aria-label="Music and lyrics"><div class="soundstage-glow" aria-hidden="true"></div><div class="soundstage-heading"><img id="companion-track-art" hidden alt="" referrerpolicy="no-referrer"><span class="soundstage-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><small id="companion-music-kind">NOW PLAYING</small><strong id="companion-track"></strong></div><button type="button" id="companion-music-toggle" hidden aria-label="Pause music">Ⅱ</button><button type="button" id="companion-open-media" title="Open music player" aria-label="Open music player">↗</button></div><progress id="companion-music-progress" hidden aria-label="Song playback position"></progress><p id="companion-lyric" aria-live="off"></p><p id="companion-lyric-next" aria-hidden="true"></p><footer><span id="companion-lyrics-source"></span><span><button type="button" id="companion-lyric-prev" aria-label="Previous lyric">‹</button><button type="button" id="companion-lyric-forward" aria-label="Next lyric">›</button></span></footer></section>
+                <p id="companion-reaction" class="companion-reaction" role="status" hidden></p>
+                <!-- Aether Companion Chat Block — sits directly above CMD Palette -->
+                <div class="aether-chat-shell rounded-xl mt-auto overflow-hidden compact-ui" id="companion-chat-block">
+                <div class="px-4 py-2.5 border-b border-white/5 flex items-center justify-between bg-black/20">
+                <span class="text-[11px] font-mono text-os-accent uppercase tracking-widest flex items-center gap-2">
+                <div class="aether-chat-avatar flex items-center justify-center mr-2 relative w-9 h-9 rounded-full bg-black/55 border border-white/15 overflow-hidden shrink-0 shadow-[0_0_10px_rgba(107,181,255,0.28)]" id="aether-chat-avatar">
+                <div class="flex gap-1.5 items-center justify-center">
+                <div class="aether-eye rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.6)]" id="aether-eye-left" style="width: 6px; height: 6px; transition: transform 0.06s ease-out;"></div>
+                <div class="aether-eye rounded-full bg-cyan-400 shadow-[0_0_5px_rgba(34,211,238,0.6)]" id="aether-eye-right" style="width: 6px; height: 6px; transition: transform 0.06s ease-out;"></div>
                 </div>
-                <div class="topbar-sep"></div>
-                <!-- Telemetry & Assistant Sidebar Toggle (Desktop & Mobile) -->
-                <button type="button" class="topbar-item" id="mobile-panel-toggle" onclick="os.toggleUtilityPanel()" aria-label="Toggle control shelf" title="Control shelf">
-                    <i data-lucide="panel-right" class="w-3.5 h-3.5" style="color:rgba(255,255,255,0.72)"></i>
-                </button>
-                <button type="button" class="topbar-item relative" id="topbar-notif-btn" onclick="os.toggleNotificationCenter(event)" aria-label="Notification Center" title="Notification Center">
-                    <i data-lucide="bell" class="w-3.5 h-3.5" style="color:rgba(255,255,255,0.65)"></i>
-                    <span id="notif-unread-dot" class="hidden w-1.5 h-1.5 rounded-full bg-cyan-400 absolute top-1 right-1"></span>
-                </button>
-                <button type="button" class="topbar-item gap-1.5" onclick="os.toggleControlCenter(event)" aria-label="Control Center" title="Control Center">
-                    <i data-lucide="sliders" class="w-3.5 h-3.5" style="color:rgba(255,255,255,0.65)"></i>
-                </button>
-                <div class="topbar-sep"></div>
-                <button type="button" class="topbar-item font-medium hover-target cursor-none" id="sys-clock" onclick="os.toggleCalendarPopover && os.toggleCalendarPopover()" title="Calendar, Agenda &amp; World Clocks" aria-label="Open Calendar and World Clocks" style="font-size:12px;letter-spacing:-0.01em;color:rgba(255,255,255,0.88);font-variant-numeric:tabular-nums">00:00:00</button>
-            </div>
+                <img id="aether-avatar-gif" class="absolute inset-0 w-full h-full object-cover rounded-full hidden" src="" alt="Emotion">
+                <canvas id="aether-emo-face" class="absolute inset-0 w-full h-full rounded-full hidden" width="72" height="72"></canvas>
+                </div>
+                Aether Chat
+                </span>
+                <div class="flex items-center gap-2">
+                <div class="aether-voice-bars" id="aether-voice-bars" title="Voice activity"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <button id="aether-chat-details-toggle" onclick="os.aiAssistant&&os.aiAssistant.toggleCompactUI()" class="aether-chat-icon-btn hover-target cursor-none" title="Toggle compact layout"><i data-lucide="panel-top" class="w-4 h-4"></i></button>
+                <button onclick="os.companionChatClear()" class="text-[9px] text-gray-500 hover:text-red-300 hover-target cursor-none uppercase font-mono">Clear</button>
+                </div>
+                </div>
+                <div id="aether-chat-status-wrap" class="px-3.5 py-2.5 border-b border-white/5 bg-black/25 space-y-2">
+                <div class="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                <span class="aether-chat-pill"><i data-lucide="cpu" class="w-3.5 h-3.5"></i><span id="aether-ai-local-badge">LAZY LOCAL AI</span></span>
+                <span class="aether-chat-pill"><i data-lucide="hard-drive" class="w-3.5 h-3.5"></i><span id="aether-ai-cache-badge">FIRST DOWNLOAD</span></span>
+                <span class="aether-chat-pill"><i data-lucide="database" class="w-3.5 h-3.5"></i><span id="aether-ai-memory-badge">MEM 0</span></span>
+                <span class="aether-chat-pill"><i data-lucide="history" class="w-3.5 h-3.5"></i><span id="aether-ai-context-badge">CTX ~0</span></span>
+                </div>
+                <div id="aether-ai-meta-grid" class="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
+                <div class="aether-chat-stat"><span>MODEL</span><span id="aether-ai-model-label">Lazy / not loaded</span></div>
+                <div class="aether-chat-stat"><span>TPS</span><span id="aether-ai-speed-label">-- tok/s</span></div>
+                <div class="aether-chat-stat"><span>SIZE</span><span id="aether-ai-size-label">--</span></div>
+                <div class="aether-chat-stat"><span>MEM</span><span id="aether-ai-vram-label">--</span></div>
+                </div>
+                <div class="flex items-center gap-2">
+                <select id="aether-ai-model-select" class="flex-1 bg-black/55 border border-white/10 rounded-lg px-3 py-1.5 text-[10px] font-mono text-white outline-none hover-target cursor-none">
+                <option value="auto">Auto · Best local fit</option>
+                <option value="llama32_1b">Llama 3.2 1B Instruct</option>
+                <option value="phi3_mini">Phi-3 Mini</option>
+                <option value="gemma_2b">Gemma 2B</option>
+                <option value="qwen_1_5b">Qwen 2.5 / 2 1.5B</option>
+                </select>
+                <span class="aether-chat-inline-status" id="aether-ai-voice-status"><i data-lucide="mic" class="w-3.5 h-3.5"></i><span id="aether-ai-voice-status-label">VOICE OFF</span></span>
+                </div>
+                <p class="island-model-note">Optional on-device AI. Loading may download a large model; everyday commands need no download.</p><button type="button" id="island-load-model" onclick="os.aiAssistant?.loadModel()">Load local model</button><div class="aether-chat-progress"><div id="aether-ai-progress-bar"></div></div>
+                <div class="flex items-center justify-between gap-2 text-[9px] font-mono text-gray-500 min-w-0">
+                <div id="aether-ai-status-text" class="truncate flex-1 min-w-0">Commands are ready. Load a model only when you need free-form AI.</div>
+                <div class="aether-mic-meter" id="aether-ai-mic-meter"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                </div>
+                <div id="companion-chat-log" class="aether-chat-log overflow-y-auto no-scrollbar p-3 space-y-2 text-[12px] font-mono">
+                <div class="text-gray-500 leading-relaxed"><span class="text-os-accent font-bold">AETHER:</span> What would you like to do? Try “open weather” or “help”.</div>
+                </div>
+                <div id="aether-chat-chip-row" class="px-3 py-1.5 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar bg-black/20 text-[10px] font-mono">
+                <button onclick="os.companionChatQuick('open music')" class="aether-chat-chip hover-target">music</button>
+                <button onclick="os.companionChatQuick('open radio')" class="aether-chat-chip hover-target">radio</button>
+                <button onclick="os.companionChatQuick('open sysmon')" class="aether-chat-chip hover-target">sysmon</button>
+                <button onclick="os.companionChatQuick('open terminal')" class="aether-chat-chip hover-target">terminal</button>
+                <button onclick="os.companionChatQuick('open wiki board')" class="aether-chat-chip hover-target">wiki</button>
+                <button onclick="os.companionChatQuick('open weather')" class="aether-chat-chip hover-target">weather</button>
+                <button onclick="os.companionChatQuick('open spacex')" class="aether-chat-chip hover-target">launches</button>
+                <button onclick="os.companionChatQuick('status')" class="aether-chat-chip hover-target">status</button>
+                <button onclick="os.companionChatQuick('open museums')" class="aether-chat-chip hover-target">museums</button>
+                <button onclick="os.companionChatQuick('open shader studio')" class="aether-chat-chip hover-target">shaders</button>
+                </div>
+                <div class="p-2.5 border-t border-white/5 bg-black/35 flex gap-2 items-center">
+                <button id="aether-chat-ptt" class="aether-chat-icon-btn hover-target cursor-none" title="Push to talk" onmousedown="os.aiAssistant&&os.aiAssistant.startPushToTalk(event)" onmouseup="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)" onmouseleave="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)" ontouchstart="os.aiAssistant&&os.aiAssistant.startPushToTalk(event)" ontouchend="os.aiAssistant&&os.aiAssistant.stopPushToTalk(event)"><i data-lucide="mic" class="w-4 h-4"></i></button>
+                <button id="aether-chat-voice-toggle" onclick="os.aiAssistant&&os.aiAssistant.toggleContinuousListening()" class="aether-chat-icon-btn hover-target cursor-none" title="Continuous listening"><i data-lucide="radio" class="w-4 h-4"></i></button>
+                <input id="companion-chat-input" class="flex-1 bg-black/55 border border-white/10 rounded-lg px-3 py-2 text-[12px] text-white outline-none focus:border-white/25 cursor-text" placeholder="ask Aether or type a command..." onkeydown="if(event.key==='Enter') os.companionChatSend()">
+                <button onclick="os.companionChatSend()" class="px-3 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-white hover-target cursor-none transition"><i data-lucide="send" class="w-4 h-4"></i></button>
+                </div>
+                </div>
+                </div>
+                <div id="island-activity-view" hidden><div id="island-ongoing"><div id="island-focus-activity" hidden><span id="island-focus-time"></span><button type="button" id="island-focus-pause">Pause</button><button type="button" onclick="os.openWindow('focus');AetherIsland.close()">Open Focus ↗</button></div><div id="island-audio-activity" hidden><span id="island-audio-title"></span><button type="button" id="island-audio-pause">Pause audio</button></div></div><div class="island-activity-heading"><span>This tab’s events · not stored</span><button type="button" id="island-clear">Clear</button></div><ol id="island-events"><li class="island-empty">No events yet. Network changes, Focus notifications and app alerts will appear here.</li></ol><button type="button" id="island-dismiss">Dismiss current alert</button></div>
+                </div>
+                </section>
+                </div>
+
         </header>
-        <div id="mobile-panel-backdrop" onclick="os.toggleMobileUtilityPanel(false)"></div>
 
 
         <!-- Main Workspace Area -->
@@ -301,54 +294,6 @@
                 <!-- Windows Rendered Here -->
             </main>
 
-            <!-- Right Utility Panel (Telemetry widgets) -->
-            <aside id="right-utility-panel" class="w-[22rem] h-full border-l border-white/[0.05] hidden lg:flex flex-col gap-3 z-40 overflow-y-auto min-h-0" style="background:rgba(5,5,8,0.96);padding:14px 12px 16px">
-                <header class="activity-sidebar-heading"><span>Control shelf</span><button type="button" onclick="os.toggleUtilityPanel()" aria-label="Close control shelf">×</button></header>
-                <section class="shelf-quick-actions" aria-label="Workspace shortcuts"><button type="button" onclick="os.openWindow('focus')">Focus timer</button><button type="button" onclick="os.openWindow('taskmanager')">Open windows</button><button type="button" onclick="os.openWindow('settings')">Settings</button><button type="button" onclick="AetherIsland.open('activity')">Live activity</button></section>
-                <p class="shelf-note">Aether Assistant now lives in the island above. Only app events appear in Live Activity.</p>
-                <!-- Combined Media Widget (Music + World Radio) -->
-                <div class="rounded-xl border border-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_24px_rgba(0,0,0,0.4)] overflow-hidden" style="background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(0,0,0,0.15))">
-                    <div class="flex justify-between items-center px-3.5 pt-3 pb-1.5">
-                        <span class="text-[10.5px] font-medium text-white/80 flex items-center gap-1.5">
-                            <i data-lucide="headphones" class="w-3.5 h-3.5 text-amber-300/80"></i>Audio &amp; Radio
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.5)]" id="mini-stream-indicator"></span>
-                            <span class="w-2 h-2 rounded-full bg-gray-600" id="sidebar-radio-status"></span>
-                        </div>
-                    </div>
-                    <!-- Now Playing row -->
-                    <div class="px-3.5 py-1.5 cursor-none hover-target" onclick="os.openWindow('media')">
-                        <div class="flex gap-2.5 items-center">
-                            <div class="w-10 h-10 rounded-lg bg-os-700 flex-shrink-0 relative overflow-hidden flex items-center justify-center border border-white/[0.06]">
-                                <img id="mini-cover-art" class="absolute inset-0 w-full h-full object-cover hidden" src="" alt="Cover">
-                                <i id="mini-cover-fallback" data-lucide="music" class="w-4 h-4 text-white/25"></i>
-                            </div>
-                            <div class="overflow-hidden flex-1 min-w-0">
-                                <div class="text-[10px] text-gray-500">Music &amp; Podcasts</div>
-                                <div class="text-[11px] text-white font-semibold truncate" id="mini-track-title">Not Playing</div>
-                                <div class="text-[10px] text-gray-500 truncate" id="mini-artist-name">Click to open player</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mx-3.5 h-px bg-white/[0.04]"></div>
-                    <!-- Radio row -->
-                    <div class="px-3.5 py-1.5 cursor-none hover-target" onclick="os.openWindow('radiobrowser')">
-                        <div class="flex gap-2.5 items-center">
-                            <div class="w-10 h-10 rounded-lg bg-os-700 flex-shrink-0 relative overflow-hidden flex items-center justify-center border border-white/[0.08]" id="sidebar-radio-icon-container">
-                                <img id="sidebar-radio-icon" class="absolute inset-0 w-full h-full object-cover hidden" src="" alt="Station">
-                                <i id="sidebar-radio-fallback" data-lucide="radio-tower" class="w-4 h-4 text-white/25"></i>
-                            </div>
-                            <div class="overflow-hidden flex-1 min-w-0">
-                                <div class="text-[10px] text-gray-500">World Radio</div>
-                                <div class="text-[11px] text-white font-semibold truncate" id="sidebar-radio-name">Not Playing</div>
-                                <div class="text-[10px] text-gray-500 truncate" id="sidebar-radio-tags">Browse 30,000+ stations</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </aside>
         </div>
 
 
@@ -602,6 +547,10 @@
     <script src="src/ui/remaining-app-workspaces.js?v=fleet-1"></script>
     <script src="src/ui/window-surfaces.js?v=glass-interiors-1"></script>
     <script src="src/ui/desktop-design.js?v=appearance-1"></script>
+    <script src="src/ui/aether-icons.js?v=shell-1"></script>
+    <script src="src/ui/menubar.js?v=shell-1"></script>
+    <script src="src/data/profile.js?v=shell-1"></script>
+    <script src="src/modules/portfolio-apps.js?v=shell-1"></script>
     <script src="src/engines/window-manager.js?v=island-2"></script>
     <script src="src/engines/command-palette.js?v=audit-2"></script>
     <script src="src/engines/wikiboard-engine.js?v=fleet-1"></script>

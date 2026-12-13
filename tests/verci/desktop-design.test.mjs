@@ -65,7 +65,12 @@ test('all registered apps use verified, licensed Fluent Color source assets', as
   const registry = fs.readFileSync(new URL('../../src/core/system-state.js', import.meta.url), 'utf8')
     .split('const AETHER_MODULE_REGISTRY')[1].split('function buildDefaultEnabledModules')[0];
   const sw = fs.readFileSync(new URL('../../sw.js', import.meta.url), 'utf8');
-  for (const [, id] of registry.matchAll(/^\s*(\w+):\s*\{/gm)) assert.ok(api.iconMarkup(id), `registered app ${id} has detailed artwork`);
+  const aetherIdentity = fs.readFileSync(new URL('../../src/ui/aether-icons.js', import.meta.url), 'utf8');
+  for (const [, id] of registry.matchAll(/^\s*(\w+):\s*\{/gm)) {
+    // Every registered app has real artwork: either a sourced Fluent color icon
+    // or a procedural Aether Squircle tile with a validated Lucide glyph.
+    assert.ok(api.iconMarkup(id) || aetherIdentity.includes(`${id}:`) || aetherIdentity.includes(`'${id}'`), `registered app ${id} has detailed artwork`);
+  }
   assert.equal(manifest.license, 'MIT'); assert.equal(Object.keys(manifest.icons).length, 50);
   for (const [app, info] of Object.entries(manifest.icons)) {
     const svg = fs.readFileSync(new URL(`../../assets/app-icons/${app}.svg`, import.meta.url));

@@ -1291,35 +1291,6 @@
         }
         .calc-btn-sci:hover { background: #34343a; }
 
-        #apple-boot-splash {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background: #000000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 34px;
-            transition: opacity 0.45s ease;
-        }
-        .apple-boot-bar-track {
-            width: 176px;
-            height: 5px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.18);
-            overflow: hidden;
-        }
-        .apple-boot-bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: #ffffff;
-            animation: apple-boot-load 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        @keyframes apple-boot-load {
-            0% { width: 8%; }
-            100% { width: 100%; }
-        }
+        /* Boot visuals are owned by aether-shell.css (#aether-boot). */
 
 

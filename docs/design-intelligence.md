@@ -69,7 +69,7 @@ those integrations offline. Google Fonts can fail without preventing startup.
 | Identity | Apple logo as favicon, install and boot mark | Original Aether A mark for favicon/install/boot; legacy class identifiers retained to preserve behavior. Third-party product marks are not replaced. |
 | Music / companion | Prior work intentionally preserves media lifetime and glass lyrics | No playback/iframe lifetime rewrite. Music's specialized glass surfaces remain; substantive audio/network certification is separate. |
 | GPU-dependent views | WebGL creation could abort boot; ISS threw without an error state | Decorative background failure falls back to CSS; ISS renders a named retry/error state without removing telemetry. |
-| All 48 apps | Existing registry and source audit already document capability limits | Read existing audit; automated opening checks are additional smoke evidence, **not** complete workflow/visual review of every app. See refinement-validation.md. |
+| All registered apps | Existing registry and source audit already document capability limits | Read existing audit; automated opening checks are additional smoke evidence, **not** complete workflow/visual review of every app. See refinement-validation.md. |
 
 ## Architecture decisions
 

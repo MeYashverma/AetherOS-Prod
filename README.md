@@ -55,7 +55,7 @@ Set a session, choose an objective and adjust local sound channels.
 </p>
 
 Browse books, art, countries and source code. Listen, experiment and create.
-**48 registered apps** share the desktop; **15 are opt-in**. Local tools, remote
+**57 registered apps** share the desktop; **15 are opt-in**. Local tools, remote
 services and embedded editors have different requirements—not every app works
 offline or owns the interface it displays.
 

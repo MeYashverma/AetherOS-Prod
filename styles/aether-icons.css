@@ -1,0 +1,97 @@
+/* AetherOS — "Aether Squircle" application identity.
+   One glyph on a procedural squircle. The tile is pure CSS so it scales from a
+   16px window title to a 64px launcher tile without a raster asset. */
+
+.aether-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--aether-icon-size, 100%);
+  height: var(--aether-icon-size, 100%);
+  flex: none;
+  vertical-align: middle;
+  line-height: 0;
+}
+.aether-icon-tile {
+  position: absolute;
+  inset: 0;
+  border-radius: 23.5%;
+  background:
+    linear-gradient(180deg,
+      hsl(var(--tile-h) var(--tile-s) var(--tile-l0)) 0%,
+      hsl(var(--tile-h) var(--tile-s) var(--tile-l1)) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    inset 0 -18px 28px -20px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.34);
+}
+/* Top specular sweep: a soft highlight that dies before the tile's midpoint. */
+.aether-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 23.5%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 46%, rgba(255, 255, 255, 0) 62%);
+  pointer-events: none;
+  z-index: 1;
+}
+.aether-icon-glyph {
+  position: relative;
+  z-index: 2;
+  width: 56%;
+  height: 56%;
+  color: #fff;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+.aether-icon svg.lucide { width: 100%; height: 100%; stroke-width: 1.8; }
+
+/* Tones: a few apps are intentionally monochrome (GitHub, terminal, settings). */
+.aether-icon[data-aether-icon="github"] .aether-icon-glyph,
+.aether-icon[data-aether-icon="terminal"] .aether-icon-glyph { opacity: 0.96; }
+
+/* Day mode: slightly darker glyph shadow so white-on-color stays legible. */
+html[data-system-mode="day"] .aether-icon-tile {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(18, 30, 45, 0.22);
+}
+
+/* Plain, untitled glyphs used in window title bars and inline text. */
+.aether-plain-icon {
+  display: inline-block;
+  flex: none;
+  color: currentColor;
+  stroke-width: 1.8;
+  vertical-align: -0.16em;
+}
+
+/* In the Dock, the tile fills the slot and keeps a hairline outer ring. */
+#dock .dock-item .aether-icon { width: 100%; height: 100%; }
+#dock .dock-item:hover .aether-icon-tile { filter: brightness(1.04); }
+#dock .dock-item:active .aether-icon { transform: scale(0.94); transition: transform 90ms var(--aether-ease); }
+
+/* Launcher cells use a larger glyph ratio. */
+#finder-grid .aether-icon { width: 52px; height: 52px; }
+#finder-grid .aether-icon-glyph { width: 58%; height: 58%; }
+
+/* Window title identity */
+#window-canvas .os-window .window-header .aether-plain-icon { width: 14px; height: 14px; opacity: 0.72; }
+
+/* Desktop icons */
+.dk-icon .aether-icon { width: 56px; height: 56px; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+
+/* Command palette + menus */
+#cmd-results .aether-plain-icon,
+#aether-menu-dropdown .aether-plain-icon,
+#desktop-context-menu .aether-plain-icon,
+#dock-context-menu .aether-plain-icon { opacity: 0.85; }
+
+@media (forced-colors: active) {
+  .aether-icon-tile { background: Canvas !important; border: 1px solid CanvasText; box-shadow: none; }
+  .aether-icon::before { display: none; }
+  .aether-icon-glyph { color: CanvasText; filter: none; }
+}

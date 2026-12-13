@@ -19,7 +19,7 @@
 
 
 This tracks the **new functional redesign pass**, not the earlier static audit.
-**48 of 48 apps now have coverage in this coordinated pass:** 19 have the dedicated
+**48 of the original 48 apps now have coverage in this coordinated pass:** 19 have the dedicated
 workbenches documented below; the remaining 29 have fleet workspace/layout work
 and targeted functional fixes in Batch 14. These are different levels of work: a
 shared workspace treatment is **not** a claim that every embedded service has been

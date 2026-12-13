@@ -42,11 +42,12 @@ class WindowManager {
                     .sort((a, b) => (b.zIndex || 0) - (a.zIndex || 0))[0];
                 const activeAppEl = document.getElementById('active-app-name');
                 if (activeAppEl) {
-                    activeAppEl.innerText = topWin ? topWin.title : 'AetherOS';
-                    let icon = document.getElementById('active-app-icon');
-                    if (!icon) { icon = document.createElement('span'); icon.id = 'active-app-icon'; activeAppEl.before(icon); }
-                    icon.innerHTML = window.AetherDesign?.appIcon(topWin?.id || 'finder', 19, 'plain') || '';
+                    const reg = topWin ? (window.AETHER_MODULE_REGISTRY?.[topWin.id]) : null;
+                    activeAppEl.textContent = topWin ? (reg?.label || topWin.title || 'AetherOS') : 'AetherOS';
+                    activeAppEl.dataset.appId = topWin ? topWin.id : 'finder';
                 }
+                // Application menus mirror the focused app, macOS style.
+                if (window.os && typeof os.renderAppMenus === 'function') os.renderAppMenus(topWin ? topWin.id : 'finder');
             }
 
             _computeClampedBounds(winData) {
@@ -115,6 +116,16 @@ class WindowManager {
                 SystemState.save();
             }
 
+            _syncFocusedState() {
+                const top = Object.values(SystemState.windows)
+                    .filter(w => w && w.isOpen && !w.isMinimized)
+                    .sort((a, b) => (b.pinned ? 5000 + b.zIndex : b.zIndex || 0) - (a.pinned ? 5000 + a.zIndex : a.zIndex || 0))[0];
+                Object.keys(this.DOMWindows).forEach(id => {
+                    const el = this.DOMWindows[id];
+                    if (el) el.dataset.focused = String(Boolean(top && top.id === id));
+                });
+            }
+
             createWindowDOM(winData) {
                 const existing = document.getElementById(`win-${winData.id}`);
                 if (existing) {
@@ -153,8 +164,8 @@ class WindowManager {
                         </div>
                         <!-- Centered Title -->
                         <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;pointer-events:none;z-index:1;max-width:calc(100% - 130px)">
-                            ${window.AetherDesign?.appIcon(winData.id, 19, 'plain') || ''}
-                            <span style="font:500 12px/1 'Inter',sans-serif;letter-spacing:-0.02em;color:rgba(255,255,255,0.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,0.4)">${window.escapeAetherHtml(winData.title)}</span>
+                            ${window.AetherIcons?.plain(winData.id, 14) || ''}
+                            <span style="font:600 12.5px/1 'Manrope',sans-serif;letter-spacing:-0.01em;color:var(--aether-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${window.escapeAetherHtml(winData.title)}</span>
                         </div>
                         <!-- Source-backed app guide and window controls -->
                         <div class="flex items-center justify-end gap-1 win-header-tools" style="width:90px;position:relative;z-index:2">
@@ -406,7 +417,16 @@ class WindowManager {
                     os.initChiptune && os.initChiptune();
                 } else if (winData.id === 'georadar') {
                     os.initGeoRadar && os.initGeoRadar();
+                } else if (winData.id === 'finder') {
+                    os.initFinderWindow && os.initFinderWindow();
+                } else if (['projects','gallery','notes','contact','journey','skills'].includes(winData.id)) {
+                    os.initPortfolio && os.initPortfolio();
+                } else if (winData.id === 'github') {
+                    os.initGitHubApp && os.initGitHubApp();
+                } else if (winData.id === 'pulse') {
+                    os.initPulseApp && os.initPulseApp();
                 }
+                this._syncFocusedState();
             }
 
             togglePinWindow(id) {
@@ -436,6 +456,7 @@ class WindowManager {
                 }
                 SystemState.save();
                 this.updateTopBarAppInfo();
+                this._syncFocusedState();
                 this.renderDock();
             }
 
@@ -1004,126 +1025,113 @@ class WindowManager {
                 if (id === 'taskmanager') os.initTaskManager();
                 if (id === 'aetherbridge') { if(window.AetherBridgeAPI) AetherBridgeAPI.init(); if(window.lucide) lucide.createIcons({root: el}); }
                 if (id === 'aetherlink') { if(window.AetherLinkAPI) AetherLinkAPI.init(); if(window.lucide) lucide.createIcons({root: el}); }
+                if (id === 'georadar') os.initGeoRadar && os.initGeoRadar();
+                if (id === 'finder') os.initFinderWindow && os.initFinderWindow();
+                if (['projects','gallery','notes','contact','journey','skills','about'].includes(id)) os.initPortfolio && os.initPortfolio();
+                if (id === 'github') os.initGitHubApp && os.initGitHubApp();
+                if (id === 'pulse') os.initPulseApp && os.initPulseApp();
             }
 
             renderDock() {
                 this.dock.innerHTML = '';
                 this.dock.style.display = 'inline-flex';
                 this.dock.style.width = 'auto';
+                const iconMarkup = (id) => window.AetherIcons?.markup(id) || window.AetherDesign?.iconMarkup(id) || '';
 
-                // Finder icon (always first)
-                const finderBtn = document.createElement('div');
-                finderBtn.id = 'dock-finder-trigger';
-                finderBtn.className = 'dock-item dock-finder-btn hover-target cursor-none';
-                finderBtn.innerHTML = window.AetherDesign?.iconMarkup('finder') || '';
-                finderBtn.onclick = (e) => {
-                    this._captureDockAnchor('__finder__', e.currentTarget);
-                    os.toggleFinder();
-                    // Bounce animation
-                    if (window.gsap) {
-                        gsap.fromTo(finderBtn, { scale: 0.75 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1.2, 0.4)' });
-                    }
-                };
-                finderBtn.title = 'Finder';
-                this._attachDockItemBehavior(finderBtn, 'Finder');
-                this.dock.appendChild(finderBtn);
-
-                // Separator after Finder
-                const sep1 = document.createElement('div');
-                sep1.className = 'dock-separator';
-                this.dock.appendChild(sep1);
-
-                // Pinned items (not currently running)
-                const pinned = os.getPinnedDock();
-                const openIds = new Set(Object.values(SystemState.windows).filter(w => w.isOpen).map(w => w.id));
-                let hasPinned = false;
-                pinned.forEach(pinId => {
-                    if (openIds.has(pinId)) return;
-                    if (os.isModuleEnabled && !os.isModuleEnabled(pinId)) return;
-                    const mod = os.finderModules.find(m => m.id === pinId) || os.finderExtraActions.find(m => m.id === pinId);
-                    if (!mod) return;
-                    hasPinned = true;
+                const makeItem = (id, label, { pinned = false, running = false, minimized = false } = {}) => {
                     const item = document.createElement('div');
-                    item.id = `dock-item-${mod.id}`;
-                    item.className = 'dock-item dock-pinned hover-target cursor-none';
-                    item.innerHTML = `${window.AetherDesign?.iconMarkup(mod.id) || ''}<span class="pin-dot"></span>`;
-                    item.title = mod.label;
-                    item.onclick = (e) => {
-                        this._captureDockAnchor(mod.id, e.currentTarget);
-                        os.launchFromFinder(mod.id);
-                        // Launch bounce animation
-                        if (window.gsap) {
-                            gsap.fromTo(item, { scale: 0.72 }, { scale: 1, duration: 0.5, ease: 'elastic.out(1.2, 0.4)' });
+                    item.id = `dock-item-${id}`;
+                    item.className = `dock-item hover-target${pinned ? ' dock-pinned' : ''}${running ? ' active' : ''}`;
+                    item.innerHTML = iconMarkup(id) + (pinned || running ? '<span class="pin-dot" aria-hidden="true"></span>' : '');
+                    item.title = label;
+                    item.oncontextmenu = (e) => { e.preventDefault(); os.showDockContextMenu(e, id, running ? 'running' : 'pinned'); };
+                    this._attachDockItemBehavior(item, label, running ? id : null);
+                    return item;
+                };
+
+                // Finder: the desktop itself.
+                const finderBtn = makeItem('finder', 'Finder');
+                finderBtn.id = 'dock-finder-trigger';
+                finderBtn.onclick = (e) => {
+                    this._captureDockAnchor('finder', e.currentTarget);
+                    os.toggleFinder();
+                    if (window.gsap) gsap.fromTo(finderBtn, { scale: 0.84 }, { scale: 1, duration: 0.42, ease: 'back.out(2)' });
+                };
+                this.dock.appendChild(finderBtn);
+                const sep1 = document.createElement('div'); sep1.className = 'dock-separator'; this.dock.appendChild(sep1);
+
+                const openIds = new Set(Object.values(SystemState.windows).filter(w => w && w.isOpen).map(w => w.id));
+                const pinned = os.getPinnedDock();
+
+                // Portfolio apps first: they define this product.
+                const portfolioPins = ['about', 'projects', 'github', 'gallery', 'notes', 'contact'];
+                const seen = new Set();
+                const addPin = (id) => {
+                    if (seen.has(id) || openIds.has(id)) return;
+                    if (os.isModuleEnabled && !os.isModuleEnabled(id)) return;
+                    const reg = window.AETHER_MODULE_REGISTRY?.[id];
+                    const mod = os.finderModules?.find(m => m.id === id);
+                    const label = reg?.label || mod?.label || id;
+                    if (!reg && !mod) return;
+                    seen.add(id);
+                    const running = Boolean(SystemState.windows[id]?.isOpen);
+                    this.dock.appendChild(makeItem(id, label, { pinned: true, running }));
+                    this.dock.lastElementChild.onclick = (e) => {
+                        this._captureDockAnchor(id, e.currentTarget);
+                        if (running) {
+                            // A pinned, open app comes forward instead of relaunching.
+                            if (SystemState.windows[id].isMinimized) this.restoreWindow(id);
+                            else this.bringToFront(id);
+                            return;
                         }
+                        os.launchFromFinder(id);
+                        if (window.gsap) gsap.fromTo(e.currentTarget, { scale: 0.82 }, { scale: 1, duration: 0.45, ease: 'back.out(2)' });
                     };
-                    item.oncontextmenu = (e) => { e.preventDefault(); os.showDockContextMenu(e, mod.id, 'pinned'); };
-                    this._attachDockItemBehavior(item, mod.label);
-                    this.dock.appendChild(item);
-                });
+                };
+                portfolioPins.forEach(addPin);
+                const sepPortfolio = document.createElement('div'); sepPortfolio.className = 'dock-separator'; this.dock.appendChild(sepPortfolio);
 
-                const hasRunning = Object.values(SystemState.windows).some(w => w.isOpen);
-                if (hasPinned && hasRunning) {
-                    const sep2 = document.createElement('div');
-                    sep2.className = 'dock-separator';
-                    this.dock.appendChild(sep2);
+                pinned.forEach(addPin);
+                // Keep user pins that already exist but drop retired utility defaults.
+                const runningList = Object.values(SystemState.windows).filter(w => w && w.isOpen);
+                if (pinned.length || runningList.length) {
+                    const sep2 = document.createElement('div'); sep2.className = 'dock-separator'; this.dock.appendChild(sep2);
                 }
-
-                // Running windows
-                Object.values(SystemState.windows).forEach(win => {
-                    if (!win.isOpen) return;
-                    const isPinned = pinned.includes(win.id);
+                runningList.forEach(win => {
+                    if (seen.has(win.id)) return; // already drawn as a pinned icon
+                    if (openIds.has(win.id) && win.id !== 'finder') seen.add(win.id);
                     if (win.isMinimized) {
-                        // Minimized window: show as live thumbnail in dock
                         const thumb = document.createElement('div');
                         thumb.id = `dock-item-${win.id}`;
                         thumb.className = 'dock-minimized-thumb hover-target';
-                        const thumbInfo = this._buildDockMinimizedThumb(win);
-                        thumb.innerHTML = `
-                            <div class="thumb-shell">
-                                <div class="thumb-header">
-                                    <span class="thumb-dot"></span><span class="thumb-dot"></span><span class="thumb-dot"></span>
-                                </div>
-                                <div class="thumb-title">${window.AetherDesign?.appIcon(win.id, 16) || ''}${win.title || 'Window'}</div>
-                                <div class="thumb-content"></div>
-                                <div class="thumb-reflection"></div>
-                                <div class="thumb-placeholder">${thumbInfo.placeholder}</div>
-                            </div>
-                        `;
+                        thumb.innerHTML = `<div class="thumb-shell"><div class="thumb-header"><span class="thumb-dot"></span><span class="thumb-dot"></span><span class="thumb-dot"></span></div><div class="thumb-title">${iconMarkup(win.id)}${window.escapeAetherHtml(win.title || 'Window')}</div><div class="thumb-content"></div><div class="thumb-placeholder">${win.title || ''}</div></div>`;
                         thumb.onclick = (e) => {
                             this._captureDockAnchor(win.id, e.currentTarget);
                             this.restoreWindow(win.id);
-                            if (window.gsap) {
-                                gsap.fromTo(thumb, { scale: 0.88 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1.2, 0.4)' });
-                            }
+                            if (window.gsap) gsap.fromTo(thumb, { scale: 0.86 }, { scale: 1, duration: 0.42, ease: 'back.out(2)' });
                         };
                         thumb.oncontextmenu = (e) => { e.preventDefault(); os.showDockContextMenu(e, win.id, 'running'); };
                         this._attachDockItemBehavior(thumb, win.title, win.id);
                         this.dock.appendChild(thumb);
-                        // Inject live content after append so we can query
-                        requestAnimationFrame(() => this._injectDockThumbContent(win, thumb));
                     } else {
-                        const item = document.createElement('div');
-                        item.id = `dock-item-${win.id}`;
-                        item.className = `dock-item hover-target cursor-none active`;
-                        const iconColor = 'var(--theme-text-primary, rgba(255,255,255,0.88))';
-                        item.innerHTML = `${window.AetherDesign?.iconMarkup(win.id) || ''}${isPinned ? '<span class="pin-dot"></span>' : ''}`;
+                        const item = makeItem(win.id, win.title, { running: true, pinned: pinned.includes(win.id) });
                         item.onclick = (e) => {
                             this._captureDockAnchor(win.id, e.currentTarget);
                             this.minimizeWindow(win.id);
-                            // Minimize squeeze animation
-                            if (window.gsap) {
-                                gsap.to(item, { scale: 0.85, duration: 0.15, ease: 'power2.in', yoyo: true, repeat: 1 });
-                            }
+                            if (window.gsap) gsap.to(item, { scale: 0.9, duration: 0.12, ease: 'power2.in', yoyo: true, repeat: 1 });
                         };
-                        item.oncontextmenu = (e) => { e.preventDefault(); os.showDockContextMenu(e, win.id, 'running'); };
-                        this._attachDockItemBehavior(item, win.title, win.id);
                         this.dock.appendChild(item);
                     }
                 });
-                window.AetherDesign?.decorateDock(this.dock);
-                lucide.createIcons({root: this.dock});
 
-                // Re-init macOS-level magnification with spring physics
+                // Apps launcher at the far right.
+                const sep3 = document.createElement('div'); sep3.className = 'dock-separator'; this.dock.appendChild(sep3);
+                const launcher = makeItem('launchpad', 'Apps Library');
+                launcher.onclick = () => os.toggleFinder();
+                this.dock.appendChild(launcher);
+
+                window.AetherDesign?.decorateDock(this.dock);
+                if (window.lucide) { try { lucide.createIcons({ root: this.dock }); } catch (_) {} }
                 this._initDockMagnification();
             }
 
@@ -1136,7 +1144,7 @@ class WindowManager {
                         const r = item.getBoundingClientRect();
                         tooltip.textContent = label || '';
                         tooltip.style.left = (r.left + r.width / 2) + 'px';
-                        tooltip.style.bottom = '90px';
+                        tooltip.style.bottom = `${Math.max(10, window.innerHeight - r.top + 8)}px`;
                         tooltip.classList.add('visible');
                     }
                     if (winId && preview) {
@@ -1171,9 +1179,9 @@ class WindowManager {
             _initDockMagnification() {
                 const dockEl = this.dock;
                 const items = () => Array.from(dockEl.querySelectorAll('.dock-item'));
-                const baseSize = 52; // px
-                const maxScale = 1.42;
-                const neighborFalloff = 120; // px distance for neighbour effect
+                const baseSize = 46; // px
+                const maxScale = 1.5;
+                const neighborFalloff = 92; // px distance for neighbour effect
                 
                 // Physics state for spring interpolation (WeakMap avoids leaking detached dock items)
                 if (!dockEl._dockPhysics) dockEl._dockPhysics = new WeakMap();
@@ -1194,11 +1202,11 @@ class WindowManager {
                         let yOffset = 0;
                         
                         if (dist < neighborFalloff) {
+                            // Cosine falloff: the Dock's actual magnification profile.
                             const t = 1 - (dist / neighborFalloff);
-                            // Quadratic ease for smooth curve (macOS-style)
-                            const curve = t * t * (3 - 2 * t); // smoothstep
+                            const curve = 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, t));
                             scale = 1 + (maxScale - 1) * curve;
-                            yOffset = -12 * curve;
+                            yOffset = -9 * curve;
                         }
                         
                         // Store target for spring interpolation
