@@ -572,6 +572,14 @@ html[data-system-mode] #window-canvas .os-window > .window-body .pf-app { backgr
   box-shadow: var(--aether-panel-shadow) !important;
   backdrop-filter: blur(42px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(42px) saturate(180%) !important;
+  /* Center with the box model, not translateX(-50%): GSAP animates transform
+     on open/close and would overwrite the centering offset, throwing the
+     launcher half its width to the left (invisible on phones). */
+  left: 0 !important;
+  right: 0 !important;
+  margin-inline: auto !important;
+  width: min(740px, calc(100vw - 24px)) !important;
+  transform-origin: center bottom;
 }
 
 /* ───────────────────────── Popovers ───────────────────────── */

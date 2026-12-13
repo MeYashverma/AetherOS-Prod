@@ -414,7 +414,11 @@
             position: fixed !important;
             bottom: 90px;
             left: 50%;
-            transform: translateX(-50%) scale(0.92);
+            /* No transform here: GSAP owns transform on this element, and a CSS
+               translateX(-50%) would be captured as the GSAP base and reapplied
+               inline forever, pushing the launcher half its width off-screen.
+               aether-shell.css centers it with left/right/margin instead. */
+            transform: scale(0.92);
             width: 740px;
             max-height: 580px;
             z-index: 99;
